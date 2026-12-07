@@ -1,0 +1,57 @@
+{
+  "title": "Aplikacja kursanta",
+  "headline": "Kursant ma swoją\n**szkołę jazdy zawsze**\npod ręką.",
+  "subtitle": "Uczy się, rezerwuje jazdy i śledzi swoje postępy\n— wszystko w jednej aplikacji.",
+  "caption": "Kursant ma swoją szkołę jazdy zawsze pod ręką 📱\n\nNauka do egzaminu, rezerwacja jazd i postęp kursu — wszystko w jednej aplikacji.\n\n#OSKAdmin #szkołajazdy #prawojazdy",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600
+  },
+  "layers": [
+    {
+      "type": "device",
+      "src": "pulpit.webp",
+      "x": 38,
+      "y": 455,
+      "w": 300,
+      "h": 651,
+      "border": 11,
+      "radius": 40,
+      "rotate": -6,
+      "z": 3,
+      "style": {
+        "box-shadow": "0 18px 40px rgba(60, 30, 130, 0.22)"
+      }
+    },
+    {
+      "type": "device",
+      "src": "terminy.webp",
+      "x": 676,
+      "y": 455,
+      "w": 300,
+      "h": 651,
+      "border": 11,
+      "radius": 40,
+      "rotate": 6,
+      "z": 3,
+      "style": {
+        "box-shadow": "0 18px 40px rgba(60, 30, 130, 0.22)"
+      }
+    },
+    {
+      "type": "device",
+      "src": "nauka.webp",
+      "x": 365,
+      "y": 372,
+      "w": 350,
+      "h": 760,
+      "border": 12,
+      "radius": 44,
+      "z": 5,
+      "style": {
+        "box-shadow": "0 24px 60px rgba(60, 30, 130, 0.30)"
+      }
+    }
+  ]
+}

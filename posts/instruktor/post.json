@@ -1,0 +1,14 @@
+{
+  "title": "Instruktor prowadzący",
+  "headline": "Instruktor prowadzący?\n**Wszystko zaplanujesz\nw jednym miejscu.**",
+  "subtitle": "W OSKAdmin bla bla bla",
+  "caption": "Instruktor prowadzący? Wszystko zaplanujesz w jednym miejscu.\n\nRaport instruktorów prowadzących pokazuje, kto ma zaległe godziny i komu grozi niespełnienie wymagań.\n\n#OSKAdmin #szkołajazdy #instruktor",
+  "typography": { "headlineSize": 47, "headlineLine": 57, "headlineWeight": 700 },
+  "layers": [
+    { "type": "tile", "x": 877.82, "y": 62.83, "w": 145, "h": 145, "radius": 19, "rotate": -16, "color": "#DFD4FB" },
+    { "type": "icon", "name": "user-badge-check", "x": 909, "y": 94, "size": 118, "stroke": 8, "z": 2 },
+    { "type": "device", "src": "screen.png", "x": 67, "y": 410, "w": 1278, "h": 989, "border": 12, "radius": 24 },
+    { "type": "device", "src": "rows.png", "x": 44, "y": 809, "w": 1323, "h": 192, "border": 12, "radius": 24, "borderColor": "#F6F1FC", "z": 4 },
+    { "type": "device", "src": "status.png", "x": 833, "y": 716, "w": 195.21, "h": 229.19, "border": 1, "radius": 24, "borderColor": "#E0DFDD", "rotate": -6, "z": 5 }
+  ]
+}

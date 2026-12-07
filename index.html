@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poster — posty Instagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #f6f1fc; --ink: #1b1820; --muted: #6f6a76; --accent: #6d47c7; --line: #e6e0f0; --scale: 0.3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    header { display: flex; align-items: center; gap: 24px; padding: 28px 40px; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    header h1 span { color: var(--accent); }
+    header .count { color: var(--muted); font-size: 14px; }
+    header .spacer { flex: 1; }
+    header label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .btn { font: 600 13px Inter, sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn:hover { border-color: #cbbdea; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #5c39b0; }
+    .btn[disabled] { opacity: .6; cursor: progress; }
+    main { padding: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(1080px * var(--scale)), 1fr)); gap: 40px 32px; }
+    .card { display: flex; flex-direction: column; gap: 14px; }
+    .frame { width: calc(1080px * var(--scale)); height: calc(1350px * var(--scale)); overflow: hidden; border-radius: 10px; box-shadow: 0 1px 2px rgba(40,20,90,.08), 0 10px 30px rgba(40,20,90,.10); background: #fff; position: relative; }
+    .frame iframe { width: 1080px; height: 1350px; border: 0; transform: scale(var(--scale)); transform-origin: 0 0; pointer-events: none; }
+    .frame a { position: absolute; inset: 0; }
+    .meta { width: calc(1080px * var(--scale)); }
+    .meta h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .meta .slug { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, monospace; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; width: calc(1080px * var(--scale)); }
+    .status { font-size: 12px; color: var(--muted); width: calc(1080px * var(--scale)); min-height: 16px; }
+    .status.err { color: #c0392b; }
+    .empty { padding: 80px 40px; color: var(--muted); line-height: 1.6; }
+    code { background: #fff; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Poster <span>·</span> Instagram</h1>
+    <div class="count" id="count"></div>
+    <div class="spacer"></div>
+    <label>Podgląd <input type="range" id="zoom" min="0.2" max="0.6" step="0.05" value="0.3"></label>
+    <button class="btn primary" id="export-all">Eksportuj wszystkie @2x</button>
+  </header>
+  <main id="grid"></main>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const isServer = location.protocol.startsWith("http");
+    let version = Date.now();
+    const zoom = document.getElementById("zoom");
+    zoom.value = localStorage.getItem("poster-zoom") || zoom.value;
+    const applyZoom = () => { document.documentElement.style.setProperty("--scale", zoom.value); localStorage.setItem("poster-zoom", zoom.value); };
+    zoom.oninput = applyZoom; applyZoom();
+
+    async function loadPosts() {
+      try {
+        const res = await fetch(isServer ? "/api/posts" : "posts/manifest.json", { cache: "no-store" });
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function render(posts) {
+      document.getElementById("count").textContent = posts ? `${posts.length} ${posts.length === 1 ? "post" : "postów"}` : "";
+      if (!posts || !posts.length) {
+        grid.innerHTML = `<div class="empty">Brak postów. Utwórz nowy: <code>npm run new -- nazwa-posta</code>,
+          a potem uruchom serwer: <code>npm run dev</code>.</div>`;
+        return;
+      }
+      grid.innerHTML = "";
+      for (const p of posts) {
+        const v = version;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="frame">
+            <iframe src="${p.url}?bare&v=${v}" loading="lazy" title="${p.title}"></iframe>
+            <a href="preview.html?slug=${encodeURIComponent(p.slug)}" aria-label="Podgląd ${p.title}"></a>
+          </div>
+          <div class="meta"><h2></h2><div class="slug">posts/${p.slug}/</div></div>
+          <div class="actions">
+            <a class="btn" href="preview.html?slug=${encodeURIComponent(p.slug)}">Podgląd</a>
+            <button class="btn primary" data-export>Eksportuj @2x</button>
+            <a class="btn" data-download href="${p.export}" download="${p.slug}@2x.png" ${p.exported ? "" : "hidden"}>Pobierz PNG</a>
+            ${p.animated ? `<button class="btn primary" data-video title="Rolka 9:16 (1080×1920) — w feedzie kadr 4:5">Eksportuj MP4</button>
+            <a class="btn" data-video-download href="${p.video}" download="${p.slug}.mp4" ${p.videoExported ? "" : "hidden"}>Pobierz MP4</a>` : ""}
+          </div>
+          <div class="status">${p.exported ? "Ostatni eksport: " + new Date(p.exported).toLocaleString("pl-PL") : ""}</div>`;
+        card.querySelector("h2").textContent = p.title;
+        card.querySelector("[data-export]").onclick = (e) => exportPost(p, card, e.currentTarget);
+        card.dataset.slug = p.slug;
+        card.querySelector("[data-video]")?.addEventListener("click", (e) => exportVideo(p, card, e.currentTarget));
+        grid.appendChild(card);
+      }
+    }
+
+    async function exportPost(p, card, btn) {
+      const status = card.querySelector(".status");
+      const dl = card.querySelector("[data-download]");
+      if (!isServer) {
+        status.className = "status err";
+        status.textContent = "Eksport wymaga serwera: npm run dev";
+        return;
+      }
+      btn.disabled = true;
+      status.className = "status";
+      status.textContent = "Eksportuję…";
+      try {
+        const res = await fetch(`/api/export?slug=${encodeURIComponent(p.slug)}&scale=2`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || res.statusText);
+        dl.href = `${data.file}?v=${Date.now()}`;
+        dl.hidden = false;
+        status.textContent = `✓ Zapisano ${data.file} (2160×2700)`;
+        dl.click();
+      } catch (e) {
+        status.className = "status err";
+        status.textContent = "Błąd eksportu: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function exportVideo(p, card, btn) {
+      const status = card.querySelector(".status");
+      const dl = card.querySelector("[data-video-download]");
+      if (!isServer) { status.className = "status err"; status.textContent = "Eksport wymaga serwera: npm run dev"; return; }
+      btn.disabled = true;
+      status.className = "status";
+      status.textContent = "Renderuję MP4…";
+      try {
+        const res = await fetch(`/api/export?slug=${encodeURIComponent(p.slug)}&format=mp4`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || res.statusText);
+        dl.href = `${data.file}?v=${Date.now()}`;
+        dl.hidden = false;
+        status.textContent = `✓ Zapisano ${data.file} (rolka ${data.width}×${data.height}, ${data.seconds.toFixed(1)} s)`;
+        dl.click();
+      } catch (e) {
+        status.className = "status err";
+        status.textContent = "Błąd eksportu MP4: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("export-all").onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      for (const card of grid.querySelectorAll(".card")) {
+        const btn = card.querySelector("[data-export]");
+        const status = card.querySelector(".status");
+        btn.disabled = true; status.className = "status"; status.textContent = "Eksportuję…";
+        const slug = card.querySelector(".slug").textContent.split("/")[1];
+        try {
+          const res = await fetch(`/api/export?slug=${slug}&scale=2`, { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          const dl = card.querySelector("[data-download]");
+          dl.href = `${data.file}?v=${Date.now()}`; dl.hidden = false;
+          status.textContent = `✓ Zapisano ${data.file}`;
+        } catch (err) { status.className = "status err"; status.textContent = "Błąd: " + err.message; }
+        btn.disabled = false;
+      }
+      e.currentTarget.disabled = false;
+    };
+
+    loadPosts().then(render);
+    if (isServer && window.EventSource) {
+      const es = new EventSource("/__events");
+      es.onmessage = () => { version = Date.now(); loadPosts().then(render); };
+      // postęp renderu MP4
+      es.addEventListener("progress", (e) => {
+        const { slug, f, total } = JSON.parse(e.data);
+        const st = grid.querySelector(`.card[data-slug="${slug}"] .status`);
+        if (st && f < total) st.textContent = `Renderuję MP4… ${Math.round((f / total) * 100)}%`;
+      });
+    }
+  </script>
+</body>
+</html>

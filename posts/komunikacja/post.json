@@ -1,0 +1,11 @@
+{
+  "title": "Komunikacja w jednym systemie",
+  "headline": "Każdy ma swoje miejsce.\n**Cała komunikacja w jednym systemie.**",
+  "subtitle": "Oddzielne przestrzenie dla instruktorów i biura\noraz indywidualne rozmowy z kursantami.\nWszystko bezpośrednio w OSKAdmin.",
+  "caption": "Każdy ma swoje miejsce. Cała komunikacja w jednym systemie 💬\n\nOddzielne kanały dla instruktorów i biura oraz indywidualne rozmowy z kursantami — bez Messengera i SMS-ów z prywatnego telefonu.\n\n#OSKAdmin #szkołajazdy #komunikacja",
+  "typography": { "headlineSize": 47, "headlineLine": 57, "headlineWeight": 700, "subtitleGap": 15, "subtitleWidth": 600 },
+  "layers": [
+    { "type": "icon", "emoji": "💬", "x": 905, "y": 162, "size": 128, "fontSize": 120, "rotate": -5, "opacity": 1, "z": 2 },
+    { "type": "device", "src": "screen.png", "x": 53, "y": 366, "w": 989, "h": 756, "border": 12, "radius": 12 }
+  ]
+}

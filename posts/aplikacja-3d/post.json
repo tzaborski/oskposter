@@ -1,0 +1,105 @@
+{
+  "title": "Aplikacja kursanta — 3D",
+  "headline": "Kursant ma Twoją\n**szkołę jazdy zawsze**\npod ręką.",
+  "subtitle": "Uczy się, rezerwuje jazdy i śledzi swoje postępy.\nWszystko w jednej aplikacji.",
+  "caption": "Kursant ma swoją szkołę jazdy zawsze pod ręką 📱\n\nNauka do egzaminu, rezerwacja jazd i postęp kursu — wszystko w jednej aplikacji.\n\n#OSKAdmin #szkołajazdy #prawojazdy",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600
+  },
+  "layers": [
+    {
+      "type": "device",
+      "src": [
+        "pulpit.webp",
+        "nauka.webp",
+        "terminy.webp"
+      ],
+      "x": 350,
+      "y": 395,
+      "w": 380,
+      "h": 825,
+      "border": 13,
+      "radius": 48,
+      "tilt": {
+        "x": 7,
+        "y": 0,
+        "perspective": 2200
+      },
+      "rotate": 0,
+      "depth": 8,
+      "gloss": true,
+      "z": 5,
+      "slides": {
+        "hold": 4,
+        "swipe": 0.75,
+        "touch": true,
+        "badges": [
+          [
+            {
+              "side": "left",
+              "x": 372,
+              "y": 560,
+              "icon": "calendar",
+              "title": "Najbliższe zajęcia",
+              "text": "godzina, sala, prowadzący"
+            },
+            {
+              "side": "right",
+              "x": 708,
+              "y": 900,
+              "icon": "trending-up",
+              "title": "Postęp kursu",
+              "text": "19 / 30 godzin jazd"
+            }
+          ],
+          [
+            {
+              "side": "right",
+              "x": 708,
+              "y": 540,
+              "icon": "trophy",
+              "title": "Minigra z rankingiem",
+              "text": "nauka przez grywalizację"
+            },
+            {
+              "side": "left",
+              "x": 372,
+              "y": 800,
+              "icon": "clipboard-check",
+              "title": "Egzamin próbny",
+              "text": "jak na egzaminie państwowym"
+            },
+            {
+              "side": "right",
+              "x": 708,
+              "y": 1040,
+              "icon": "book-open",
+              "title": "Aktualna baza pytań",
+              "text": "wszystkie pytania egzaminacyjne"
+            }
+          ],
+          [
+            {
+              "side": "left",
+              "x": 372,
+              "y": 600,
+              "icon": "user-badge-check",
+              "title": "Wybór instruktora",
+              "text": "dowolny lub konkretny"
+            },
+            {
+              "side": "right",
+              "x": 708,
+              "y": 930,
+              "icon": "zap",
+              "title": "Rezerwacja w 2 kliknięcia",
+              "text": "wolne terminy od ręki"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

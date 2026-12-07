@@ -1,0 +1,22 @@
+{
+  "name": "poster",
+  "version": "1.0.0",
+  "description": "Generator postów Instagram (HTML → PNG @2x)",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "scripts/server.js",
+  "scripts": {
+    "dev": "node scripts/server.js",
+    "build": "node scripts/build.js",
+    "new": "node scripts/new.js",
+    "export": "node scripts/export.js",
+    "video": "node scripts/export.js --mp4"
+  },
+  "dependencies": {
+    "boring-avatars": "^2.0.4",
+    "puppeteer-core": "^26.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

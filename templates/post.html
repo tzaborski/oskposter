@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>{{title}}</title>
+  <!-- Plik wygenerowany przez `npm run build` z post.json — nie edytuj ręcznie. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/post.css">
+  <script>
+    if (new URLSearchParams(location.search).has("bare")) document.documentElement.classList.add("is-bare");
+  </script>
+</head>
+<body>
+  <script>if (document.documentElement.classList.contains("is-bare")) document.body.classList.add("bare");</script>
+  <div class="post" style="{{vars}}">
+    <div class="post__stage">
+    {{ellipses}}
+    <header class="post__header">
+      <h1 class="post__headline">{{headline}}</h1>
+      {{subtitle}}
+    </header>
+    {{layers}}
+    {{footer}}
+    </div>
+  </div>
+  <script>
+    // ?reel → płótno 9:16 (1080×1920) z postem 4:5 na środku (Reels / eksport MP4)
+    if (new URLSearchParams(location.search).has("reel")) document.querySelector(".post").classList.add("post--reel");
+  </script>
+  <script>
+    // Otwarty bezpośrednio: zmieść post w oknie (eksport i iframe używają ?bare → 1:1)
+    if (!document.body.classList.contains("bare")) {
+      const post = document.querySelector(".post");
+      const fit = () => (post.style.zoom = Math.min((innerWidth - 48) / 1080, (innerHeight - 48) / post.offsetHeight, 1));
+      addEventListener("resize", fit); fit();
+    }
+    // Live reload, gdy strona jest serwowana przez `npm run dev`.
+    // Tylko poza iframe — galeria/podgląd odświeżają iframe'y same (limit 6 połączeń na host).
+    if (window === window.top && location.protocol.startsWith("http") && window.EventSource) {
+      new EventSource("/__events").onmessage = () => location.reload();
+    }
+  </script>
+</body>
+</html>

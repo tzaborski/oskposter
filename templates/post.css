@@ -1,0 +1,217 @@
+/* Wspólny styl postów Instagram — wartości z Figmy (1080×1350, eksport @2x = 2160×2700) */
+
+@font-face { font-family: "Inter Display"; src: url("../assets/fonts/InterDisplay-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Inter Display"; src: url("../assets/fonts/InterDisplay-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Inter Display"; src: url("../assets/fonts/InterDisplay-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Inter Display"; src: url("../assets/fonts/InterDisplay-Bold.ttf") format("truetype"); font-weight: 700; }
+
+:root {
+  --bg: #f6f1fc;
+  --ellipse: #8560f6;
+  --ink: #000000;
+  --accent: #6d47c7;
+  --muted: #625d68;
+  --blue: #2f80ff;
+  --display: "Inter Display", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #2a2730; }
+body { min-height: 100vh; display: grid; place-items: center; }
+/* Tryb eksportu / podglądu w iframe (?bare) — bez tła i centrowania */
+body.bare { background: none; display: block; min-height: 0; }
+
+.post {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--text);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scena 1080×1350 — wszystkie elementy pozycjonowane względem niej */
+.post__stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+
+/* Wariant Reels 9:16: płótno 1080×1920, scena na środku (285 px nad i pod).
+   Feed przycina Reels do środkowego kadru 4:5 — widać wtedy dokładnie projekt 1080×1350. */
+.post.post--reel { height: 1920px; }
+.post--reel .post__stage { top: 285px; }
+
+/* ---------- Elipsy w tle ---------- */
+.post__ellipse {
+  position: absolute;
+  width: 665px;
+  height: 665px;
+  border-radius: 50%;
+  background: var(--ellipse);
+  filter: blur(60px);
+  z-index: 0;
+}
+.post__ellipse--bl { left: -247px; top: 879px; opacity: 0.15; }
+.post__ellipse--r  { left: 620px;  top: 299px; opacity: 0.2; }
+
+/* ---------- Nagłówek ---------- */
+.post__header {
+  position: absolute;
+  left: 67px;
+  top: 67px;
+  width: 916px;
+  z-index: 2;
+}
+
+.post__headline {
+  font-family: var(--display);
+  font-weight: var(--headline-weight, 700);
+  font-size: var(--headline-size, 47px);
+  line-height: var(--headline-line, 57px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.post__headline .accent { color: var(--accent); }
+
+.post__subtitle {
+  margin-top: var(--subtitle-gap, 21px);
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: var(--subtitle-size, 25px);
+  line-height: var(--subtitle-line, 34px);
+  color: var(--muted);
+  max-width: var(--subtitle-width, 678px);
+}
+
+/* ---------- Warstwy (pozycjonowane jak w Figmie: x, y, w, h, rotate) ---------- */
+.layer {
+  position: absolute;
+  transform-origin: center;
+}
+.layer > img, .layer > svg { width: 100%; height: 100%; display: block; }
+.card__avatar svg, .layer--avatar svg { width: 100%; height: 100%; display: block; }
+
+/* Urządzenie: ramka + screenshot (img) lub mockup (html) */
+.layer--device {
+  border-style: solid;
+  border-color: #000;
+  overflow: hidden;
+  background: #f4f4f5;
+}
+.layer--device.shadow { box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5); }
+.layer--device > img { object-fit: cover; object-position: top left; }
+/* badge „pop” przy telefonie (slides.badges) */
+.badge {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 12px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(60, 30, 130, 0.18), 0 2px 6px rgba(60, 30, 130, 0.08);
+  white-space: nowrap;
+  opacity: 0;
+}
+.badge__icon {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 15px;
+  background: #efe9fb;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.badge__icon svg { width: 26px; height: 26px; }
+.badge__body { display: flex; flex-direction: column; gap: 2px; }
+.badge__title { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.badge__text { font-weight: 500; font-size: 16px; line-height: 1.25; color: var(--muted); }
+
+/* statyczny badge (type: "chip") */
+.chip { transform-style: flat; }
+.chip > .badge { position: relative; }
+.badge--static { opacity: 1; padding: 12px 26px 12px 12px; gap: 16px; border-radius: 24px; }
+.chip__emblem { flex: none; display: block; object-fit: cover; }
+.chip__tags { display: flex; gap: 6px; margin-top: 6px; }
+.chip__tags span { font-weight: 600; font-size: 15px; line-height: 1; padding: 6px 9px; border-radius: 8px; border: 1.5px solid #e4e1ea; color: #4a4552; background: #faf9fc; }
+.chip__tags span.dashed { border-style: dashed; border-color: #c4bfcc; background: transparent; color: var(--muted); }
+
+/* karuzela zrzutów (src: [...]) */
+.slider { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.slider__track { display: flex; width: 100%; height: 100%; }
+.slider__track > img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.slider__touch {
+  position: absolute;
+  top: 58%;
+  left: 70%;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0.25) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(30, 20, 60, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* odblask na szkle (gloss: true) */
+.layer--device.gloss::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 33%);
+}
+.layer--device.gloss { position: absolute; }
+.layer--device > .screen { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+/* Ikona dekoracyjna */
+.layer--icon { display: grid; place-items: center; }
+.layer--icon.emoji { line-height: 1; }
+
+/* Biała karta (np. avatar + imię) */
+.layer--card {
+  background: #fff;
+  border: 1px solid #e6e5e9;
+  box-shadow: 0 4px 4px #f4f4f4;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.layer--card .card__label {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 53px;
+  letter-spacing: -0.02em;
+}
+
+/* Wygładzony kwadrat pod ikoną (np. „Rectangle 54”) */
+.layer--tile { background: #dfd4fb; border-radius: 19px; }
+
+/* ---------- Stopka ---------- */
+.post__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--footer-y, 1180px);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 34px;
+  color: var(--muted);
+}
+.post__footer svg { width: 46px; height: 46px; flex: none; }

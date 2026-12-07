@@ -1,0 +1,22 @@
+# zależności
+node_modules/
+
+# pliki generowane (npm run build / npm run dev tworzy je od nowa)
+posts/*/index.html
+posts/manifest.json
+export/
+
+# lokalne ustawienia
+.claude/settings.local.json
+.vscode/
+.idea/
+.env
+.env.*
+
+# logi
+*.log
+npm-debug.log*
+
+# system
+.DS_Store
+Thumbs.db

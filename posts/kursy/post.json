@@ -1,0 +1,54 @@
+{
+  "title": "Kursy — wszystko w jednym miejscu",
+  "headline": "Organizujesz kursy?\n**Wszystko zaplanujesz\nw jednym miejscu.**",
+  "subtitle": "Zarządzaj kursami, uczestnikami i spotkaniami.\nMiej harmonogram i najważniejsze informacje pod ręką.",
+  "caption": "Organizujesz kursy? Wszystko zaplanujesz w jednym miejscu 📅\n\nZarządzaj kursami, uczestnikami i spotkaniami. Harmonogram i najważniejsze informacje zawsze pod ręką.\n\n#OSKAdmin #szkołajazdy #prawojazdy",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 700,
+    "subtitleWidth": 700
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 620,
+      "y": 299,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "icon",
+      "name": "book-marked",
+      "x": 745,
+      "y": -118,
+      "size": 301,
+      "stroke": 8,
+      "opacity": 0.25,
+      "rotate": -6
+    },
+    {
+      "type": "device",
+      "src": "screen.png",
+      "x": 49,
+      "y": 376,
+      "w": 974,
+      "h": 759,
+      "border": 15,
+      "radius": 24,
+      "shadow": true
+    }
+  ],
+  "footer": {
+    "text": "Kursy, uczestnicy i harmonogram. Wszystko w OSKAdmin.",
+    "icon": "check-check",
+    "y": 1180
+  }
+}

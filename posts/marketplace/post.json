@@ -1,0 +1,15 @@
+{
+  "title": "Marketplace — sprzedaż online",
+  "headline": "Profil Twojego OSK, który sprzedaje.\n**Uruchom sprzedaż i zapisy online.**",
+  "subtitle": "Przyjmuj zapisy i sprzedawaj kursy na swojej stronie internetowej. Utrzymanie sklepu jest bezpłatne. Obowiązują prowizje, tylko przy płatności online.",
+  "caption": "Profil Twojego OSK, który sprzedaje 🚗\n\nPrzyjmuj zapisy i sprzedawaj kursy online. Utrzymanie sklepu jest bezpłatne — prowizja tylko przy płatności online.\n\n#OSKAdmin #szkołajazdy #prawojazdy",
+  "typography": { "headlineSize": 47, "headlineLine": 57, "headlineWeight": 600, "subtitleGap": 15, "subtitleWidth": 600 },
+  "ellipses": [
+    { "x": -247, "y": 879, "size": 665, "opacity": 0.15 },
+    { "x": 674, "y": 366, "size": 665, "opacity": 0.2 }
+  ],
+  "layers": [
+    { "type": "image", "src": "hero.png", "x": 67, "y": 366, "w": 1453, "h": 931, "radius": 46 },
+    { "type": "image", "src": "courses.png", "x": 41.05, "y": 831.82, "w": 1058, "h": 691, "radius": 36, "rotate": -1 }
+  ]
+}

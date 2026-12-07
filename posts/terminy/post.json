@@ -1,0 +1,83 @@
+{
+  "title": "Różne terminy dla kursantów",
+  "headline": "Nie każdy kursant musi\nwidzieć te same terminy.\n**Ty decydujesz, kto\nrezerwuje pierwszy.**",
+  "subtitle": "Ustaw poziomy Priorytet, Standard i Później.\nKursanci otrzymują dostęp do wolnych terminów\nw odpowiednim momencie.",
+  "caption": "Nie każdy kursant musi widzieć te same terminy. Ty decydujesz, kto rezerwuje pierwszy.\n\nUstaw poziomy Priorytet, Standard i Później — kursanci dostają dostęp do wolnych jazd w odpowiednim momencie.\n\n#OSKAdmin #szkołajazdy #prawojazdy",
+  "typography": {
+    "headlineSize": 53,
+    "headlineLine": 64,
+    "headlineWeight": 600,
+    "subtitleSize": 30,
+    "subtitleLine": 34,
+    "subtitleGap": 23,
+    "subtitleWidth": 914
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 662,
+      "y": 435,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "device",
+      "src": "phone-anna.png",
+      "x": 67.1,
+      "y": 511.01,
+      "w": 476,
+      "h": 1034,
+      "border": 13,
+      "radius": 42,
+      "rotate": -2
+    },
+    {
+      "type": "device",
+      "src": "phone-tomek.png",
+      "x": 508,
+      "y": 511,
+      "w": 476,
+      "h": 1034,
+      "border": 13,
+      "radius": 42,
+      "rotate": 3
+    },
+    {
+      "type": "card",
+      "x": 246,
+      "y": 466,
+      "w": 234,
+      "h": 234,
+      "rotate": -2,
+      "avatar": {
+        "name": "Anna",
+        "seed": "Anna 12"
+      },
+      "avatarY": 29,
+      "labelY": 158,
+      "label": "Anna"
+    },
+    {
+      "type": "card",
+      "x": 804.99,
+      "y": 434.99,
+      "w": 234,
+      "h": 234,
+      "rotate": 2,
+      "avatar": {
+        "name": "Tomek",
+        "seed": "Tomek 2"
+      },
+      "avatarY": 29,
+      "labelY": 158,
+      "label": "Tomek"
+    }
+  ]
+}

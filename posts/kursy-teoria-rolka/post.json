@@ -1,0 +1,127 @@
+{
+  "title": "Kursy i teoria — rolka",
+  "headline": "Nie tylko praktyka.\n**Kursy i teoria pod kontrolą.**",
+  "subtitle": "Zapanuj nad kalendarzem zajęć teoretycznych. Biuro jest zawsze\nna bieżąco, a kursant otrzyma przypomnienia o nadchodzących zajęciach.",
+  "caption": "Nie tylko praktyka. Kursy i teoria pod kontrolą 📚\n\nZapanuj nad kalendarzem zajęć teoretycznych: kursy na kategorie A, B, C, D i inne, wykłady, pierwsza pomoc, spotkania organizacyjne i badania lekarskie. Biuro jest zawsze na bieżąco, a kursant otrzyma przypomnienia o nadchodzących zajęciach.\n\n#OSKAdmin #szkołajazdy #prawojazdy #pierwszapomoc",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600,
+    "subtitleWidth": 916
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 620,
+      "y": 299,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "device",
+      "src": "screen.png",
+      "x": 82,
+      "y": 560,
+      "w": 1169,
+      "h": 839,
+      "border": 15,
+      "radius": 29,
+      "shadow": true
+    },
+    {
+      "type": "chip",
+      "src": "../../assets/emblems/kurs.png",
+      "title": "Kurs prawa jazdy",
+      "tags": [
+        "A",
+        "B",
+        "C",
+        "D",
+        {
+          "label": "Inne",
+          "dashed": true
+        }
+      ],
+      "x": 67,
+      "y": 314,
+      "rotate": -3,
+      "style": {
+        "animation": "kt-b0 14s infinite",
+        "opacity": "0"
+      }
+    },
+    {
+      "type": "chip",
+      "src": "../../assets/emblems/pierwsza-pomoc.png",
+      "title": "Pierwsza pomoc",
+      "x": 700,
+      "y": 326,
+      "rotate": 3,
+      "style": {
+        "animation": "kt-b2 14s infinite",
+        "opacity": "0"
+      }
+    },
+    {
+      "type": "chip",
+      "src": "../../assets/emblems/spotkanie.png",
+      "title": "Spotkanie organizacyjne",
+      "x": 150,
+      "y": 477,
+      "rotate": 2,
+      "style": {
+        "animation": "kt-b3 14s infinite",
+        "opacity": "0"
+      }
+    },
+    {
+      "type": "chip",
+      "src": "../../assets/emblems/badanie.png",
+      "title": "Badanie lekarskie",
+      "x": 640,
+      "y": 487,
+      "rotate": -2,
+      "style": {
+        "animation": "kt-b4 14s infinite",
+        "opacity": "0"
+      }
+    },
+    {
+      "type": "chip",
+      "src": "../../assets/emblems/wyklad.png",
+      "title": "Wykład",
+      "x": 440,
+      "y": 372,
+      "rotate": -2,
+      "style": {
+        "animation": "kt-b1 14s infinite",
+        "opacity": "0"
+      }
+    },
+    {
+      "type": "html",
+      "file": "cta.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "z": 7
+    },
+    {
+      "type": "html",
+      "file": "done.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "z": 10
+    }
+  ]
+}
