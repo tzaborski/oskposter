@@ -1,0 +1,387 @@
+<!-- Wygenerowane przez gen.js — nie edytuj ręcznie. Pętla 21.5 s. -->
+<style>
+@property --od-sent { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.od-panel { position: absolute; overflow: hidden; isolation: isolate; background: #fff; border-radius: 36px; font-family: var(--display);
+  box-shadow: 0 2px 4px rgba(40,20,90,.06), 0 30px 70px rgba(60,30,130,.16); }
+.od-hour { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #ecebf0; }
+.od-hour span { position: absolute; left: 0; width: 80px; top: -13px; text-align: right; font: 500 20px/26px var(--display); color: #a19caa; background: #fff; }
+.od-col { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #f0eff3; }
+.od-head { position: absolute; top: 0; width: 380px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; border-bottom: 2px solid #f0eff3; z-index: 2; }
+.od-head b { font-size: 42px; font-weight: 600; letter-spacing: -0.02em; color: #1d1b20; }
+.od-head span { font-size: 28px; font-weight: 500; color: #85808c; }
+.od-blocked { position: absolute; border-radius: 22px; display: grid; place-items: center;
+  background: repeating-linear-gradient(135deg, #e6e6ea 0 14px, #eeeef1 14px 28px); }
+.od-tile { position: absolute; border-radius: 22px; padding: 16px 22px; background: #4191fb; color: #fff; font-family: var(--display); }
+.od-tile__name { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.od-tile__meta { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-size: 21px; line-height: 26px; font-weight: 500; color: rgba(255,255,255,.88); }
+.od-tile__meta svg { width: 24px; height: 24px; }
+.od-tile__meta span + span { margin-left: 6px; }
+.od-tile__time { display: inline-block; margin-top: 12px; padding: 5px 16px; border-radius: 14px; background: rgba(255,255,255,.16); font-size: 26px; line-height: 34px; font-weight: 600; }
+.od-dim { position: absolute; border-radius: 36px; background: rgba(246,241,252,.6); opacity: 0; animation: od-dim 21.5s infinite; }
+.od-target { transform-origin: 50% 50%; animation: od-target 21.5s infinite; }
+.od-free { position: absolute; border: 5px dashed #3d8bfd; border-radius: 22px; background: #f7f8fa; color: #3d8bfd;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--display); opacity: 0; animation: od-free 21.5s infinite; }
+.od-free b { font-size: 34px; line-height: 40px; font-weight: 600; }
+.od-free span { font-size: 25px; font-weight: 500; }
+.od-booked { opacity: 0; animation: od-booked 21.5s infinite; }
+.od-badge { position: absolute; display: flex; align-items: center; gap: 18px; padding: 18px 26px 18px 18px; background: #fff; border-radius: 26px; rotate: 3deg;
+  box-shadow: 0 24px 50px rgba(60,30,130,.2), 0 4px 10px rgba(60,30,130,.08); font-family: var(--display); opacity: 0; animation: od-badge 21.5s infinite; }
+.od-badge i { width: 60px; height: 60px; border-radius: 18px; background: #22c55e; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(34,197,94,.35); }
+.od-badge i svg { width: 34px; height: 34px; }
+.od-badge b { display: block; font-size: 25px; font-weight: 600; color: var(--ink); }
+.od-badge span { font-size: 21px; font-weight: 500; color: var(--muted); }
+.od-menu { position: absolute; padding: 12px; background: #fff; border-radius: 28px; transform-origin: 30% 0;
+  box-shadow: 0 24px 50px rgba(60,30,130,.2), 0 4px 10px rgba(60,30,130,.08); opacity: 0; animation: od-menu 21.5s infinite; }
+.od-menu div { display: flex; align-items: center; gap: 20px; height: 88px; padding: 0 24px; border-radius: 18px; font: 500 33px var(--display); color: #1d1b20; }
+.od-menu svg { width: 36px; height: 36px; }
+.od-menu .od-menu__cancel { color: #e5484d; animation: od-menu-hit 21.5s infinite; }
+.od-veil { position: absolute; left: 0; right: 0; top: 330px; bottom: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 60px); mask-image: linear-gradient(transparent, #000 60px); background: rgba(246,241,252,.55); backdrop-filter: blur(4px); opacity: 0; animation: od-veil 21.5s infinite; }
+.od-pushes { position: absolute; inset: 0; }
+.od-push { position: absolute; left: 240px; top: 500px; width: 600px; display: flex; gap: 20px; padding: 22px 26px 22px 22px;
+  background: rgba(255,255,255,.94); border-radius: 30px; font-family: var(--display);
+  box-shadow: 0 24px 50px rgba(60,30,130,.22), 0 4px 10px rgba(60,30,130,.08); opacity: 0; }
+.od-push__icon { flex: none; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 2px 6px rgba(60,30,10,.15); }
+.od-push__body { flex: 1; min-width: 0; }
+.od-push__app { display: flex; justify-content: space-between; font-size: 19px; font-weight: 600; color: #85808c; letter-spacing: .02em; text-transform: uppercase; }
+.od-push__app span { text-transform: none; font-weight: 500; letter-spacing: 0; }
+.od-push b { display: block; margin-top: 4px; font-size: 25px; line-height: 30px; font-weight: 600; color: var(--ink); }
+.od-push p { margin-top: 2px; font-size: 21px; line-height: 27px; font-weight: 500; color: #4b4651; }
+.od-modal { position: absolute; background: #fff; border-radius: 40px; font-family: var(--display); color: var(--ink);
+  box-shadow: 0 40px 90px rgba(60,30,130,.25), 0 6px 16px rgba(60,30,130,.1); opacity: 0; animation: od-modal 21.5s infinite; }
+.od-form, .od-done { position: absolute; inset: 0; }
+.od-form { animation: od-form 21.5s infinite; }
+.od-form > * { position: absolute; left: 44px; right: 44px; }
+.od-form__title { top: 44px; height: 48px; display: flex; justify-content: space-between; align-items: center; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.od-form__title svg { width: 34px; height: 34px; color: #a19caa; }
+.od-info { top: 120px; height: 96px; display: flex; flex-direction: column; justify-content: center; padding-left: 30px; border-radius: 20px; background: #f3f6fc; overflow: hidden; }
+.od-info::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #4191fb; }
+.od-info b { font-size: 26px; font-weight: 600; }
+.od-info span { font-size: 21px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.od-label { top: 246px; font-size: 21px; line-height: 28px; font-weight: 500; color: var(--muted); }
+.od-select { top: 286px; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border: 2px solid #e3dff0; border-radius: 18px; font-size: 25px; font-weight: 500; }
+.od-select svg { width: 28px; height: 28px; color: #85808c; }
+.od-check { top: 392px; height: 64px; display: flex; align-items: center; gap: 20px; font-size: 24px; line-height: 31px; font-weight: 500; }
+.od-check i { flex: none; width: 40px; height: 40px; border-radius: 11px; border: 2.5px solid #cfc8e2; display: grid; place-items: center; animation: od-checkbox 21.5s infinite; }
+.od-check i svg { width: 28px; height: 28px; }
+.od-check i path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: od-checkmark 21.5s infinite; }
+.od-buttons { top: 500px; height: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.od-buttons div { display: grid; place-items: center; border-radius: 22px; font-size: 28px; font-weight: 600; }
+.od-buttons .od-ghost { border: 2px solid #e3dff0; color: #4b4651; }
+.od-buttons .od-cta { background: #e5484d; color: #fff; box-shadow: 0 14px 30px rgba(229,72,77,.35); animation: od-cta 21.5s infinite; }
+.od-done { display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; animation: od-done 21.5s infinite; }
+.od-done__icon { margin-top: 56px; width: 112px; height: 112px; border-radius: 50%; background: #22c55e; display: grid; place-items: center; box-shadow: 0 12px 28px rgba(34,197,94,.4); }
+.od-done__icon svg { width: 62px; height: 62px; }
+.od-done__icon path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: od-donecheck 21.5s infinite; }
+.od-done h3 { margin-top: 28px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; }
+.od-done__status { position: relative; margin-top: 10px; height: 32px; width: 100%; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--muted); }
+.od-done__status span { position: absolute; inset: 0; }
+.od-done__status span:first-child { animation: od-sending 21.5s infinite; }
+.od-done__status span:last-child { color: #16a34a; opacity: 0; animation: od-sentmsg 21.5s infinite; }
+.od-count { margin-top: 22px; font-size: 96px; line-height: 100px; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); counter-reset: od var(--od-sent); animation: od-count 21.5s infinite; }
+.od-count::after { content: counter(od); }
+.od-count__label { font-size: 24px; font-weight: 500; color: var(--muted); }
+.od-bar { margin-top: 30px; width: 520px; height: 16px; border-radius: 8px; background: #efeaf8; overflow: hidden; }
+.od-bar i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #8a64e8, var(--accent)); transform-origin: 0 50%; scale: 0 1; animation: od-progress 21.5s infinite; }
+.od-touch { position: absolute; width: 110px; height: 110px; border-radius: 50%; z-index: 20;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,.45) 60%, rgba(255,255,255,.25) 100%);
+  border: 2px solid rgba(255,255,255,.95); box-shadow: 0 6px 18px rgba(30,20,60,.28); opacity: 0; }
+
+@keyframes od-dim {
+  0.000%, 9.767% { opacity: 0; }
+  11.163%, 21.860% { opacity: 1; }
+  23.721%, 100.000% { opacity: 0; }
+}
+@keyframes od-target {
+  0.000%, 6.047% { opacity: 1; scale: 1; box-shadow: 0 0 0 rgba(30,80,160,0); }
+  6.977% { scale: .97; box-shadow: 0 0 0 rgba(30,80,160,0); animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  10.233%, 21.628% { opacity: 1; scale: 1.05; box-shadow: 0 26px 50px rgba(30,80,160,.35); }
+  23.023%, 40.000% { opacity: 1; scale: 1; box-shadow: 0 0 0 rgba(30,80,160,0); }
+  41.395%, 95.814% { opacity: 0; scale: 1; }
+  98.140%, 100.000% { opacity: 1; scale: 1; box-shadow: 0 0 0 rgba(30,80,160,0); }
+}
+@keyframes od-free {
+  0.000%, 40.000% { opacity: 0; scale: 1; }
+  41.395%, 78.140% { opacity: 1; scale: 1; }
+  79.535% { opacity: 1; scale: 1.04; }
+  80.930%, 82.791% { opacity: 1; scale: 1; }
+  83.953%, 100.000% { opacity: 0; scale: 1; }
+}
+@keyframes od-booked {
+  0.000%, 82.558% { opacity: 0; scale: .85; }
+  83.953% { opacity: 1; scale: 1.04; }
+  84.884%, 95.814% { opacity: 1; scale: 1; }
+  98.140%, 100.000% { opacity: 0; scale: 1; }
+}
+@keyframes od-badge {
+  0.000%, 84.186% { opacity: 0; scale: .6; translate: -40px 20px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  86.279%, 95.349% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  96.744%, 100.000% { opacity: 0; scale: .9; translate: 0 -20px; }
+}
+@keyframes od-menu {
+  0.000%, 10.930% { opacity: 0; scale: .9; translate: 0 -14px; animation-timing-function: cubic-bezier(.3,1.4,.5,1); }
+  12.326%, 21.395% { opacity: 1; scale: 1; translate: 0 0; }
+  22.558%, 100.000% { opacity: 0; scale: .96; translate: 0 0; }
+}
+@keyframes od-menu-hit {
+  0.000%, 18.372% { background: rgba(229,72,77,0); }
+  18.837%, 22.326% { background: rgba(229,72,77,.12); }
+  22.791%, 100.000% { background: rgba(229,72,77,0); }
+}
+@keyframes od-veil {
+  0.000%, 21.860% { opacity: 0; }
+  23.721%, 74.419% { opacity: 1; }
+  76.279%, 100.000% { opacity: 0; }
+}
+@keyframes od-modal {
+  0.000%, 22.326% { opacity: 0; scale: .88; translate: 0 40px; animation-timing-function: cubic-bezier(.3,1.4,.5,1); }
+  24.186%, 74.419% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  76.279%, 100.000% { opacity: 0; scale: .94; translate: 0 0; }
+}
+@keyframes od-form {
+  0.000%, 39.535% { opacity: 1; scale: 1; }
+  40.698%, 100.000% { opacity: 0; scale: .97; }
+}
+@keyframes od-done {
+  0.000%, 40.000% { opacity: 0; scale: 1.03; }
+  41.395%, 100.000% { opacity: 1; scale: 1; }
+}
+@keyframes od-checkbox {
+  0.000%, 30.698% { background: #fff; border-color: #cfc8e2; }
+  31.256%, 100.000% { background: var(--accent); border-color: var(--accent); }
+}
+@keyframes od-checkmark {
+  0.000%, 30.930% { stroke-dashoffset: 40; }
+  32.093%, 100.000% { stroke-dashoffset: 0; }
+}
+@keyframes od-cta {
+  0.000%, 36.977% { scale: 1; filter: brightness(1); }
+  37.581% { scale: .94; filter: brightness(.9); }
+  38.837%, 100.000% { scale: 1; filter: brightness(1); }
+}
+@keyframes od-donecheck {
+  0.000%, 40.930% { stroke-dashoffset: 40; }
+  42.791%, 100.000% { stroke-dashoffset: 0; }
+}
+@keyframes od-progress {
+  0.000%, 43.721% { scale: 0 1; animation-timing-function: cubic-bezier(.4,.1,.6,1); }
+  65.116%, 100.000% { scale: 1 1; }
+}
+@keyframes od-count {
+  0.000%, 43.721% { --od-sent: 0; animation-timing-function: cubic-bezier(.4,.1,.6,1); }
+  65.116%, 100.000% { --od-sent: 61; }
+}
+@keyframes od-sending {
+  0.000%, 65.116% { opacity: 1; }
+  66.047%, 100.000% { opacity: 0; }
+}
+@keyframes od-sentmsg {
+  0.000%, 65.581% { opacity: 0; translate: 0 8px; }
+  66.744%, 100.000% { opacity: 1; translate: 0 0; }
+}
+@keyframes od-touch0 {
+  0.000%, 5.349% { opacity: 0; scale: 1.25; }
+  6.512% { opacity: 1; scale: .85; }
+  11.860% { opacity: 1; scale: .85; }
+  13.023% { opacity: 0; scale: 1.15; }
+  100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes od-touch1 {
+  0.000%, 17.442% { opacity: 0; scale: 1.25; }
+  18.605% { opacity: 1; scale: .85; }
+  20.000% { opacity: 1; scale: .85; }
+  21.163% { opacity: 0; scale: 1.15; }
+  100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes od-touch2 {
+  0.000%, 29.535% { opacity: 0; scale: 1.25; }
+  30.698% { opacity: 1; scale: .85; }
+  32.093% { opacity: 1; scale: .85; }
+  33.256% { opacity: 0; scale: 1.15; }
+  100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes od-touch3 {
+  0.000%, 36.047% { opacity: 0; scale: 1.25; }
+  37.209% { opacity: 1; scale: .85; }
+  38.605% { opacity: 1; scale: .85; }
+  39.767% { opacity: 0; scale: 1.15; }
+  100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes od-n0 {
+  0.000%, 44.186% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  45.581% { opacity: 1; }
+  51.628% { opacity: 1; }
+  54.419%, 100.000% { opacity: 0; translate: -30px -680px; rotate: -2deg; }
+}
+@keyframes od-n1 {
+  0.000%, 46.365% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  47.761% { opacity: 1; }
+  53.807% { opacity: 1; }
+  56.598%, 100.000% { opacity: 0; translate: 40px -680px; rotate: 2.5deg; }
+}
+@keyframes od-n2 {
+  0.000%, 48.545% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  49.940% { opacity: 1; }
+  55.987% { opacity: 1; }
+  58.777%, 100.000% { opacity: 0; translate: -60px -680px; rotate: -1.5deg; }
+}
+@keyframes od-n3 {
+  0.000%, 50.724% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  52.120% { opacity: 1; }
+  58.166% { opacity: 1; }
+  60.957%, 100.000% { opacity: 0; translate: 20px -680px; rotate: 3deg; }
+}
+@keyframes od-n4 {
+  0.000%, 52.904% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  54.299% { opacity: 1; }
+  60.346% { opacity: 1; }
+  63.136%, 100.000% { opacity: 0; translate: 55px -680px; rotate: -2.5deg; }
+}
+@keyframes od-n5 {
+  0.000%, 55.083% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  56.478% { opacity: 1; }
+  62.525% { opacity: 1; }
+  65.316%, 100.000% { opacity: 0; translate: -45px -680px; rotate: 1.5deg; }
+}
+@keyframes od-n6 {
+  0.000%, 57.262% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  58.658% { opacity: 1; }
+  64.704% { opacity: 1; }
+  67.495%, 100.000% { opacity: 0; translate: 10px -680px; rotate: -1deg; }
+}
+@keyframes od-n7 {
+  0.000%, 59.442% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.45,.2,.75,.75); }
+  60.837% { opacity: 1; }
+  66.884% { opacity: 1; }
+  69.674%, 100.000% { opacity: 0; translate: -20px -680px; rotate: 2deg; }
+}
+</style>
+<div class="od-panel" style="left:130px;top:390px;width:820px;height:1010px;">
+  <div class="od-hour" style="top:234px"><span>06:00</span></div><div class="od-hour" style="top:318px"><span>07:00</span></div><div class="od-hour" style="top:402px"><span>08:00</span></div><div class="od-hour" style="top:486px"><span>09:00</span></div><div class="od-hour" style="top:570px"><span>10:00</span></div><div class="od-hour" style="top:654px"><span>11:00</span></div><div class="od-hour" style="top:738px"><span>12:00</span></div><div class="od-hour" style="top:822px"><span>13:00</span></div><div class="od-hour" style="top:906px"><span>14:00</span></div><div class="od-hour" style="top:990px"><span>15:00</span></div><div class="od-hour" style="top:1074px"><span>16:00</span></div>
+  <div class="od-col" style="left:96px"></div><div class="od-col" style="left:476px"></div>
+  <div class="od-head" style="left:96px"><b>7 grudnia</b><span>Poniedziałek</span></div>
+  <div class="od-head" style="left:476px"><b>8 grudnia</b><span>Wtorek</span></div>
+  <div class="od-blocked" style="left:108px;top:154px;width:356px;height:118px;"></div>
+  <div class="od-tile " style="left:108px;top:280px;width:356px;height:160px;">
+    <div class="od-tile__name">Martyna Kowal</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">06:30 - 08:30</div>
+  </div>
+  <div class="od-tile " style="left:108px;top:658px;width:356px;height:160px;">
+    <div class="od-tile__name">Robert Jarząbek</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">11:00 - 13:00</div>
+  </div>
+  <div class="od-tile " style="left:108px;top:826px;width:356px;height:160px;">
+    <div class="od-tile__name">Mariia Prokop</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">13:00 - 15:00</div>
+  </div>
+  <div class="od-blocked" style="left:488px;top:154px;width:356px;height:160px;"></div>
+  <div class="od-tile " style="left:488px;top:322px;width:356px;height:160px;">
+    <div class="od-tile__name">Kacper Nowak</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">07:00 - 09:00</div>
+  </div>
+  <div class="od-tile " style="left:488px;top:490px;width:356px;height:160px;">
+    <div class="od-tile__name">Julia Zielińska</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">09:00 - 11:00</div>
+  </div>
+  <div class="od-blocked" style="left:488px;top:658px;width:356px;height:160px;"></div>
+  <div class="od-tile " style="left:488px;top:826px;width:356px;height:160px;">
+    <div class="od-tile__name">Oskar Lis</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">13:00 - 15:00</div>
+  </div>
+</div>
+<div class="od-dim" style="left:130px;top:390px;width:820px;height:1010px;"></div>
+<div class="od-tile od-target" style="left:238px;top:838px;width:356px;height:160px;">
+    <div class="od-tile__name">Lucjan Pluta</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">08:30 - 10:30</div>
+  </div>
+<div class="od-free" style="left:238px;top:838px;width:356px;height:160px;"><b>2 godz.</b><span>08:30 - 10:30</span></div>
+<div class="od-tile od-booked" style="left:238px;top:838px;width:356px;height:160px;">
+    <div class="od-tile__name">Natalia Wójcik</div>
+    <div class="od-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>WR7141Z</span><span>2 godz.</span></div>
+    <div class="od-tile__time">08:30 - 10:30</div>
+  </div>
+<div class="od-badge" style="left:564px;top:768px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></i><div><b>Termin znów zajęty</b><span>Natalia zarezerwowała w aplikacji</span></div></div>
+<div class="od-menu" style="left:238px;top:1016px;width:370px;">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Edytuj</div>
+  <div class="od-menu__cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-7 4-4 4m0-4 4 4"/></svg>Odwołaj</div>
+</div>
+<div class="od-veil"></div>
+<div class="od-pushes">
+<div class="od-push" style="animation: od-n0 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n1 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n2 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n3 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n4 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n5 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n6 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+<div class="od-push" style="animation: od-n7 21.5s infinite;">
+    <img class="od-push__icon" src="oskapp.png" alt="">
+    <div class="od-push__body"><div class="od-push__app">OSKAdmin<span>teraz</span></div>
+      <b>Zwolnił się termin jazdy</b>
+      <p>Pon, 7 grudnia · 08:30–10:30. Zarezerwuj, zanim zrobi to ktoś inny.</p></div>
+  </div>
+</div>
+<div class="od-modal" style="left:190px;top:470px;width:700px;height:624px;">
+  <div class="od-form">
+    <div class="od-form__title">Odwołaj zajęcia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+    <div class="od-info"><b>Lucjan Pluta</b><span>Pon, 7 grudnia · 08:30–10:30 · Artur Chmiel</span></div>
+    <div class="od-label">Powód odwołania</div>
+    <div class="od-select">Kursant odwołał po czasie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+    <div class="od-check"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Wyślij powiadomienie do kursantów o wolnym terminie</div>
+    <div class="od-buttons"><div class="od-ghost">Anuluj</div><div class="od-cta">Odwołaj</div></div>
+  </div>
+  <div class="od-done">
+    <div class="od-done__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>Zajęcia odwołane</h3>
+    <div class="od-done__status"><span>Wysyłam powiadomienia o wolnym terminie…</span><span>Powiadomienia wysłane</span></div>
+    <div class="od-count"></div>
+    <div class="od-count__label">powiadomionych kursantów</div>
+    <div class="od-bar"><i></i></div>
+  </div>
+</div>
+<div class="od-touch" style="left:413px;top:873px;animation: od-touch0 21.5s infinite;"></div>
+<div class="od-touch" style="left:293px;top:1105px;animation: od-touch1 21.5s infinite;"></div>
+<div class="od-touch" style="left:199px;top:839px;animation: od-touch2 21.5s infinite;"></div>
+<div class="od-touch" style="left:642px;top:955px;animation: od-touch3 21.5s infinite;"></div>

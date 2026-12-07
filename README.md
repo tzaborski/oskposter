@@ -53,6 +53,8 @@ W tekstach: `\n` = nowa linia, `**tekst**` = kolor akcentu (#6D47C7).
 ```json
 {
   "title": "Nazwa w galerii",
+  "still": 17.5,                       // opcjonalnie: moment animacji (s) zapisywany jako PNG
+  "created": "2026-12-07T16:52:00Z",   // data dodania — galeria sortuje od najnowszych (ustawia npm run new)
   "headline": "Czarna linia\n**Fioletowa linia**",
   "subtitle": "Opis…",
   "typography": { "headlineSize": 47, "headlineLine": 57, "headlineWeight": 700,

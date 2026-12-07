@@ -1,0 +1,38 @@
+{
+  "title": "Wyjazdy na jazdy — rolka",
+  "created": "2026-12-08T12:00",
+  "headline": "Wyjazdy na jazdy?\n**Kilku kursantów, jeden wspólny termin.**",
+  "subtitle": "Jedziesz z kursantami do miasta egzaminacyjnego? Zapisz kursantów na jednej rezerwacji, a faktyczny czas zajęć podzielisz na miejscu lub po powrocie.",
+  "caption": "Wyjazdy na jazdy? Kilku kursantów, jeden wspólny termin 🚗\n\nJedziesz z kursantami do miasta egzaminacyjnego? Zapisz kursantów na jednej rezerwacji, a faktyczny czas zajęć podzielisz na miejscu lub po powrocie.\n\n#OSKAdmin #szkołajazdy #prawojazdy #instruktor",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600,
+    "subtitleWidth": 916
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 620,
+      "y": 299,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "html",
+      "file": "scene.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "z": 5
+    }
+  ]
+}

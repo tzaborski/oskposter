@@ -29,7 +29,14 @@
     .meta { width: calc(1080px * var(--scale)); }
     .meta h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
     .meta .slug { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, monospace; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; width: calc(1080px * var(--scale)); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: calc(1080px * var(--scale)); }
+    .actions .btn { width: 100%; justify-content: center; }
+    .dropdown { position: relative; }
+    .dropdown .chevron { width: 14px; height: 14px; margin-right: -2px; }
+    .menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; min-width: max(100%, 240px); white-space: nowrap; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(40,20,90,.14); display: flex; flex-direction: column; }
+    .menu button, .menu a { font: 500 15px Inter, sans-serif; color: var(--ink); background: none; border: 0; text-align: left; padding: 12px 14px; border-radius: 10px; align-items: center; cursor: pointer; text-decoration: none; display: flex; justify-content: space-between; gap: 16px; }
+    .menu button:hover, .menu a:hover { background: var(--bg); }
+    .menu small { color: var(--muted); font-size: 13px; }
     .status { font-size: 12px; color: var(--muted); width: calc(1080px * var(--scale)); min-height: 16px; }
     .status.err { color: #c0392b; }
     .empty { padding: 80px 40px; color: var(--muted); line-height: 1.6; }
@@ -84,19 +91,38 @@
           <div class="meta"><h2></h2><div class="slug">posts/${p.slug}/</div></div>
           <div class="actions">
             <a class="btn" href="preview.html?slug=${encodeURIComponent(p.slug)}">Podgląd</a>
-            <button class="btn primary" data-export>Eksportuj @2x</button>
-            <a class="btn" data-download href="${p.export}" download="${p.slug}@2x.png" ${p.exported ? "" : "hidden"}>Pobierz PNG</a>
-            ${p.animated ? `<button class="btn primary" data-video title="Rolka 9:16 (1080×1920) — w feedzie kadr 4:5">Eksportuj MP4</button>
-            <a class="btn" data-video-download href="${p.video}" download="${p.slug}.mp4" ${p.videoExported ? "" : "hidden"}>Pobierz MP4</a>` : ""}
+            ${p.animated ? `<div class="dropdown">
+              <button class="btn primary" data-toggle aria-haspopup="menu" aria-expanded="false">Eksportuj
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="menu" role="menu" hidden>
+                <button role="menuitem" data-export>PNG @2x <small>2160×2700</small></button>
+                <button role="menuitem" data-video>MP4 rolka <small>9:16</small></button>
+                <button role="menuitem" data-video="4x5">MP4 post <small>4:5</small></button>
+              </div>
+            </div>` : `<button class="btn primary" data-toggle data-export>Eksportuj</button>`}
+            <a data-download hidden></a>
           </div>
           <div class="status">${p.exported ? "Ostatni eksport: " + new Date(p.exported).toLocaleString("pl-PL") : ""}</div>`;
         card.querySelector("h2").textContent = p.title;
-        card.querySelector("[data-export]").onclick = (e) => exportPost(p, card, e.currentTarget);
+        const toggle = card.querySelector("[data-toggle]");
+        const menu = card.querySelector(".menu");
+        if (menu) {
+          toggle.onclick = (e) => { e.stopPropagation(); const open = menu.hidden; closeMenus(); menu.hidden = !open; toggle.setAttribute("aria-expanded", open); };
+          menu.onclick = () => closeMenus();
+        }
+        card.querySelector("[data-export]").addEventListener("click", () => exportPost(p, card, toggle));
         card.dataset.slug = p.slug;
-        card.querySelector("[data-video]")?.addEventListener("click", (e) => exportVideo(p, card, e.currentTarget));
+        card.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => exportVideo(p, card, toggle, b.dataset.video)));
         grid.appendChild(card);
       }
     }
+
+    function closeMenus() {
+      grid.querySelectorAll(".menu").forEach((m) => (m.hidden = true));
+      grid.querySelectorAll("[data-toggle]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+    }
+    document.addEventListener("click", closeMenus);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
 
     async function exportPost(p, card, btn) {
       const status = card.querySelector(".status");
@@ -114,7 +140,7 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || res.statusText);
         dl.href = `${data.file}?v=${Date.now()}`;
-        dl.hidden = false;
+        dl.download = data.file.split("/").pop();
         status.textContent = `✓ Zapisano ${data.file} (2160×2700)`;
         dl.click();
       } catch (e) {
@@ -125,20 +151,20 @@
       }
     }
 
-    async function exportVideo(p, card, btn) {
+    async function exportVideo(p, card, btn, ratio) {
       const status = card.querySelector(".status");
-      const dl = card.querySelector("[data-video-download]");
+      const dl = card.querySelector("[data-download]");
       if (!isServer) { status.className = "status err"; status.textContent = "Eksport wymaga serwera: npm run dev"; return; }
       btn.disabled = true;
       status.className = "status";
       status.textContent = "Renderuję MP4…";
       try {
-        const res = await fetch(`/api/export?slug=${encodeURIComponent(p.slug)}&format=mp4`, { method: "POST" });
+        const res = await fetch(`/api/export?slug=${encodeURIComponent(p.slug)}&format=mp4${ratio ? `&ratio=${ratio}` : ""}`, { method: "POST" });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || res.statusText);
         dl.href = `${data.file}?v=${Date.now()}`;
-        dl.hidden = false;
-        status.textContent = `✓ Zapisano ${data.file} (rolka ${data.width}×${data.height}, ${data.seconds.toFixed(1)} s)`;
+        dl.download = data.file.split("/").pop();
+        status.textContent = `✓ Zapisano ${data.file} (${ratio ? "post" : "rolka"} ${data.width}×${data.height}, ${data.seconds.toFixed(1)} s)`;
         dl.click();
       } catch (e) {
         status.className = "status err";
@@ -151,7 +177,7 @@
     document.getElementById("export-all").onclick = async (e) => {
       e.currentTarget.disabled = true;
       for (const card of grid.querySelectorAll(".card")) {
-        const btn = card.querySelector("[data-export]");
+        const btn = card.querySelector("[data-toggle]");
         const status = card.querySelector(".status");
         btn.disabled = true; status.className = "status"; status.textContent = "Eksportuję…";
         const slug = card.querySelector(".slug").textContent.split("/")[1];
@@ -160,7 +186,7 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error);
           const dl = card.querySelector("[data-download]");
-          dl.href = `${data.file}?v=${Date.now()}`; dl.hidden = false;
+          dl.href = `${data.file}?v=${Date.now()}`;
           status.textContent = `✓ Zapisano ${data.file}`;
         } catch (err) { status.className = "status err"; status.textContent = "Błąd: " + err.message; }
         btn.disabled = false;

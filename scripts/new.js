@@ -18,6 +18,7 @@ fs.mkdirSync(dir, { recursive: true });
 
 const post = {
   title: slug,
+  created: new Date().toISOString(),
   headline: "Pierwsza linia nagłówka.\n**Druga linia w kolorze akcentu.**",
   subtitle: "Krótki opis funkcji w dwóch, trzech linijkach.\nWszystko w OSKAdmin.",
   typography: { headlineSize: 47, headlineLine: 57, headlineWeight: 700 },

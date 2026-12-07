@@ -1,0 +1,185 @@
+<!-- Wygenerowane przez gen.js — nie edytuj ręcznie. Pętla 20 s. -->
+<style>
+.post__header { animation: pk-header 20s infinite; }
+.pk-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; animation: pk-cam 20s infinite; }
+.pk-printer { position: absolute; left: 150px; top: 300px; width: 780px; height: 190px; z-index: 3; animation: pk-shake 20s infinite; }
+.pk-printer__lid { position: absolute; left: 70px; right: 70px; top: 0; height: 40px; border-radius: 18px 18px 0 0; background: linear-gradient(#d9d4e4, #cbc4da); }
+.pk-printer__body { position: absolute; left: 0; right: 0; top: 30px; height: 140px; border-radius: 30px; background: linear-gradient(180deg, #fbfaff 0%, #ece8f5 100%);
+  box-shadow: 0 30px 60px rgba(60,30,130,.18), 0 4px 10px rgba(60,30,130,.08), inset 0 2px 0 #fff; }
+.pk-printer__slot { position: absolute; left: 70px; right: 70px; top: 154px; height: 16px; border-radius: 8px; background: #2c2836; box-shadow: inset 0 3px 6px rgba(0,0,0,.5); }
+.pk-printer__screen { position: absolute; right: 60px; top: 62px; width: 190px; height: 56px; border-radius: 12px; background: #1f1b2b; color: #b9f5d0;
+  display: grid; place-items: center; font: 600 20px var(--display); letter-spacing: .02em; }
+.pk-printer__screen::after { content: 'Gotowa'; animation: pk-screen 20s infinite; }
+.pk-printer__led { position: absolute; right: 274px; top: 82px; width: 16px; height: 16px; border-radius: 50%; animation: pk-led 20s infinite; }
+.pk-printer__brand { position: absolute; left: 60px; top: 70px; font: 700 26px var(--display); color: #b6aecb; letter-spacing: -0.01em; }
+.pk-tray { position: absolute; left: 230px; top: 470px; width: 620px; height: 1100px; overflow: hidden; z-index: 2; }
+.pk-feed { position: absolute; left: 0; top: 0; width: 620px; height: 860px; animation: pk-feed 20s infinite; }
+.pk-paper { position: absolute; inset: 0; animation: pk-print 20s infinite; background: #fff; border-radius: 0 0 10px 10px; padding: 26px 30px; font-family: var(--text); color: #1d1b20;
+  box-shadow: 0 2px 4px rgba(40,20,90,.08), 0 24px 50px rgba(60,30,130,.14);
+  background-image: linear-gradient(180deg, rgba(0,0,0,.06), transparent 18px); }
+.pk-head { display: flex; gap: 18px; align-items: center; height: 110px; }
+.pk-photo { flex: none; width: 82px; height: 102px; border-radius: 41px; background: #eeebf4; color: #b6aecb; display: grid; place-items: center; }
+.pk-photo svg { width: 46px; height: 46px; }
+.pk-name { font: 700 28px/1.1 var(--display); letter-spacing: -0.02em; }
+.pk-num { margin-top: 4px; font: 700 18px ui-monospace, "SF Mono", Menlo, monospace; color: #4b4651; }
+.pk-meta { margin-top: 4px; font-size: 12px; font-weight: 600; color: #85808c; }
+.pk-status { margin-left: auto; align-self: flex-start; margin-top: 8px; padding: 6px 12px; border-radius: 99px; background: #dcfce7; color: #15803d; font: 700 14px var(--display); }
+.pk-sec { position: absolute; left: 18px; right: 18px; padding: 12px 12px 0; border-radius: 14px; }
+.pk-sec h3 { display: flex; align-items: center; gap: 8px; font: 700 17px var(--display); margin-bottom: 10px; }
+.pk-sec h3 svg { width: 20px; height: 20px; color: var(--accent); }
+.pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
+.pk-f span { display: block; font-size: 11px; font-weight: 600; color: #8d8894; }
+.pk-f b { font-size: 15px; font-weight: 700; }
+.pk-sec table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pk-sec th { text-align: left; font-weight: 600; color: #8d8894; padding: 6px 8px; background: #f6f5f9; }
+.pk-sec td { padding: 8px; font-weight: 600; border-bottom: 1px solid #eeecf2; }
+.pk-foot { position: absolute; left: 30px; right: 30px; bottom: 26px; padding-top: 12px; border-top: 1px dashed #d9d5e2; font-size: 11px; font-weight: 600; color: #a19caa; text-align: center; }
+.pk-badge { position: absolute; z-index: 8; display: flex; align-items: center; gap: 22px; padding: 20px 38px 20px 20px; background: #fff; border-radius: 32px; white-space: nowrap;
+  font: 600 42px var(--display); letter-spacing: -0.01em; color: var(--ink); box-shadow: 0 24px 50px rgba(60,30,130,.2), 0 4px 10px rgba(60,30,130,.08); opacity: 0; }
+.pk-badge i { width: 84px; height: 84px; border-radius: 24px; color: #fff; display: grid; place-items: center; }
+.pk-badge svg { width: 46px; height: 46px; }
+
+@keyframes pk-cam {
+  0.000%, 24.000% { transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  28.000%, 36.500% { transform: translate(-378.0px, -544.2px) scale(1.7); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  40.500%, 49.000% { transform: translate(-324.0px, -751.6px) scale(1.6); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  53.000%, 61.500% { transform: translate(-324.0px, -969.2px) scale(1.6); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  65.500%, 74.000% { transform: translate(-324.0px, -1186.8px) scale(1.6); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  78.000%, 100.000% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes pk-print {
+  0.000%, 3.500% { clip-path: inset(0 0 100% 0); }
+  7.400% { clip-path: inset(0 0 75.0% 0); }
+  8.400% { clip-path: inset(0 0 75.0% 0); }
+  11.900% { clip-path: inset(0 0 50.0% 0); }
+  12.900% { clip-path: inset(0 0 50.0% 0); }
+  16.400% { clip-path: inset(0 0 25.0% 0); }
+  17.400% { clip-path: inset(0 0 25.0% 0); }
+  21.500%, 99.950% { clip-path: inset(0 0 0% 0); }
+  100.000% { clip-path: inset(0 0 100% 0); }
+}
+@keyframes pk-feed {
+  0.000%, 96.000% { translate: 0 0; animation-timing-function: cubic-bezier(.5,0,.8,.4); }
+  99.000%, 99.950% { translate: 0 1000px; }
+  100.000% { translate: 0 0; }
+}
+@keyframes pk-shake {
+  0.000%, 3.500% { translate: 0 0; }
+  4.000% { translate: 0 -1.5px; }
+  5.000% { translate: 0 1.5px; }
+  6.000% { translate: 0 -1.5px; }
+  7.000% { translate: 0 1.5px; }
+  8.000% { translate: 0 -1.5px; }
+  9.000% { translate: 0 1.5px; }
+  10.000% { translate: 0 -1.5px; }
+  11.000% { translate: 0 1.5px; }
+  12.000% { translate: 0 -1.5px; }
+  13.000% { translate: 0 1.5px; }
+  14.000% { translate: 0 -1.5px; }
+  15.000% { translate: 0 1.5px; }
+  16.000% { translate: 0 -1.5px; }
+  17.000% { translate: 0 1.5px; }
+  18.000% { translate: 0 -1.5px; }
+  19.000% { translate: 0 1.5px; }
+  20.000% { translate: 0 -1.5px; }
+  21.000% { translate: 0 1.5px; }
+  21.500%, 100.000% { translate: 0 0; }
+}
+@keyframes pk-led {
+  0.000%, 3.500% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  5.500% { background: #a7f3d0; box-shadow: none; }
+  7.500% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  9.500% { background: #a7f3d0; box-shadow: none; }
+  11.500% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  13.500% { background: #a7f3d0; box-shadow: none; }
+  15.500% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  17.500% { background: #a7f3d0; box-shadow: none; }
+  19.500% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  21.500%, 100.000% { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.7); }
+}
+@keyframes pk-screen {
+  0.000%, 3.450% { content: 'Gotowa'; }
+  3.500%, 21.450% { content: 'Pobieranie…'; }
+  21.500%, 100.000% { content: 'Gotowa'; }
+}
+@keyframes pk-header {
+  0.000%, 24.000% { opacity: 1; }
+  26.000%, 74.000% { opacity: 0; }
+  77.000%, 100.000% { opacity: 1; }
+}
+@keyframes pk-hl-personal {
+  0.000%, 26.400% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+  28.000%, 36.500% { box-shadow: 0 0 0 2px rgba(109,71,199,.55); background: rgba(109,71,199,.04); }
+  38.500%, 100.000% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+}
+@keyframes pk-hl-owned {
+  0.000%, 38.900% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+  40.500%, 49.000% { box-shadow: 0 0 0 2px rgba(109,71,199,.55); background: rgba(109,71,199,.04); }
+  51.000%, 100.000% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+}
+@keyframes pk-hl-health {
+  0.000%, 51.400% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+  53.000%, 61.500% { box-shadow: 0 0 0 2px rgba(109,71,199,.55); background: rgba(109,71,199,.04); }
+  63.500%, 100.000% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+}
+@keyframes pk-hl-bans {
+  0.000%, 63.900% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+  65.500%, 74.000% { box-shadow: 0 0 0 2px rgba(109,71,199,.55); background: rgba(109,71,199,.04); }
+  76.000%, 100.000% { box-shadow: 0 0 0 0 rgba(109,71,199,0); background: rgba(109,71,199,0); }
+}
+@keyframes pk-b0 {
+  0.000%, 79.000% { opacity: 0; scale: .5; translate: 0 50px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  81.500%, 95.000% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  97.000%, 100.000% { opacity: 0; scale: .9; translate: 0 -30px; }
+}
+@keyframes pk-b1 {
+  0.000%, 80.500% { opacity: 0; scale: .5; translate: 0 50px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  83.000%, 95.000% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  97.000%, 100.000% { opacity: 0; scale: .9; translate: 0 -30px; }
+}
+@keyframes pk-b2 {
+  0.000%, 82.000% { opacity: 0; scale: .5; translate: 0 50px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  84.500%, 95.000% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  97.000%, 100.000% { opacity: 0; scale: .9; translate: 0 -30px; }
+}
+@keyframes pk-b3 {
+  0.000%, 83.500% { opacity: 0; scale: .5; translate: 0 50px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  86.000%, 95.000% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  97.000%, 100.000% { opacity: 0; scale: .9; translate: 0 -30px; }
+}
+</style>
+<div class="pk-cam">
+  <div class="pk-tray"><div class="pk-feed"><div class="pk-paper">
+  <div class="pk-head">
+    <div class="pk-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div>
+    <div class="pk-who">
+      <div class="pk-name">Anna Nowicka</div>
+      <div class="pk-num">00381-24561-00002-38472</div>
+      <div class="pk-meta">Profil pobrano: 08.12.2026 10:42 · Ostatnia aktualizacja: 08.12.2026</div>
+    </div>
+    <div class="pk-status">Pobrano</div>
+  </div>
+  <section class="pk-sec" style="top:158px;height:196px;animation: pk-hl-personal 20s infinite;"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Dane osobowe</h3><div class="pk-grid">
+    <div class="pk-f"><span>Imię i nazwisko</span><b>Anna Nowicka</b></div><div class="pk-f"><span>Data urodzenia</span><b>2008-04-17</b></div>
+    <div class="pk-f"><span>PESEL</span><b>08241•••••</b></div><div class="pk-f"><span>Obywatelstwo</span><b>POLSKA</b></div>
+    <div class="pk-f"><span>Numer kontaktowy</span><b>600 000 000</b></div><div class="pk-f"><span>Email</span><b>anna@example.com</b></div>
+    <div class="pk-f"><span>Adres</span><b>ul. Długa 12/4, 00-001 Miasto</b></div><div class="pk-f"><span>Rodzaj wniosku</span><b>Prawo jazdy · kat. B</b></div>
+  </div></section>
+  <section class="pk-sec" style="top:372px;height:118px;animation: pk-hl-owned 20s infinite;"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Posiadane uprawnienia</h3><table><thead><tr><th>Rodzaj</th><th>Kategorie</th><th>Numer</th><th>Data wydania</th><th>Wydany przez</th></tr></thead><tbody><tr><td>Prawo jazdy</td><td>AM (ważny do 2035-03-02)</td><td>00412/19/1465</td><td>2019-03-02</td><td>Starosta Powiatowy</td></tr></tbody></table></section>
+  <section class="pk-sec" style="top:508px;height:118px;animation: pk-hl-health 20s infinite;"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Orzeczenia lekarskie</h3><table><thead><tr><th>Numer</th><th>Data wydania</th><th>Kolejne badanie</th><th>Rodzaj</th><th>Kat.</th><th>Ograniczenia</th></tr></thead><tbody><tr><td>LEK/0815/2026</td><td>2026-10-14</td><td>2041-10-14</td><td>Kierowca</td><td>B</td><td>–</td></tr></tbody></table></section>
+  <section class="pk-sec" style="top:644px;height:118px;animation: pk-hl-bans 20s infinite;"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>Zakazy / Cofnięcia</h3><table><thead><tr><th>Rodzaj</th><th>Organ</th><th>Data wydania</th><th>Data zakazu</th><th>Kat.</th></tr></thead><tbody><tr><td>Cofnięcie</td><td>Starosta Powiatowy</td><td>2023-05-20</td><td>2023-06-01</td><td>AM</td></tr></tbody></table></section>
+  <div class="pk-foot">Przegląd Profilu Kandydata na Kierowcę · OSKAdmin</div>
+</div></div></div>
+  <div class="pk-printer">
+    <div class="pk-printer__lid"></div>
+    <div class="pk-printer__body"></div>
+    <div class="pk-printer__brand">PKK</div>
+    <div class="pk-printer__led"></div>
+    <div class="pk-printer__screen"></div>
+    <div class="pk-printer__slot"></div>
+  </div>
+</div>
+<div class="pk-badge" style="left:80px;top:770px;rotate:-3deg;animation: pk-b0 20s infinite;"><i style="background:#22c55e;box-shadow:0 10px 22px #22c55e66"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></i>Pobranie</div>
+<div class="pk-badge" style="left:610px;top:820px;rotate:2.5deg;animation: pk-b1 20s infinite;"><i style="background:#f59e0b;box-shadow:0 10px 22px #f59e0b66"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i>Zwrot</div>
+<div class="pk-badge" style="left:110px;top:960px;rotate:2deg;animation: pk-b2 20s infinite;"><i style="background:#3b82f6;box-shadow:0 10px 22px #3b82f666"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></i>Aktualizacja</div>
+<div class="pk-badge" style="left:470px;top:1020px;rotate:-2deg;animation: pk-b3 20s infinite;"><i style="background:#ec4899;box-shadow:0 10px 22px #ec489966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></i>Uwolnienie PKK</div>

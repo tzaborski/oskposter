@@ -1,0 +1,39 @@
+{
+  "title": "Pełna obsługa PKK — rolka",
+  "created": "2026-12-08T15:00",
+  "still": 17.5,
+  "headline": "PKK to znacznie więcej,\n**niż kolejne pole do wypełnienia.**",
+  "subtitle": "Pełna obsługa PKK bez ograniczeń ilościowych. Pobieraj, aktualizuj i zwracaj. Aplikacja podpowiada, a Ty decydujesz jakie dane zostają zapisane na profilu.",
+  "caption": "PKK to znacznie więcej, niż kolejne pole do wypełnienia 🪪\n\nPełna obsługa PKK bez ograniczeń ilościowych. Pobieraj, aktualizuj i zwracaj. Aplikacja podpowiada, Ty decydujesz jakie dane zostają zapisane na profilu.\n\n#OSKAdmin #szkołajazdy #prawojazdy #PKK",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600,
+    "subtitleWidth": 916
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 620,
+      "y": 299,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "html",
+      "file": "scene.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "z": 5
+    }
+  ]
+}

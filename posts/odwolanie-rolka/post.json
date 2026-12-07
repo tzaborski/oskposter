@@ -1,0 +1,20 @@
+{
+  "title": "Późne odwołania — rolka",
+  "created": "2026-12-07T20:00",
+  "headline": "Późne odwołania\n**to (mniejszy) problem.**",
+  "subtitle": "Kursant odwołał w ostatniej chwili? Aplikacja automatycznie dobiera i wysyła powiadomienia innym kursantom, którzy mogą wypełnić lukę w grafiku.",
+  "caption": "Późne odwołania to (mniejszy) problem ⏰\n\nKursant odwołał w ostatniej chwili? Aplikacja automatycznie dobiera i wysyła powiadomienia innym kursantom, którzy mogą wypełnić lukę w grafiku.\n\n#OSKAdmin #szkołajazdy #prawojazdy #instruktor",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600,
+    "subtitleWidth": 916
+  },
+  "ellipses": [
+    { "x": -247, "y": 879, "size": 665, "opacity": 0.15 },
+    { "x": 620, "y": 299, "size": 665, "opacity": 0.2 }
+  ],
+  "layers": [
+    { "type": "html", "file": "scene.html", "x": 0, "y": 0, "w": 1080, "h": 1350, "z": 5 }
+  ]
+}

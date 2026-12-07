@@ -1,0 +1,223 @@
+<!-- Wygenerowane przez gen.js — nie edytuj ręcznie. Pętla 15 s. -->
+<style>
+.wy-panel { position: absolute; overflow: hidden; isolation: isolate; background: #fff; border-radius: 36px; font-family: var(--display);
+  box-shadow: 0 2px 4px rgba(40,20,90,.06), 0 30px 70px rgba(60,30,130,.16); }
+.wy-hour { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #ecebf0; }
+.wy-hour span { position: absolute; left: 0; width: 80px; top: -13px; text-align: right; font: 500 20px/26px var(--display); color: #a19caa; background: #fff; }
+.wy-col { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #f0eff3; }
+.wy-blocked { position: absolute; border-radius: 22px; background: repeating-linear-gradient(135deg, #e6e6ea 0 14px, #eeeef1 14px 28px); }
+.wy-lesson { position: absolute; border-radius: 22px; padding: 14px 20px; background: #13b8a6; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.wy-lesson b { font-size: 26px; font-weight: 600; white-space: nowrap; }
+.wy-lesson span { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; opacity: .88; }
+.wy-lesson svg { width: 22px; height: 22px; }
+.wy-lesson em { font-style: normal; font-size: 22px; font-weight: 600; }
+.wy-tile, .wy-groupTile { position: absolute; border-radius: 26px; font-family: var(--display); }
+.wy-tile { border: 5px dashed #10b09e; background: #f7f8fa; color: #0b9a8a; animation: wy-target 15s infinite; }
+.wy-groupTile { color: #fff; background: linear-gradient(160deg, #13b8a6 0%, #2cc4b2 55%, #7ddccf 100%); box-shadow: 0 20px 40px rgba(16,150,135,.25); opacity: 0; animation: wy-group 15s infinite; }
+.wy-tile__title { position: absolute; left: 22px; right: 22px; top: 18px; font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.01em; }
+.wy-tile__time { position: absolute; left: 22px; top: 58px; font-size: 30px; line-height: 38px; font-weight: 600; }
+.wy-tile__meta { position: absolute; left: 22px; top: 102px; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 28px; font-weight: 500; opacity: .85; }
+.wy-tile__meta svg { width: 26px; height: 26px; }
+.wy-tile__meta span { margin-left: 14px; }
+.wy-tile .wy-tile__title, .wy-tile .wy-tile__time, .wy-tile .wy-tile__meta { margin: -5px; }
+.wy-tile .wy-row { margin-left: -5px; margin-top: -5px; }
+.wy-row { position: absolute; left: 22px; right: 22px; height: 52px; }
+.wy-row__empty, .wy-row__filled { position: absolute; inset: 0; display: flex; align-items: center; gap: 18px; font-size: 27px; font-weight: 600; white-space: nowrap; transform-origin: 26px 50%; }
+.wy-row__empty i { width: 44px; height: 44px; margin: 4px; border-radius: 50%; border: 4px dashed currentColor; }
+.wy-av { flex: none; display: block; border-radius: 50%; line-height: 0; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.wy-av svg { display: block; }
+.wy-sheetbox { position: absolute; left: 0; top: 0; }
+.wy-sheet { position: absolute; background: #fff; border-radius: 34px 34px 0 0; box-shadow: 0 -16px 40px rgba(60,30,130,.14); font-family: var(--display); }
+.wy-sheet__title { position: absolute; left: 34px; top: 20px; font-size: 24px; font-weight: 600; color: var(--muted); }
+.wy-drag { position: absolute; width: 300px; height: 92px; z-index: 6; }
+.wy-chip { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #fff; border: 2px solid #ece8f5; border-radius: 24px; font-family: var(--display); }
+.wy-chip--static { inset: auto; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+.wy-chip b { display: block; font-size: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.wy-chip div > span { font-size: 18px; font-weight: 500; color: var(--muted); }
+.wy-touch { position: absolute; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,.45) 60%, rgba(255,255,255,.25) 100%);
+  border: 2px solid rgba(255,255,255,.95); box-shadow: 0 6px 18px rgba(30,20,60,.28); opacity: 0; }
+.wy-badge { position: absolute; z-index: 7; padding: 18px 22px; background: #fff; border-radius: 26px; rotate: 2deg; font-family: var(--display);
+  box-shadow: 0 24px 50px rgba(60,30,130,.2), 0 4px 10px rgba(60,30,130,.08); opacity: 0; animation: wy-badge 15s infinite; }
+.wy-badge--2 { rotate: -2deg; animation: wy-badge2 15s infinite; }
+.wy-badge__head { display: flex; align-items: center; gap: 16px; }
+.wy-badge__head i { width: 56px; height: 56px; border-radius: 17px; background: #efe9fb; color: var(--accent); display: grid; place-items: center; }
+.wy-badge__head svg { width: 30px; height: 30px; }
+.wy-badge__head b { display: block; font-size: 26px; font-weight: 600; color: var(--ink); }
+.wy-badge__head span { font-size: 19px; font-weight: 500; color: var(--muted); }
+.wy-badge__tags { display: flex; gap: 8px; margin-top: 14px; }
+.wy-badge__tags span { font: 600 19px/1 var(--display); padding: 10px 13px; border-radius: 10px; background: #ddf5f0; color: #0b9a8a; white-space: nowrap; }
+.wy-badge__tags span.muted { background: #f4f3f7; color: #625d68; }
+
+@keyframes wy-drag0 {
+  0.000%, 9.333% { translate: 0px 0px; animation-timing-function: cubic-bezier(.45,0,.35,1); }
+  18.667%, 91.333% { translate: 186px -540px; }
+  91.467%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-card0 {
+  0.000%, 6.667% { opacity: 1; scale: 1; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+  8.667%, 18.667% { opacity: 1; scale: 1.06; rotate: -3deg; box-shadow: 0 30px 60px rgba(60,30,130,.28); }
+  20.000% { opacity: 1; scale: .9; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+  21.667%, 92.000% { opacity: 0; scale: .7; rotate: 0deg; }
+  95.333%, 100.000% { opacity: 1; scale: 1; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+}
+@keyframes wy-touch0 {
+  0.000%, 5.000% { opacity: 0; scale: 1.25; }
+  6.667%, 20.000% { opacity: 1; scale: .85; }
+  21.667%, 100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes wy-empty0 {
+  0.000%, 20.333% { opacity: 1; }
+  21.333%, 91.333% { opacity: 0; }
+  94.667%, 100.000% { opacity: 1; }
+}
+@keyframes wy-filled0 {
+  0.000%, 20.333% { opacity: 0; scale: .6; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  22.667%, 91.333% { opacity: 1; scale: 1; }
+  93.333%, 100.000% { opacity: 0; scale: 1; }
+}
+@keyframes wy-drag1 {
+  0.000%, 21.667% { translate: 0 0; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  24.667%, 28.667% { translate: -316px 0px; animation-timing-function: cubic-bezier(.45,0,.35,1); }
+  38.000%, 91.333% { translate: -446px -476px; }
+  91.467%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-card1 {
+  0.000%, 26.000% { opacity: 1; scale: 1; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+  28.000%, 38.000% { opacity: 1; scale: 1.06; rotate: -3deg; box-shadow: 0 30px 60px rgba(60,30,130,.28); }
+  39.333% { opacity: 1; scale: .9; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+  41.000%, 92.000% { opacity: 0; scale: .7; rotate: 0deg; }
+  95.333%, 100.000% { opacity: 1; scale: 1; rotate: 0deg; box-shadow: 0 10px 24px rgba(60,30,130,.12); }
+}
+@keyframes wy-touch1 {
+  0.000%, 24.333% { opacity: 0; scale: 1.25; }
+  26.000%, 39.333% { opacity: 1; scale: .85; }
+  41.000%, 100.000% { opacity: 0; scale: 1.15; }
+}
+@keyframes wy-empty1 {
+  0.000%, 39.667% { opacity: 1; }
+  40.667%, 91.333% { opacity: 0; }
+  94.667%, 100.000% { opacity: 1; }
+}
+@keyframes wy-filled1 {
+  0.000%, 39.667% { opacity: 0; scale: .6; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  42.000%, 91.333% { opacity: 1; scale: 1; }
+  93.333%, 100.000% { opacity: 0; scale: 1; }
+}
+@keyframes wy-list0 {
+  0.000%, 21.667% { translate: 0 0; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  24.667%, 41.000% { translate: -316px 0px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  44.000%, 91.333% { translate: -316px 0px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  94.667%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-list1 {
+  0.000%, 21.667% { translate: 0 0; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  24.667%, 41.000% { translate: 632px -108px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  44.000%, 91.333% { translate: 316px -108px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  94.667%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-list2 {
+  0.000%, 21.667% { translate: 0 0; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  24.667%, 41.000% { translate: -316px 0px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  44.000%, 91.333% { translate: 316px -108px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  94.667%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-list3 {
+  0.000%, 21.667% { translate: 0 0; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  24.667%, 41.000% { translate: -316px 0px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  44.000%, 91.333% { translate: -632px 0px; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  94.667%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-target {
+  0.000%, 17.667% { scale: 1; background: #f7f8fa; }
+  19.333% { scale: 1.02; background: #e2f7f3; }
+  21.667%, 37.000% { scale: 1; background: #f7f8fa; }
+  38.667% { scale: 1.02; background: #e2f7f3; }
+  41.000%, 100.000% { scale: 1; background: #f7f8fa; }
+}
+@keyframes wy-group {
+  0.000%, 44.667% { opacity: 0; scale: .97; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  47.667%, 91.333% { opacity: 1; scale: 1; }
+  94.000%, 100.000% { opacity: 0; scale: 1; }
+}
+@keyframes wy-badge {
+  0.000%, 50.000% { opacity: 0; scale: .6; translate: -40px 10px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  53.333%, 89.333% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  91.333%, 100.000% { opacity: 0; scale: .92; translate: 0 -20px; }
+}
+@keyframes wy-tag0 {
+  0.000%, 52.667% { opacity: 0; scale: .5; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  54.667%, 100.000% { opacity: 1; scale: 1; }
+}
+@keyframes wy-tag1 {
+  0.000%, 54.333% { opacity: 0; scale: .5; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  56.333%, 100.000% { opacity: 1; scale: 1; }
+}
+@keyframes wy-tag2 {
+  0.000%, 56.000% { opacity: 0; scale: .5; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  58.000%, 100.000% { opacity: 1; scale: 1; }
+}
+@keyframes wy-tag3 {
+  0.000%, 57.667% { opacity: 0; scale: .5; animation-timing-function: cubic-bezier(.3,1.6,.5,1); }
+  59.667%, 100.000% { opacity: 1; scale: 1; }
+}
+@keyframes wy-sheetbox {
+  0.000%, 44.000% { translate: 0 0; animation-timing-function: cubic-bezier(.5,0,.75,0); }
+  48.000%, 86.667% { translate: 0 340px; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+  90.667%, 100.000% { translate: 0 0; }
+}
+@keyframes wy-badge2 {
+  0.000%, 51.667% { opacity: 0; scale: .6; translate: 40px 10px; animation-timing-function: cubic-bezier(.3,1.5,.5,1); }
+  55.000%, 89.333% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  91.333%, 100.000% { opacity: 0; scale: .92; translate: 0 -20px; }
+}
+</style>
+<div class="wy-panel" style="left:150px;top:370px;width:780px;height:1000px;">
+  <div class="wy-hour" style="top:36px"><span>07:00</span></div><div class="wy-hour" style="top:108px"><span>08:00</span></div><div class="wy-hour" style="top:180px"><span>09:00</span></div><div class="wy-hour" style="top:252px"><span>10:00</span></div><div class="wy-hour" style="top:324px"><span>11:00</span></div><div class="wy-hour" style="top:396px"><span>12:00</span></div><div class="wy-hour" style="top:468px"><span>13:00</span></div><div class="wy-hour" style="top:540px"><span>14:00</span></div><div class="wy-hour" style="top:612px"><span>15:00</span></div><div class="wy-hour" style="top:684px"><span>16:00</span></div><div class="wy-hour" style="top:756px"><span>17:00</span></div><div class="wy-hour" style="top:828px"><span>18:00</span></div><div class="wy-hour" style="top:900px"><span>19:00</span></div><div class="wy-hour" style="top:972px"><span>20:00</span></div>
+  <div class="wy-col" style="left:96px"></div><div class="wy-col" style="left:496px"></div>
+  <div class="wy-lesson" style="left:508px;top:112px;width:376px;height:136px;"><b>Oliwia Sowa</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>WR7141Z</span><em>08:00 - 10:00</em></div>
+  <div class="wy-lesson" style="left:508px;top:256px;width:376px;height:136px;"><b>Filip Bąk</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>WR7141Z</span><em>10:00 - 12:00</em></div>
+  <div class="wy-blocked" style="left:508px;top:400px;width:376px;height:64px;"></div>
+  <div class="wy-lesson" style="left:508px;top:472px;width:376px;height:136px;"><b>Maja Lis</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>WR7141Z</span><em>13:00 - 15:00</em></div>
+</div>
+<div class="wy-tile" style="left:258px;top:482px;width:376px;height:424px;">
+  <div class="wy-tile__title">Wyjazd Rzeszów</div>
+  <div class="wy-tile__time">08:00 - 14:00</div>
+  <div class="wy-tile__meta">6 godz. · 2 miejsca</div>
+  <div class="wy-row" style="top:150px">
+      <div class="wy-row__empty" style="animation: wy-empty0 15s infinite;"><i></i>Wolne miejsce</div>
+      <div class="wy-row__filled" style="animation: wy-filled0 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="52" height="52"><mask id="wy1_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy1_R_0_)"><rect width="36" height="36" fill="#FCF7D3"></rect><rect x="0" y="0" width="36" height="36" transform="translate(3 3) rotate(201 18 18) scale(1)" fill="#BDEADB" rx="36"></rect><g transform="translate(-1 -1) rotate(-1 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="13" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="21" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span>Ola Wiśniewska</div>
+    </div>
+<div class="wy-row" style="top:214px">
+      <div class="wy-row__empty" style="animation: wy-empty1 15s infinite;"><i></i>Wolne miejsce</div>
+      <div class="wy-row__filled" style="animation: wy-filled1 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="52" height="52"><mask id="wy3_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy3_R_0_)"><rect width="36" height="36" fill="#C9B8F5"></rect><rect x="0" y="0" width="36" height="36" transform="translate(8 0) rotate(354 18 18) scale(1)" fill="#FCF7D3" rx="6"></rect><g transform="translate(4 -1) rotate(4 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="10" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="24" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span>Kuba Zając</div>
+    </div>
+</div>
+<div class="wy-groupTile" style="left:258px;top:482px;width:376px;height:424px;">
+  <div class="wy-tile__title">Wyjazd Rzeszów</div>
+  <div class="wy-tile__time">Grupa · 08:00 - 14:00</div>
+  <div class="wy-tile__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>WR7141Z<span>6 godz.</span></div>
+  <div class="wy-row" style="top:150px"><div class="wy-row__filled" style="opacity:1"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="52" height="52"><mask id="wy5_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy5_R_0_)"><rect width="36" height="36" fill="#FCF7D3"></rect><rect x="0" y="0" width="36" height="36" transform="translate(3 3) rotate(201 18 18) scale(1)" fill="#BDEADB" rx="36"></rect><g transform="translate(-1 -1) rotate(-1 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="13" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="21" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span>Ola Wiśniewska</div></div>
+<div class="wy-row" style="top:214px"><div class="wy-row__filled" style="opacity:1"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="52" height="52"><mask id="wy6_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy6_R_0_)"><rect width="36" height="36" fill="#C9B8F5"></rect><rect x="0" y="0" width="36" height="36" transform="translate(8 0) rotate(354 18 18) scale(1)" fill="#FCF7D3" rx="6"></rect><g transform="translate(4 -1) rotate(4 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="10" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="24" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span>Kuba Zając</div></div>
+</div>
+<div class="wy-badge" style="left:594px;top:732px">
+  <div class="wy-badge__head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><div><b>Czas podzielisz na miejscu</b><span>wyjazd 6 godz.</span></div></div>
+  <div class="wy-badge__tags"><span class="muted" style="animation: wy-tag0 15s infinite;">Dojazd 1 g.</span><span class="" style="animation: wy-tag1 15s infinite;">Ola 2 g.</span><span class="" style="animation: wy-tag2 15s infinite;">Kuba 2 g.</span><span class="muted" style="animation: wy-tag3 15s infinite;">Powrót 1 g.</span></div>
+</div>
+<div class="wy-badge wy-badge--2" style="left:198px;top:946px">
+  <div class="wy-badge__head"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v1a1 1 0 0 0 1 1h8"/><circle cx="17" cy="17" r="4"/><path d="m15.5 17 1 1 2-2"/></svg></i><div><b>Z opcją potwierdzenia przybycia</b></div></div>
+</div>
+<div class="wy-sheetbox" style="animation: wy-sheetbox 15s infinite;"><div class="wy-sheet" style="left:40px;top:1090px;width:1000px;height:300px;"><div class="wy-sheet__title">Kursanci</div>
+</div>
+<div class="wy-chip wy-chip--static" style="left:390px;top:1152px;width:300px;height:92px;animation: wy-list0 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy7_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy7_R_0_)"><rect width="36" height="36" fill="#C9B8F5"></rect><rect x="0" y="0" width="36" height="36" transform="translate(-5 9) rotate(349 18 18) scale(1.1)" fill="#FCF7D3" rx="36"></rect><g transform="translate(-5 4.5) rotate(-9 18 18)"><path d="M13,20 a1,0.75 0 0,0 10,0" fill="#000000"></path><rect x="10" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="24" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Natalia Wójcik</b><span>kat. B · 14/30 godz.</span></div></div>
+<div class="wy-chip wy-chip--static" style="left:74px;top:1260px;width:300px;height:92px;animation: wy-list1 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy8_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy8_R_0_)"><rect width="36" height="36" fill="#BDEADB"></rect><rect x="0" y="0" width="36" height="36" transform="translate(8 8) rotate(158 18 18) scale(1.2)" fill="#F7C59F" rx="6"></rect><g transform="translate(4 4) rotate(8 18 18)"><path d="M13,21 a1,0.75 0 0,0 10,0" fill="#000000"></path><rect x="11" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="23" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Bartek Kowalczyk</b><span>kat. B · 9/30 godz.</span></div></div>
+<div class="wy-chip wy-chip--static" style="left:390px;top:1260px;width:300px;height:92px;animation: wy-list2 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy9_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy9_R_0_)"><rect width="36" height="36" fill="#EDEADE"></rect><rect x="0" y="0" width="36" height="36" transform="translate(7 7) rotate(97 18 18) scale(1.1)" fill="#C9B8F5" rx="6"></rect><g transform="translate(3.5 3.5) rotate(7 18 18)"><path d="M13,20 a1,0.75 0 0,0 10,0" fill="#000000"></path><rect x="12" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="22" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Julia Zielińska</b><span>kat. B · 28/30 godz.</span></div></div>
+<div class="wy-chip wy-chip--static" style="left:706px;top:1260px;width:300px;height:92px;animation: wy-list3 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy10_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy10_R_0_)"><rect width="36" height="36" fill="#EDEADE"></rect><rect x="0" y="0" width="36" height="36" transform="translate(6 2) rotate(292 18 18) scale(1.1)" fill="#C9B8F5" rx="6"></rect><g transform="translate(4 -1) rotate(-2 18 18)"><path d="M15 20c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="12" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="22" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Szymon Duda</b><span>kat. A · 6/20 godz.</span></div></div></div>
+<div class="wy-drag" style="left:74px;top:1152px;animation: wy-drag0 15s infinite;">
+    <div class="wy-chip" style="animation: wy-card0 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy2_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy2_R_0_)"><rect width="36" height="36" fill="#FCF7D3"></rect><rect x="0" y="0" width="36" height="36" transform="translate(3 3) rotate(201 18 18) scale(1)" fill="#BDEADB" rx="36"></rect><g transform="translate(-1 -1) rotate(-1 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="13" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="21" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Ola Wiśniewska</b><span>kat. B · 22/30 godz.</span></div></div>
+    <div class="wy-touch" style="left:180px;top:-9px;animation: wy-touch0 15s infinite;"></div>
+  </div>
+<div class="wy-drag" style="left:706px;top:1152px;animation: wy-drag1 15s infinite;">
+    <div class="wy-chip" style="animation: wy-card1 15s infinite;"><span class="wy-av"><svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="60" height="60"><mask id="wy4_R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36"><rect width="36" height="36" rx="72" fill="#FFFFFF"></rect></mask><g mask="url(#wy4_R_0_)"><rect width="36" height="36" fill="#C9B8F5"></rect><rect x="0" y="0" width="36" height="36" transform="translate(8 0) rotate(354 18 18) scale(1)" fill="#FCF7D3" rx="6"></rect><g transform="translate(4 -1) rotate(4 18 18)"><path d="M15 19c2 1 4 1 6 0" stroke="#000000" fill="none" stroke-linecap="round"></path><rect x="10" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect><rect x="24" y="14" width="1.5" height="2" rx="1" stroke="none" fill="#000000"></rect></g></g></svg></span><div><b>Kuba Zając</b><span>kat. B · 26/30 godz.</span></div></div>
+    <div class="wy-touch" style="left:180px;top:-9px;animation: wy-touch1 15s infinite;"></div>
+  </div>

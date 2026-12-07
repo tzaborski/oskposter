@@ -1,0 +1,38 @@
+{
+  "title": "Dokumenty do urzędu — rolka",
+  "created": "2026-12-08",
+  "headline": "Dokumenty do urzędu\n**na wzorach, które akceptuje.**",
+  "subtitle": "Zgłoszenia kursów, harmonogramy zajęć i raporty roczne generują się według wytycznych Twojego urzędu. Gotowa baza szablonów plus nasze wsparcie w dostosowaniu.",
+  "caption": "Dokumenty do urzędu na wzorach, które akceptuje 📄\n\nZgłoszenia kursów, harmonogramy zajęć i raporty roczne generują się według wytycznych Twojego urzędu. Gotowa baza szablonów plus nasze wsparcie w dostosowaniu.\n\n#OSKAdmin #szkołajazdy #prawojazdy #OSK",
+  "typography": {
+    "headlineSize": 47,
+    "headlineLine": 57,
+    "headlineWeight": 600,
+    "subtitleWidth": 916
+  },
+  "ellipses": [
+    {
+      "x": -247,
+      "y": 879,
+      "size": 665,
+      "opacity": 0.15
+    },
+    {
+      "x": 620,
+      "y": 299,
+      "size": 665,
+      "opacity": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "html",
+      "file": "scene.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "z": 5
+    }
+  ]
+}
