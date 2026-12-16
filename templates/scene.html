@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+  body { margin: 0; display: grid; place-items: center; min-height: 100vh; background: #222; }
+  .post { position: relative; overflow: hidden; width: 1080px; height: 1350px; background: {{background}}; }
+  iframe { position: absolute; top: 50%; left: 50%; border: 0; display: block; }
+</style>
+<div class="post" data-still="{{still}}" data-duration="{{duration}}">
+  <iframe title="{{title}}"></iframe>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const post = document.querySelector(".post");
+  const frame = post.querySelector("iframe");
+  const height = params.has("reel") ? 1920 : 1350;
+  post.style.height = height + "px";
+  const scale = Math.min(1080 / {{width}}, height / {{height}});
+  frame.width = {{width}};
+  frame.height = {{height}};
+  frame.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+  frame.src = "scene/index.html" + location.search;
+  if (!params.has("bare")) {
+    const fit = () => post.style.zoom = Math.min(innerWidth / 1080, innerHeight / height, 1);
+    addEventListener("resize", fit);
+    fit();
+  }
+</script>
+</html>

@@ -11,7 +11,8 @@
     "build": "node scripts/build.js",
     "new": "node scripts/new.js",
     "export": "node scripts/export.js",
-    "video": "node scripts/export.js --mp4"
+    "video": "node scripts/export.js --mp4",
+    "drive": "node scripts/drive.js"
   },
   "dependencies": {
     "boring-avatars": "^2.0.4",

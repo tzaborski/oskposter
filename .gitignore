@@ -5,6 +5,7 @@ node_modules/
 posts/*/index.html
 posts/manifest.json
 export/
+drive/
 
 # lokalne ustawienia
 .claude/settings.local.json

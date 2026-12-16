@@ -11,6 +11,23 @@ npm run export         # wszystkie posty → export/<slug>@2x.png (lub: npm run 
 npm run video -- slug  # animowany post → export/<slug>.mp4 — rolka 9:16 (1080×1920, H.264, 30 fps, jedna pętla)
                        #   --post → export/<slug>-4x5.mp4 (1080×1350, gdy wideo nie idzie jako rolka)
                        #   opcje: --fps=60 --scale=2 (2160×2700) --loops=2 --seconds=10
+npm run drive          # drive/index.html — lista plików z drive/ do pobrania (grafiki @2x i MP4 kopiuje z export/ sam)
+```
+
+## drive/ — pliki do pobrania
+
+`npm run drive` kopiuje nowe i zmienione `export/*@2x.png` i `export/*.mp4` do `drive/`, a potem generuje `drive/index.html` z listą plików z `drive/` (najnowsze projekty na górze, według `created` z `post.json`). Linki mają atrybut
+`download`, więc przeglądarka pobiera plik zamiast go odtwarzać. Na telefonie jest też przycisk „Zapisz w galerii”
+(arkusz udostępniania → „Zapisz wideo” na iPhonie) — działa tylko przez HTTPS. Żeby wymusić pobieranie także przy otwarciu
+linku do pliku bezpośrednio, dodaj w konfiguracji nginx (ścieżkę dopasuj do serwera):
+
+```nginx
+location /drive/ {
+    autoindex off;
+    location ~* \.(mp4|mov|webm|png|jpe?g)$ {
+        add_header Content-Disposition "attachment";
+    }
+}
 ```
 
 ## Podgląd

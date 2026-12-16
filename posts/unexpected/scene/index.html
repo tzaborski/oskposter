@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spodziewaj się niespodziewanego — teaser</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+.atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse 66% 45% at 50% 85%,#09222d66,transparent 80%);pointer-events:none}
+.copy{position:absolute;top:310px;left:55px;right:55px;text-align:center;z-index:3}
+h1{margin:0;font-size:94px;line-height:1.04;letter-spacing:-6px;font-weight:600}h1 span{display:block;will-change:transform,opacity,filter}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.countdown{margin:81px auto 0;display:flex;justify-content:center;align-items:flex-start;gap:37px;font-variant-numeric:tabular-nums}.unit{width:148px}.value{display:block;font-size:82px;line-height:1.1;font-weight:300;letter-spacing:-3px}.label{display:block;margin-top:18px;font-size:17px;letter-spacing:4px;text-transform:uppercase;color:#797e89}.divider{height:55px;width:1px;background:linear-gradient(transparent,#66717d66,transparent);margin-top:22px}.date{margin:48px 0 0;font-size:19px;letter-spacing:7px;color:#929aa5;font-weight:400}
+.phone{position:absolute;left:159px;top:1060px;width:762px;height:1515px;border-radius:117px;background:#030406;isolation:isolate;will-change:transform,opacity}
+.screen{position:absolute;inset:8px;border-radius:109px;overflow:hidden;background:#030406;z-index:4}
+.screen img{display:block;width:100%;height:auto}
+.screen:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #6f9ca733;pointer-events:none;background:radial-gradient(ellipse 440px 420px at var(--spot-x,50%) var(--spot-y,0%),rgb(3 4 6 / .02) 0%,rgb(3 4 6 / .12) 24%,rgb(3 4 6 / .65) 57%,rgb(3 4 6 / .96) 100%)}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:inherit;filter:blur(26px);opacity:.85;z-index:-1}.halo .rim{padding:22px}.near{inset:-1px;filter:blur(7px);opacity:1}.near .rim{padding:9px}
+.glint{position:absolute;left:0;top:0;width:220px;height:4px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#e1faff,transparent);filter:drop-shadow(0 0 16px #79deff);z-index:5;pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 78%,#030406 100%);pointer-events:none;z-index:6}
+#controls{position:fixed;bottom:0;left:0;width:100%;height:24px;display:none;background:#17191e;color:#ccc;font:12px system-ui;z-index:10}#controls input{width:100px}body.capture{padding-bottom:24px}body.capture #controls{display:block}
+</style>
+<main id="stage" aria-label="Zapowiedź premiery 14 grudnia">
+ <div class="atmosphere"></div>
+ <header class="copy">
+  <h1><span class="first">Aplikacja instruktora.</span><span class="second">Napisana od nowa.</span></h1>
+  <div class="countdown" role="timer" aria-label="Odliczanie do premiery">
+   <div class="unit"><span class="value" id="days">00</span><span class="label">dni</span></div><i class="divider"></i>
+   <div class="unit"><span class="value" id="hours">00</span><span class="label">godzin</span></div><i class="divider"></i>
+   <div class="unit"><span class="value" id="seconds">00</span><span class="label">sekund</span></div>
+  </div>
+  <p class="date">PREMIERA 14 GRUDNIA 2026</p>
+ </header>
+ <div class="phone"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="rim"></div><div class="screen"><img src="references/app-dashboard.png" width="1206" height="2622" alt="Podgląd pulpitu aplikacji OSK" decoding="sync" fetchpriority="high"></div><div class="glint"></div></div>
+ <div class="shade"></div>
+</main>
+<label id="controls">Czas klatki <input type="number" min="0" step="0.0333333333" value="0" aria-label="Czas klatki"></label>
+<script>
+// HTML adaptation inspired by reactnativeglow.com / Abyssal Glow.
+// All visual state is derived from absolute seconds. No CSS animation or timers.
+const SCENE = Object.freeze({width:1080,height:1920,duration:24,animationSpeed:0.5,
+ target:'2026-12-14T00:00:00+01:00'});
+const params=new URLSearchParams(location.search);
+const target=Date.parse(SCENE.target);
+// The renderer supplies its actual start timestamp. Preview captures now once.
+// Fixing this value per session keeps arbitrary/reverse seeks deterministic.
+const epoch=params.has('epoch')?Date.parse(params.get('epoch')):Date.now();
+if(!Number.isFinite(epoch))throw Error('Invalid countdown epoch');
+const stage=document.querySelector('#stage'),phone=document.querySelector('.phone');
+const first=document.querySelector('.first'),second=document.querySelector('.second');
+const countdown=document.querySelector('.countdown'),date=document.querySelector('.date');
+const glint=document.querySelector('.glint'),atmosphere=document.querySelector('.atmosphere');
+const digits=['days','hours','seconds'].map(id=>document.getElementById(id));
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-clamp(x),4);
+function reveal(el,t,start,duration,distance){const p=ease((t-start)/duration);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=`blur(${(1-p)*15}px)`;}
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ reveal(first,t,.35,1.8,65);reveal(second,t,.7,2,75);
+ reveal(countdown,t,1.65,1.6,32);reveal(date,t,2.1,1.5,20);
+ const p=ease((t-1.6)/3.2);phone.style.opacity=p;phone.style.transform=`translateY(${(1-p)*330}px) scale(${.96+.04*p})`;
+ // Border rotation and spotlight choreography are independent.
+ const angle=-125+t*SCENE.animationSpeed*36;
+ phone.style.setProperty('--angle',`${angle}deg`);
+ // Compute only the screen portion inside the composition, including
+ // the phone's entrance translation and center-origin scale.
+ const scale=.96+.04*p;
+ const phoneTop=1060+(1-p)*330+1515*(1-scale)/2;
+ const visibleHeight=Math.max(0,Math.min(1499,(SCENE.height-phoneTop)/scale-8));
+ // Left → top → right → bottom → left, one gentle clockwise pass.
+ // Hold the starting position until the screen begins its reveal.
+ const orbit=clamp((t-2.4)/20);
+ const phase=Math.PI+orbit*Math.PI*2;
+ phone.style.setProperty('--spot-x',`${373+Math.cos(phase)*254}px`);
+ phone.style.setProperty('--spot-y',`${visibleHeight*(.5+.32*Math.sin(phase))}px`);
+ atmosphere.style.opacity=.4+.6*p;
+ // The moving border is the specular highlight; no independent sweep.
+ glint.style.opacity=0;
+ const remaining=Math.max(0,Math.ceil((target-epoch)/1000-t));
+ const values=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,remaining%60];
+ values.forEach((v,i)=>digits[i].textContent=String(v).padStart(2,'0'));
+};
+const capture=params.has('capture');document.body.classList.toggle('capture',capture);
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,(innerHeight-(capture?24:0))/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+let frozen=params.has('t')||params.has('render');
+const input=document.querySelector('input');input.addEventListener('input',()=>{frozen=true;renderFrame(input.value);});
+renderFrame(Number(params.get('t'))||0);
+// Wall clock only schedules preview calls; renderFrame itself remains pure in time.
+const start=performance.now();
+function tick(now){if(!frozen)renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!frozen)requestAnimationFrame(tick);
+</script>
+</html>

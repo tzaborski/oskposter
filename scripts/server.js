@@ -83,7 +83,7 @@ const server = http.createServer(async (req, res) => {
       return {
         ...p,
         exported: fs.existsSync(f) ? fs.statSync(f).mtimeMs : null,
-        animated: html.includes("@keyframes"),
+        animated: html.includes("@keyframes") || html.includes("data-duration="),
         video: `export/${p.slug}.mp4`,
         videoExported: fs.existsSync(v) ? fs.statSync(v).mtimeMs : null,
       };
