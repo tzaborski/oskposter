@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O utrudnieniach wiesz pierwszy</title>
+<style>
+@font-face{font-family:DM;font-weight:500;src:url(references/fonts/DMSans-Medium.ttf)}@font-face{font-family:DM;font-weight:600;src:url(references/fonts/DMSans-SemiBold.ttf)}@font-face{font-family:DM;font-weight:700;src:url(references/fonts/DMSans-Bold.ttf)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+p,h1{margin:0}
+#barrier{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.bloom{position:absolute;inset:0;background:radial-gradient(ellipse 52% 40% at 50% 57%,#1b667f70,#0d324244 45%,transparent)}
+/* Treść mieści się w środkowym kadrze 4:5 rolki (y 285–1635) */
+.copy{position:absolute;top:328px;left:40px;right:40px;text-align:center;z-index:7}
+h1{font-size:90px;line-height:1.04;letter-spacing:-5.4px;font-weight:600}h1 span{display:block}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:10px}
+.lead{margin-top:12px;font-size:37px;line-height:1.3;letter-spacing:-1px;color:#b3bac4;font-weight:500}
+.top{position:absolute;left:0;right:0;top:0;height:860px;z-index:4;background:linear-gradient(#030406 45%,#030406b8 70%,transparent)}
+.flash{position:absolute;left:0;top:0;width:0;height:0;z-index:6}.flash i{position:absolute;width:2600px;height:2600px;left:-1300px;top:-1300px;border-radius:50%;background:radial-gradient(closest-side,#fff3d6 0,#ffc24a 7%,#ff9d1e 20%,#d9700f 46%,#b4560a 66%,transparent)}
+/* ---------- Telefon ---------- */
+.phone{position:absolute;left:0;top:0;width:762px;height:1638px;border-radius:117px;transform-origin:0 0}
+.body{position:absolute;inset:0;border-radius:117px;background:#030406}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:117px;filter:blur(26px);opacity:.85}.halo .rim{padding:22px}.near{filter:blur(7px);opacity:1}.near .rim{padding:9px}
+/* Mapa: najpierw cała scena, potem okno w telefonie */
+.map{position:absolute;overflow:hidden;z-index:2;background:#08090a}#city{position:absolute;width:1080px;height:1920px;transform-origin:50% 50%}
+.over{z-index:3}
+/* Ekran w punktach iPhone'a (402 × 874) */
+.ui{position:absolute;left:8px;top:8px;width:402px;height:874px;transform-origin:0 0;transform:scale(1.8557);border-radius:58.5px;overflow:hidden;font:500 16px/24px DM;color:#f4f4f4}
+.ui *{position:absolute;white-space:nowrap}
+.shade{left:0;right:0;top:0;height:170px;background:linear-gradient(#08090ae6 35%,transparent)}
+.status{top:20px;left:0;right:0;height:22px;padding:0 36px 0 52px;display:flex;align-items:center;font:600 17px/22px -apple-system,"SF Pro Text"}.status svg{position:static;margin-left:auto}
+.round{top:58px;width:44px;height:44px;border-radius:50%;background:#16191ccc;box-shadow:inset 0 0 0 1px #ffffff1f;display:grid;place-items:center}.round svg{position:static}
+.bar{left:0;right:0;top:68px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.3px}
+.panel{left:0;right:0;top:408px;height:466px;border-radius:22px 22px 0 0;background:#08090a;box-shadow:0 -8px 30px #0007}
+.list{left:16px;right:16px;top:20px;border-radius:24px;background:#111315;box-shadow:0 0 0 1px #ffffff1a;height:378px}
+.note{left:0;right:0;top:409px;text-align:center;font-size:13px;line-height:18px;color:#7d838a}.rowi{left:0;right:0;height:63px}.rowi+.rowi:before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:#212428}
+.rowi .ic{left:14px;top:11px;width:41px;height:41px;border-radius:13px;display:grid;place-items:center}.rowi .ic svg{position:static}.rowi b{left:68px;top:9px;font-weight:600}.rowi span{left:68px;top:33px;font-size:14px;line-height:20px;color:#9a9fa5}
+/* ---------- Znaczniki ---------- */
+.pin{position:absolute;left:0;top:0;width:0;height:0}.pin .mark{position:absolute;left:-35px;top:-35px;width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 10px 30px #000a}.pin svg{display:block;width:70px;height:70px}
+.waves i{position:absolute;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 26px var(--c)}
+.tip{position:absolute;left:58px;top:-41px;padding:11px 24px 13px 22px;border-radius:24px;white-space:nowrap;background:#0d1114d9;box-shadow:inset 0 0 0 1.5px #ffffff1f,0 16px 40px #0009;font:600 27px/34px DM;letter-spacing:-.4px}.tip span{display:block;font-size:22px;line-height:28px;font-weight:500;letter-spacing:0;color:var(--c)}.tip.left{left:auto;right:58px}
+/* ---------- Źródło danych ---------- */
+.brand{position:absolute;left:0;right:0;top:1554px;z-index:7;display:flex;justify-content:center;align-items:center;gap:18px;font-size:34px;line-height:60px;letter-spacing:-.9px;font-weight:500;color:#b3bac4}.brand img{width:58px;height:58px;border-radius:15px}.brand b{font-weight:600;color:#fff}.brand em{font-style:normal;color:#ffba1a}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:9}
+</style>
+<main id="stage" aria-label="Utrudnienia drogowe w okolicy: zamknięcia i roboty drogowe z utrudnienia.com">
+ <div class="bloom"></div>
+ <div class="phone" id="P"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="body"></div></div>
+ <div class="map"><canvas id="city"></canvas><div class="waves"></div><div class="pins"></div></div>
+ <div class="phone over" id="O"><div class="ui"></div><div class="rim"></div></div>
+ <canvas id="barrier"></canvas>
+ <div class="top"></div><div class="flash"><i></i></div>
+ <header class="copy"><h1><span class="first">O utrudnieniach</span><span class="second">wiesz pierwszy.</span></h1><p class="lead">Zamknięcia i roboty drogowe w okolicy.</p></header>
+ <div class="brand"><img src="references/utrudnienia.png" alt="" decoding="sync"><span>Integracja z <b>utrudnienia<em>.com</em></b></span></div>
+ <div class="fade"></div>
+</main>
+
+<script id="barrier-fs" type="x-shader">#version 300 es
+precision highp float;
+// Zapora drogowa z dwiema lampami w ciemności, na mokrym asfalcie
+uniform vec2 uRes; uniform float uTime; uniform vec2 uGlow; uniform vec3 uEye, uAim; uniform float uZoom; uniform int uAA; out vec4 color;
+const vec3 AMBER=vec3(1.,.47,.05); const float FLOOR=-.78;
+vec3 lampAt(int i){return vec3(i==0?-.66:.66,.50,.02);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float disc(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xy)-r,abs(p.z)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
+// x = odległość, y = materiał: 1 tablica, 2 ciemny metal, 3 szkło lampy
+vec2 map(vec3 p){
+ vec2 r=vec2(box(p,vec3(1.16,.255,.055),.05),1.);
+ vec3 q=vec3(abs(p.x)-.66,p.yz);
+ float m=box(q-vec3(0,-.30,-.09),vec3(.055,.50,.03),.02);
+ m=min(m,box(q-vec3(0,-.74,-.02),vec3(.15,.045,.30),.035));
+ m=min(m,box(q-vec3(0,.30,.0),vec3(.05,.09,.03),.02));
+ m=min(m,max(disc(q-vec3(0,.50,.0),.205,.07,.03),-(length(q.xy-vec2(0,.50))-.168+step(q.z,.03)*9.)));
+ if(m<r.x)r=vec2(m,2.);
+ vec3 l=(q-vec3(0,.50,.045))/vec3(.168,.168,.085);float g=(length(l)-1.)*.085;
+ if(g<r.x)r=vec2(g,3.);
+ return r;
+}
+vec3 normal(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
+vec2 march(vec3 o,vec3 d,int n){float t=0.;for(int i=0;i<n;i++){vec3 p=o+d*t;if(abs(p.x)>1.5&&p.x*d.x>0.)break;vec2 h=map(p);if(h.x<.0009*(1.+t))return vec2(t,h.y);t+=h.x*.9;if(t>9.)break;}return vec2(-1.);}
+vec3 lit(vec3 p,vec3 n){vec3 s=vec3(0);for(int i=0;i<2;i++){vec3 l=lampAt(i)+vec3(0,0,.34)-p;float d=dot(l,l);s+=AMBER*uGlow[i]*max(dot(n,normalize(l)),0.)/(d*1.6+.10);}return s;}
+vec3 env(vec3 r){float s=exp(-pow((r.y-.55+.12*r.x)/.20,2.))*smoothstep(-1.,.5,-r.x);return vec3(.10,.19,.24)*s+vec3(.012,.018,.022)*smoothstep(-.2,.8,r.y);}
+vec3 surface(vec3 p,vec3 d,float m){
+ vec3 n=normal(p),r=reflect(d,n);float f=pow(1.-max(dot(n,-d),0.),4.);
+ if(m<1.5){
+  float s=sin((p.x-p.y*.62)*9.2),w=fwidth(s)+.03,white=smoothstep(-w,w,s);
+  vec3 a=mix(vec3(.022,.030,.044),vec3(.80,.82,.84),white);
+  return a*(lit(p,n)*.85+vec3(.030,.044,.054))+env(r)*(.34+f)+lit(p,n)*.035;
+ }
+ if(m<2.5)return vec3(.030,.034,.040)*(lit(p,n)*1.5+.35)+env(r)*(.45+f*1.4);
+ int i=p.x<0.?0:1;vec2 q=(p.xy-lampAt(i).xy)/.168;float a=length(q);
+ // soczewka: pierścienie i komórki jak w prawdziwej lampie ostrzegawczej
+ vec2 c=q*7.;c.x+=mod(floor(c.y),2.)*.5;float cell=smoothstep(.62,.1,length(fract(c)-.5)),ring=.75+.25*sin(a*34.);
+ float g=uGlow[i];vec3 hot=mix(AMBER,vec3(1.,.83,.50),clamp(g*exp(-a*a*2.2),0.,1.));
+ return AMBER*(.045+.05*cell)*ring+hot*g*(1.1+1.6*exp(-a*a*3.))*(.55+.6*cell)*ring+env(r)*(.8+f*2.);
+}
+vec3 glow(vec3 o,vec3 d){vec3 s=vec3(0);for(int i=0;i<2;i++){vec3 l=lampAt(i)+vec3(0,0,.10)-o;float b=max(dot(l,d),0.),e=length(l-d*b);s+=AMBER*uGlow[i]*(.020/(e*e+.030)+.11*exp(-e*1.5));}return s;}
+vec3 trace(vec2 uv){
+ vec3 w=normalize(uAim-uEye),u=normalize(cross(w,vec3(0,1,0))),v=cross(u,w),d=normalize(w*uZoom+u*uv.x+v*uv.y);
+ vec2 h=march(uEye,d,90);float tf=d.y<0.?(FLOOR-uEye.y)/d.y:-1.;vec3 c=vec3(0);
+ if(h.x>0.&&(tf<0.||h.x<tf))c=surface(uEye+d*h.x,d,h.y);
+ else if(tf>0.&&tf<14.){
+  vec3 p=uEye+d*tf;float wet=noise(p.xz*vec2(2.1,3.2)+3.),grain=noise(p.xz*46.);
+  vec3 n=normalize(vec3((noise(p.xz*21.)-.5)*.055,1.,(noise(p.zx*23.+7.)-.5)*.10)),r=reflect(d,n);
+  vec2 g=march(p+n*.004,r,46);vec3 m=glow(p,r)*.75;if(g.x>0.)m+=surface(p+r*g.x,r,g.y);
+  float fr=.10+.75*pow(1.-max(dot(n,-d),0.),3.);
+  c=m*fr*mix(.45,1.15,smoothstep(.25,.7,wet))+lit(p,vec3(0,1,0))*.050*(.6+.6*grain);
+  c*=exp(-max(tf-4.,0.)*.35);
+ }
+ return c+glow(uEye,d);
+}
+void main(){
+ vec2 px=gl_FragCoord.xy/uRes*vec2(1080.,1920.)-vec2(540.,960.);vec3 c=vec3(0);
+ for(int i=0;i<uAA;i++)for(int j=0;j<uAA;j++)c+=trace((px+((vec2(i,j)+.5)/float(uAA)-.5)*1080./uRes.x)/540.);
+ c/=float(uAA*uAA);
+ vec2 e=abs(px/vec2(540.,960.));c*=1.-smoothstep(.55,1.25,length(e*vec2(.8,.95)))*.75;
+ c=1.-exp(-c*1.45);c=pow(c,vec3(.88));c+=(hash(gl_FragCoord.xy)-.5)/255.;
+ color=vec4(max(c,vec3(3.,4.,6.)/255.),1.);
+}
+</script>
+<script id="common" type="x-shader">#version 300 es
+precision highp float;
+// Świat: x, z = ziemia, y = góra; 1 jednostka ≈ 10 m. Rzut równoległy (izometria), kamera celuje w uTarget.
+uniform vec3 uRight, uUp, uView, uTarget; uniform vec2 uHalf, uShift;
+vec4 project(vec3 p){p-=uTarget;return vec4(vec2(dot(p,uRight),dot(p,uUp))/uHalf+uShift,dot(p,uView)/70.,1.);}
+</script>
+<script id="face-vs" type="x-shader">
+layout(location=0) in vec3 aPos; layout(location=1) in vec2 aUv; layout(location=2) in vec2 aInfo;
+out vec3 vPos; out vec2 vUv, vInfo;
+void main(){vPos=aPos;vUv=aUv;vInfo=aInfo;gl_Position=project(aPos);}
+</script>
+<script id="face-fs" type="x-shader">
+// Mapa nawigacji w trybie nocnym. aInfo.x: 0 teren, 1 ściana, 2 dach, 3 park, 4 woda, 5 obrys ulicy, 6 ulica, 7 ulica główna, 8 alejka
+in vec3 vPos; in vec2 vUv, vInfo; out vec4 color;
+uniform float uTime, uReach, uCity, uLamp; uniform vec3 uLight;
+uniform vec4 uSpot[6];                                // x, z, siła, rodzaj (0 roboty, 1 zamknięcie)
+vec3 spots(vec3 p){vec3 s=vec3(0);for(int i=0;i<6;i++){float d=length(uSpot[i].xy-p.xz);s+=mix(vec3(1.,.50,.06),vec3(1.,.13,.07),uSpot[i].w)*uSpot[i].z/(1.+d*d*1.5);}return s;}
+void main(){
+ float d=length(uLight-vPos),fog=smoothstep(uReach,uReach*.35,d),near=1./(1.+d*d*.22);int k=int(vInfo.x+.5);
+ vec3 c=k==0?vec3(.020,.030,.037):k==1?vec3(.026,.041,.050):k==2?vec3(.050,.072,.085):k==3?vec3(.014,.056,.052):k==4?vec3(.008,.050,.085):k==5?vec3(.012,.019,.024):k==6?vec3(.098,.135,.158):k==7?vec3(.150,.205,.235):vec3(.030,.085,.080);
+ if(k==1)c*=.75+.5*vInfo.y;
+ c*=1.+near*vec3(.35,1.1,1.35)*uLamp;
+ c+=(c*5.+.012)*spots(vPos);
+ color=vec4(c*fog*uCity,1.);
+}
+</script>
+<script id="edge-vs" type="x-shader">
+// Krawędź siatki: odcinek rozciągnięty do stałej grubości na ekranie
+layout(location=0) in vec3 aFrom; layout(location=1) in vec3 aTo; layout(location=2) in vec3 aInfo;
+uniform float uPixel; out vec3 vPos; out float vAcross, vWeight;
+void main(){
+ vec4 a=project(aFrom),b=project(aTo);vec2 dir=(b.xy-a.xy)*vec2(1.,1920./1080.);dir/=max(length(dir),1e-6);
+ vec4 p=aInfo.x<.5?a:b;vPos=aInfo.x<.5?aFrom:aTo;vAcross=aInfo.y;vWeight=aInfo.z;
+ p.xy+=vec2(-dir.y,dir.x)*aInfo.y*uPixel*vec2(1.,1080./1920.);p.z-=.0004;gl_Position=p;
+}
+</script>
+<script id="edge-fs" type="x-shader">
+in vec3 vPos; in float vAcross, vWeight; out vec4 color;
+uniform float uTime, uReach, uCity, uLamp; uniform vec3 uLight;
+uniform vec4 uSpot[6];                                // x, z, siła, rodzaj (0 roboty, 1 zamknięcie)
+vec3 spots(vec3 p){vec3 s=vec3(0);for(int i=0;i<6;i++){float d=length(uSpot[i].xy-p.xz);s+=mix(vec3(1.,.50,.06),vec3(1.,.13,.07),uSpot[i].w)*uSpot[i].z/(1.+d*d*1.5);}return s;}
+void main(){
+ float d=length(uLight-vPos),fog=smoothstep(uReach,uReach*.35,d),near=1./(1.+d*d*.22);
+ color=vec4(vec3(.055,.085,.10)*(1.+near*vec3(1.2,2.6,3.)*uLamp+spots(vPos)*5.)*smoothstep(1.,.4,abs(vAcross))*vWeight*fog*uCity,0.);
+}
+</script>
+<script id="label-vs" type="x-shader">
+layout(location=0) in vec2 aPos; layout(location=1) in vec2 aUv; layout(location=2) in float aS;
+uniform float uS; out vec2 vUv, vGround; out float vShow; void main(){vUv=aUv;vShow=smoothstep(.5,1.5,aS-uS);vGround=aPos;gl_Position=project(vec3(aPos.x,0.,aPos.y));}
+</script>
+<script id="label-fs" type="x-shader">
+in vec2 vUv, vGround; in float vShow; out vec4 color; uniform sampler2D uText; uniform float uReach, uCity; uniform vec3 uLight;
+void main(){
+ vec4 t=texture(uText,vUv);float fog=smoothstep(uReach,uReach*.35,length(uLight.xz-vGround))*uCity*vShow;
+ float fill=t.r,halo=t.a;color=vec4(vec3(.50,.58,.64)*fill,halo*.85)*fog;
+}
+</script>
+<script id="jam-vs" type="x-shader">
+// Odcinek utrudnienia na jezdni; aInfo: strona, droga wzdłuż, rodzaj, numer
+layout(location=0) in vec2 aPos; layout(location=1) in vec2 aSide; layout(location=2) in vec4 aInfo;
+uniform float uGrow[6]; out vec4 vInfo; out float vGrow;
+void main(){vInfo=aInfo;vGrow=uGrow[int(aInfo.w+.5)];vec2 p=aPos+aSide*aInfo.x*.34;gl_Position=project(vec3(p.x,.02,p.y));}
+</script>
+<script id="jam-fs" type="x-shader">
+in vec4 vInfo; in float vGrow; out vec4 color; uniform float uTime, uGain;
+void main(){
+ float s=vInfo.y,a=abs(vInfo.x),l=abs(s)-vGrow;if(l>0.||vGrow<.01)discard;
+ float r=.62,cap=length(vec2(max(abs(s)-vGrow+.34*r,0.)/.34,a)),e=fwidth(vInfo.x)*1.2,core=smoothstep(r+e,r-e,cap),halo=exp(-a*a*3.)*smoothstep(0.,-.5,l)*.5;
+ vec3 amber=vec3(1.35,.62,.06),red=vec3(1.45,.17,.10);
+ // roboty: skośne pasy zapory; zamknięcie: pełna czerwień
+ float d=(s+vInfo.x*.34)*3.4-uTime*.45,w=fwidth(d),q=abs(fract(d)-.5),strip=smoothstep(.25-w,.25+w,q);
+ vec3 c=vInfo.z>.5?red:mix(vec3(.035,.03,.02),amber,strip);
+ color=vec4(c*core+(vInfo.z>.5?red:amber)*halo*.35*(1.-core),core)*uGain;
+}
+</script>
+<script id="post-vs" type="x-shader">
+void main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}
+</script>
+<script id="post-fs" type="x-shader">
+uniform sampler2D uImage; uniform vec2 uRes; uniform float uBloom, uVignette; out vec4 color;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;vec3 c=texture(uImage,uv).rgb;float lod=log2(uRes.x/1080.);vec3 b=vec3(0);
+ for(int i=3;i<7;i++)b+=textureLod(uImage,uv,float(i)+lod).rgb*.25;
+ c+=b*uBloom;
+ vec2 e=abs(uv-.5)*2.;c*=1.-smoothstep(.45,1.2,length(e*vec2(.62,.98)))*.8*uVignette;
+ c=1.-exp(-c*1.5);c=pow(c,vec3(.92));c+=(hash(gl_FragCoord.xy+7.)-.5)/255.;
+ color=vec4(max(c,vec3(3.,4.,6.)/255.),1.);
+}
+</script>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:18});
+// Lampy mrugają nad zaporą → kamera wpada w światło (DIVE) → mapa i kolejne utrudnienia (CITY) → mapa chowa się w telefonie (PHONE_ON)
+const DIVE=2.55, CITY=3.45, PHONE_ON=8, FADE=.7;
+const PHONE={w:432,y:1074},K=PHONE.w/762;
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),canvas=$('#city'),barrier=$('#barrier'),fade=$('.fade');
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const inOut=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+const back=x=>{x=clamp(x)-1;return 1+2.4*x**3+1.4*x*x;};
+function reveal(el,t,start,duration,distance){const p=ease((t-start)/duration);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=p<1?`blur(${(1-p)*15}px)`:'none';}
+
+// ---------- Kamera: prawo i góra ekranu, kierunek patrzenia ----------
+function camera(azimuth,elevation){
+ const c=Math.cos(azimuth),s=Math.sin(azimuth),ce=Math.cos(elevation),se=Math.sin(elevation);
+ return {right:[c,0,-s],up:[-s*se,ce,-c*se],view:[-s*ce,-se,-c*ce]};
+}
+const AZIMUTH=Math.PI/4,ELEVATION=.74;
+
+// ---------- Ulice (układ miasta jak w „rejestracja-trasy”) ----------
+const STREETS={x:[-29,-24.5,-19,-14.5,-9.5,-5,0,5.5,10,15.5,20],z:[16,11.5,7,2.5,-2,-7.5,-12,-17.5,-22,-26.5,-32]};
+const ROAD=.6,LANE=0;
+// Szachownica ulic lekko wygięta — miasto ma krzywizny, a nie kąty proste
+const bend=(x,z)=>[x+1.25*Math.sin(z*.21+.6)+.35*Math.sin(x*.31+z*.17),z+1.05*Math.sin(x*.24-.4)+.4*Math.sin(z*.29-x*.13+1)];
+const NODES=[[0,5],[0,-2],[-5,-2],[-5,-12],[8,-12]];
+const route=(()=>{
+ const heading=NODES.slice(1).map((n,i)=>[Math.sign(n[0]-NODES[i][0]),Math.sign(n[1]-NODES[i][1])]);
+ const side=heading.map(h=>[-h[1]*LANE,h[0]*LANE]);
+ const corner=NODES.map((n,i)=>{const a=side[Math.max(0,i-1)],b=side[Math.min(side.length-1,i)];return i&&i<side.length?[n[0]+a[0]+b[0],n[1]+a[1]+b[1]]:[n[0]+a[0],n[1]+a[1]];});
+ const pts=[];const put=(x,z)=>{const l=pts[pts.length-1];if(!l||Math.hypot(x-l[0],z-l[1])>1e-4)pts.push([x,z]);};
+ const line=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.04);for(let i=0;i<=n;i++)put(mix(a[0],b[0],i/n),mix(a[1],b[1],i/n));};
+ let from=corner[0];
+ for(let i=1;i<corner.length;i++){
+  const p=corner[i],h=heading[i-1],k=heading[i];
+  if(!k){line(from,p);break;}
+  const right=h[0]*k[1]-h[1]*k[0]>0,r=right?.6:.6;
+  const a=[p[0]-h[0]*r,p[1]-h[1]*r],o=[a[0]+k[0]*r,a[1]+k[1]*r];
+  line(from,a);
+  for(let j=1;j<=28;j++){const q=j/28*Math.PI/2;put(o[0]-k[0]*r*Math.cos(q)+h[0]*r*Math.sin(q),o[1]-k[1]*r*Math.cos(q)+h[1]*r*Math.sin(q));}
+  from=[p[0]+k[0]*r,p[1]+k[1]*r];
+ }
+ for(const p of pts){const q=bend(p[0],p[1]);p[0]=q[0];p[1]=q[1];}
+ const s=[0];for(let i=1;i<pts.length;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ return {pts,s,length:s[s.length-1]};
+})();
+function at(s){
+ s=Math.max(0,Math.min(route.length,s));let a=0,b=route.s.length-1;
+ while(b-a>1){const m=(a+b)>>1;route.s[m]<=s?a=m:b=m;}
+ const k=(s-route.s[a])/(route.s[b]-route.s[a]);return [mix(route.pts[a][0],route.pts[b][0],k),mix(route.pts[a][1],route.pts[b][1],k)];
+}
+// ---------- Miasto: ściany (trójkąty) i krawędzie siatki (odcinki) ----------
+let seed=20;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+const faces=[],edges=[];
+const lift=(p,y)=>[p[0],y,p[1]],middle=(a,b)=>a.map((v,i)=>(v+b[i])/2),far=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+function edge(a,b,weight=1){for(const [end,side] of [[0,-1],[0,1],[1,1],[0,-1],[1,1],[1,-1]])edges.push(...a,...b,end,side,weight);}
+// Wielokąt wypukły; u biegnie wzdłuż pierwszego boku, v — w poprzek
+function face(points,kind,luck){
+ const [o,b]=points,l=far(o,b)||1,u=b.map((v,i)=>(v-o[i])/l);
+ const uv=p=>{const d=p.map((v,i)=>v-o[i]),x=d[0]*u[0]+d[1]*u[1]+d[2]*u[2];return [x,Math.sqrt(Math.max(0,d[0]**2+d[1]**2+d[2]**2-x*x))];};
+ for(let i=1;i+1<points.length;i++)for(const p of [points[0],points[i],points[i+1]])faces.push(...p,...uv(p),kind,luck);
+}
+// Najwyższa wysokość, przy której budynek nie zasłania trasy
+const toCamera=[Math.sin(AZIMUTH),Math.cos(AZIMUTH)];
+function ceiling(base){
+ const xs=base.map(p=>p[0]),zs=base.map(p=>p[1]),x0=Math.min(...xs)-.1,x1=Math.max(...xs)+.1,z0=Math.min(...zs)-.1,z1=Math.max(...zs)+.1;let limit=9;
+ for(let i=0;i<route.pts.length;i+=4){const [x,z]=route.pts[i],a=Math.max(0,(x0-x)/toCamera[0],(z0-z)/toCamera[1]),b=Math.min((x1-x)/toCamera[0],(z1-z)/toCamera[1]);if(a<b)limit=Math.min(limit,a*Math.tan(ELEVATION)-.06);}
+ return limit;
+}
+// base: cztery rogi na ziemi; proste bryły jak w mapach 3D
+function building(base,height){
+ const limit=ceiling(base);if(limit<.12)return;
+ height=Math.min(height,limit);
+ const low=base.map(p=>lift(p,0)),top=base.map(p=>lift(p,height)),next=i=>(i+1)%4;
+ for(let i=0;i<4;i++){const dx=base[next(i)][0]-base[i][0],dz=base[next(i)][1]-base[i][1];face([low[i],low[next(i)],top[next(i)],top[i]],1,Math.abs(dx)/Math.hypot(dx,dz));edge(low[i],top[i],.5);edge(top[i],top[next(i)]);}
+ face(top,2,0);
+}
+const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(p=>bend(...p));
+// Zabudowa wzdłuż boku kwartału; kierunek (dx,dz), podwórko po stronie (ix,iz)
+function row(x,z,dx,dz,length,ix,iz,depth){
+ let done=0;while(done<length-.02){
+  let w=.7+random()*1.1;if(length-done-w<.6)w=length-done;
+  if(random()>.14){const gap=random()<.4?.07:0,s=random()*.1,a=[x+dx*(done+gap)+ix*s,z+dz*(done+gap)+iz*s],b=[x+dx*(done+w-gap)+ix*s,z+dz*(done+w-gap)+iz*s],d=depth*(.75+random()*.4);
+   building([a,b,[b[0]+ix*d,b[1]+iz*d],[a[0]+ix*d,a[1]+iz*d]].map(p=>bend(...p)),.22+random()*.34);}
+  done+=w;
+ }
+}
+const ground=[];// warstwy płaskie, rysowane po kolei przed budynkami
+function strip(points,half,kind){
+ const row=points.map((p,i)=>{const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*half,(b[0]-a[0])/l*half];return [[p[0]+n[0],0,p[1]+n[1]],[p[0]-n[0],0,p[1]-n[1]]];});
+ for(let i=0;i+1<row.length;i++)for(const p of [row[i][0],row[i][1],row[i+1][1],row[i][0],row[i+1][1],row[i+1][0]])ground.push(...p,0,0,kind,0);
+}
+function disc(p,radius,kind){for(let i=0;i<24;i++){const at=a=>[p[0]+Math.cos(a)*radius,0,p[1]+Math.sin(a)*radius];for(const q of [[p[0],0,p[1]],at(i*Math.PI/12),at((i+1)*Math.PI/12)])ground.push(...q,0,0,kind,0);}}
+const track=(ax,az,bx,bz,n=10)=>Array.from({length:n+1},(_,i)=>bend(mix(ax,bx,i/n),mix(az,bz,i/n)));
+const RIVER=[5.5,10];// między tymi ulicami płynie rzeka
+function quarter(x0,z0,x1,z1,kind){
+ const w=x1-x0,d=z1-z0;
+ if(kind==='park'){
+  strip(track(x0-.2,(z0+z1)/2,x1+.2,(z0+z1)/2),d/2+.2,3);
+  strip(track(x0,z0,x1,z1),.05,8);strip(track(x1,z0,x0,z1),.05,8);const c=bend((x0+x1)/2,(z0+z1)/2);disc(c,.42,8);disc(c,.32,4);return;
+ }
+ const luck=random();
+ if(luck<.2){// osiedle: bloki ustawione równolegle
+  const n=Math.max(2,Math.round(d/1.15));for(let i=0;i<n;i++){const z=z0+(i+.5)*d/n,cut=random()*.5;building(rect(x0+.1,z-.24,x1-.1-cut,z+.24),.4+random()*.25);}
+ }else if(luck<.42){// domy
+  const nx=Math.max(2,Math.round(w/1.05)),nz=Math.max(2,Math.round(d/1.05));
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){if(random()<.12)continue;const cx=x0+(i+.5)*w/nx,cz=z0+(j+.5)*d/nz,a=.24+random()*.1,b=.2+random()*.1;building(rect(cx-a,cz-b,cx+a,cz+b),.18+random()*.12);}
+ }else if(luck<.54){// duże obiekty
+  const k=.45+random()*.2,xm=mix(x0,x1,k);building(rect(x0+.1,z0+.1,xm-.15,z1-.6),.5+random()*.5);building(rect(xm+.1,z0+.4,x1-.1,z1-.1),.3+random()*.4);
+ }else{
+  const q=.62;row(x0,z0,1,0,w,0,1,q);row(x1,z1,-1,0,w,0,-1,q);row(x1,z0+q+.1,0,1,d-2*q-.2,-1,0,q);row(x0,z1-q-.1,0,-1,d-2*q-.2,1,0,q);
+  if(w>2.6&&d>2.6&&random()<.6)building(rect(x0+w*.4,z0+d*.4,x0+w*.62,z0+d*.6),.2);
+ }
+}
+for(const p of [[-60,-60],[-60,50],[50,50],[-60,-60],[50,50],[50,-60]])ground.push(p[0],0,p[1],0,0,0,0);
+const xs=[...STREETS.x].sort((a,b)=>a-b),zs=[...STREETS.z].sort((a,b)=>a-b);
+const MAIN={x:[-5,-19,15.5],z:[-12,2.5]};
+for(const [x,z] of [[-9.5,-2],[0,-12],[-14.5,-17.5],[10,-7.5]]){const i=xs.indexOf(x),j=zs.indexOf(z);quarter(xs[i]+.4,zs[j]+.4,xs[i+1]-.4,zs[j+1]-.4,'park');}
+const PARKS=new Set(['-9.5,-2','0,-12','-14.5,-17.5','10,-7.5']);
+strip(Array.from({length:60},(_,i)=>{const z=-34+i*.9;return bend(7.75+.35*Math.sin(z*.5),z);}),1.45,4);
+for(let i=0;i+1<xs.length;i++)for(let j=0;j+1<zs.length;j++)if(xs[i]!==RIVER[0]&&!PARKS.has(xs[i]+','+zs[j]))quarter(xs[i]+ROAD+.12,zs[j]+ROAD+.12,xs[i+1]-ROAD-.12,zs[j+1]-ROAD-.12);
+// Ulice: odcinki między skrzyżowaniami; części bocznych brakuje, więc to nie jest równa szachownica
+const onRoute=(a,b)=>NODES.slice(1).some((n,i)=>{const m=NODES[i];return a[0]===b[0]?m[0]===a[0]&&n[0]===a[0]&&Math.min(m[1],n[1])<b[1]&&Math.max(m[1],n[1])>a[1]:m[1]===a[1]&&n[1]===a[1]&&Math.min(m[0],n[0])<b[0]&&Math.max(m[0],n[0])>a[0];});
+const roads=[];
+for(const x of xs)for(let j=0;j+1<zs.length;j++){const a=[x,zs[j]],b=[x,zs[j+1]],main=MAIN.x.includes(x);if(main||onRoute(a,b)||random()>.2)roads.push({a,b,main,street:'x'+x});}
+for(const z of zs)for(let i=0;i+1<xs.length;i++){const a=[xs[i],z],b=[xs[i+1],z],main=MAIN.z.includes(z);if(main||onRoute(a,b)||(xs[i]!==RIVER[0]&&random()>.2))roads.push({a,b,main,street:'z'+z});}
+for(const [main,extra,kind] of [[false,.05,5],[false,0,6],[true,.06,5],[true,0,7]])for(const road of roads)if(road.main===main){
+ const half=(main?.46:.31)+extra;strip(track(...road.a,...road.b),half,kind);for(const p of [road.a,road.b])disc(bend(...p),half,kind);
+}
+// Nazwy ulic leżą na jezdni i wyginają się razem z nią
+const NAMES={'x-5':'Aleja Parkowa','z-12':'Aleja Niepodległości','z2.5':'Aleja Jana Pawła II','x-19':'Aleja Wolności','x15.5':'Aleja Lotników',x0:'ul. Szkolna','x-9.5':'ul. Lipowa','x-14.5':'ul. Ogrodowa','x5.5':'Bulwar Nadrzeczny',x10:'ul. Wiślana','z-2':'ul. Słoneczna','z-7.5':'ul. Kwiatowa','z-17.5':'ul. Długa','z-22':'ul. Polna',z7:'ul. Leśna'};
+const names=[...new Set(Object.values(NAMES))],ROW=80,sheet=document.createElement('canvas');sheet.width=1024;sheet.height=ROW*names.length;
+const pen=sheet.getContext('2d'),widths={};pen.font='600 46px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';pen.textBaseline='middle';pen.lineJoin='round';
+names.forEach((n,i)=>{widths[n]=pen.measureText(n).width+24;pen.strokeStyle='#000';pen.lineWidth=12;pen.strokeText(n,12,(i+.5)*ROW);pen.fillStyle='#fff';pen.fillText(n,12,(i+.5)*ROW);});
+const labels=[];
+roads.forEach((road,n)=>{
+ const name=NAMES[road.street];if(!name||n%2)return;
+ const vertical=road.a[0]===road.b[0],size=road.main?.48:.42,length=widths[name]/ROW*size,row=names.indexOf(name)/names.length,span=1/names.length;
+ const room=vertical?road.b[1]-road.a[1]:road.b[0]-road.a[0];if(length>room-1)return;
+ const cx=(road.a[0]+road.b[0])/2,cz=(road.a[1]+road.b[1])/2;
+ const mid=bend(cx,cz);const passed=1e9;
+ const put=(k,up)=>{const along=(k-.5)*length,side=(up?1:-1)*size/2,p=vertical?bend(cx-side,cz-along):bend(cx+along,cz-side);labels.push(p[0],p[1],k*widths[name]/1024,row+(up?0:span),passed);};
+ for(let i=0;i<10;i++){const a=i/10,b=(i+1)/10;put(a,0);put(b,0);put(b,1);put(a,0);put(b,1);put(a,1);}
+});
+
+// ---------- Utrudnienia (zmyślone): odcinek ulicy, chwila pojawienia się ----------
+const INCIDENTS=[
+ {a:[0,-1.4],b:[0,1.8],kind:0,at:CITY+.1,title:'ul. Szkolna',text:'do 19 grudnia'},
+ {a:[-5,-2.9],b:[-5,-6.7],kind:1,at:4.55,title:'Aleja Parkowa',text:'do odwołania'},
+ {a:[-4.1,-12],b:[-.7,-12],kind:0,at:5.2,title:'Aleja Niepodległości',text:'do 22 grudnia',left:true},
+ {a:[-7.9,2.5],b:[-5.3,2.5],kind:1,at:5.8,title:'Aleja Jana Pawła II',text:'dziś do 18:00'},
+ {a:[1,-7.5],b:[3.6,-7.5],kind:0,at:6.3,title:'ul. Kwiatowa',text:'od jutra'},
+ {a:[1.3,-12],b:[3.9,-12],kind:1,at:6.65,title:'Aleja Niepodległości',text:'18–19 grudnia'},
+];
+const COLORS=['#ffb720','#ff6a55'],KIND=['Roboty drogowe','Zamknięcie'];
+const MARK=[`<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#ffb720"/><g fill="#171a20"><circle cx="23" cy="22.5" r="4.600"/><circle cx="47" cy="22.5" r="4.600"/><path d="M20.500 45h5v7h-5zM44.500 45h5v7h-5z"/><rect x="13" y="29" width="44" height="16" rx="3.500"/></g><g fill="#fff"><path d="M22 31h7l-7.500 12h-6.500v-.6zM36 31h7l-7.500 12h-7zM50 31h5v4.500L50.300 43h-7.800z"/></g></svg>`,
+ `<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#f5472f"/><rect x="14" y="28.500" width="42" height="13" rx="3" fill="#fff"/></svg>`];
+const jam=[];
+INCIDENTS.forEach((e,n)=>{
+ const pts=track(...e.a,...e.b,40),s=[0];for(let i=1;i<pts.length;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ e.half=s[40]/2;e.mid=pts[20];
+ const row=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(40,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [-1,1].map(q=>[...p,-(b[1]-a[1])/l,(b[0]-a[0])/l,q,s[i]-e.half,e.kind,n]);});
+ for(let i=0;i<40;i++)for(const v of [row[i][0],row[i][1],row[i+1][1],row[i][0],row[i+1][1],row[i+1][0]])jam.push(...v);
+ const pin=document.createElement('div');pin.className='pin';pin.style.setProperty('--c',COLORS[e.kind]);
+ pin.innerHTML=`<div class="tip${e.left?' left':''}">${e.title}<span>${KIND[e.kind]}, ${e.text}</span></div><div class="mark">${MARK[e.kind]}</div>`;
+ $('.pins').append(pin);e.el=pin;e.waves=[0,1].map(()=>{const w=document.createElement('i');w.style.setProperty('--c',COLORS[e.kind]);$('.waves').append(w);return w;});e.tip=pin.querySelector('.tip');e.mark=pin.querySelector('.mark');
+});
+
+// ---------- Ekran w telefonie ----------
+$('.ui').innerHTML=`<div class="shade"></div><div class="status">9:41<svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/><rect x="10" y="3.500" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/><g fill="none" stroke="#fff" stroke-width="2.1"><path d="M26 5.2a10.5 10.5 0 0 1 15 0"/><path d="M28.8 8.2a6.600 6.600 0 0 1 9.400 0"/></g><path d="M33.500 13.200l-2.400-2.500a3.400 3.400 0 0 1 4.800 0z"/><rect x="50" y=".6" width="24" height="12.800" rx="4"/></svg></div>
+<div class="round" style="left:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4f4f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 6l-6 6 6 6"/></svg></div><div class="bar">Utrudnienia w okolicy</div><div class="round" style="right:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f4f4" stroke-width="1.800"><path d="M12 21.500s7-6 7-11.800a7 7 0 1 0-14 0c0 5.800 7 11.800 7 11.800z"/><circle cx="12" cy="9.700" r="2.500"/></svg></div>
+<div class="panel"><div class="list">${[1,0,3,2,4,5].map((n,i)=>{const e=INCIDENTS[n];return `<div class="rowi" style="top:${i*63}px"><div class="ic" style="background:${COLORS[e.kind]}26">${MARK[e.kind].replace('<svg','<svg width="24" height="24"')}</div><b>${e.title}</b><span>${KIND[e.kind]} · ${e.text}</span></div>`;}).join('')}</div><p class="note">Dane z komunikatów zarządców dróg.</p></div>`;
+const rowsEl=$$('.rowi'),panel=$('.panel');
+
+// ---------- WebGL: zapora ----------
+// Podgląd (kilka ramek naraz) rysuje w mniejszej rozdzielczości, eksport w pełnej
+const density=rendering?Math.min(2,devicePixelRatio):.8;
+const lampGL=(()=>{
+ const d=rendering?density:.66;barrier.width=Math.round(1080*d);barrier.height=Math.round(1920*d);
+ const g=barrier.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false}),p=g.createProgram();
+ for(const [type,source] of [[g.VERTEX_SHADER,'#version 300 es\n'+$('#post-vs').textContent],[g.FRAGMENT_SHADER,$('#barrier-fs').textContent]]){const s=g.createShader(type);g.shaderSource(s,source);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s);}
+ g.linkProgram(p);g.useProgram(p);g.viewport(0,0,barrier.width,barrier.height);
+ return {g,at:Object.fromEntries(['uRes','uTime','uGlow','uEye','uAim','uZoom','uAA'].map(n=>[n,g.getUniformLocation(p,n)]))};
+})();
+const blink=(t,list)=>list.reduce((s,at)=>{const a=t-at;return s+(a<0?0:a<.07?a/.07:Math.exp(-(a-.07)*4.200));},0);
+function drawBarrier(t){
+ const {g,at}=lampGL,dive=inOut((t-DIVE)/1.15),drift=ease(t/4);
+ const left=Math.max(Math.min(1.1,blink(t,[.45,1.5])),smooth((t-DIVE+.05)/.35)*mix(1,2.6,dive)),right=Math.min(1.1,blink(t,[.98,2.05]))*(1-dive);
+ const eye=[mix(1.55,.62,drift),mix(.02,.12,drift),mix(5.3,4.75,drift)],aim=[0,.36,0],lamp=[-.66,.50,.05];
+ g.uniform2f(at.uRes,barrier.width,barrier.height);g.uniform1f(at.uTime,t);g.uniform2f(at.uGlow,left,right);
+ g.uniform3f(at.uEye,mix(eye[0],lamp[0],dive),mix(eye[1],lamp[1],dive),mix(eye[2],.80,dive));g.uniform3f(at.uAim,mix(aim[0],lamp[0],Math.min(1,dive*1.6)),mix(aim[1],lamp[1],Math.min(1,dive*1.6)),0);
+ g.uniform1f(at.uZoom,3.05);g.uniform1i(at.uAA,rendering?2:1);g.drawArrays(g.TRIANGLES,0,3);
+}
+
+// ---------- WebGL: miasto ----------
+const W=canvas.width=Math.round(SCENE.width*density),H=canvas.height=Math.round(SCENE.height*density);
+const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+if(!gl||!gl.getExtension('EXT_color_buffer_float'))throw Error('Scena wymaga WebGL2 z buforem float');
+function program(name){
+ const p=gl.createProgram(),common=$('#common').textContent.trim()+'\n';
+ for(const [type,id] of [[gl.VERTEX_SHADER,name+'-vs'],[gl.FRAGMENT_SHADER,name+'-fs']]){
+  const s=gl.createShader(type);gl.shaderSource(s,common+$('#'+id).textContent);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(id+': '+gl.getShaderInfoLog(s));gl.attachShader(p,s);
+ }
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const where={};return {use(){gl.useProgram(p);},set(n,...v){const l=n in where?where[n]:where[n]=gl.getUniformLocation(p,n);gl['uniform'+v.length+'f'](l,...v);}};
+}
+function mesh(data,layout){
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ const stride=layout.reduce((a,b)=>a+b)*4;let o=0;layout.forEach((n,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride,o);o+=n*4;});
+ return vao;
+}
+const solid=program('face'),wire=program('edge'),strips=program('jam'),post=program('post');
+const map=mesh(ground,[3,2,2]),walls=mesh(faces,[3,2,2]),text=mesh(labels,[2,2,1]),label=program('label'),net=mesh(edges,[3,3,3]);
+const jams=mesh(jam,[2,2,4]),blank=gl.createVertexArray();
+const samples=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));
+const buffer=(format)=>{const b=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,b);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,format,W,H);return b;};
+const drawTo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,drawTo);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,buffer(gl.RGBA16F));
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,buffer(gl.DEPTH_COMPONENT24));
+const image=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,image);gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(W,H)))+1,gl.RGBA16F,W,H);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const resolveTo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,resolveTo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,image,0);
+const letters=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,letters);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+const GROWN=e=>t=>ease((t-e.at)/.9),grown=INCIDENTS.map(GROWN);
+function array(p,name,size,data){p.use();gl['uniform'+size+'fv'](gl.getUniformLocation(gl.getParameter(gl.CURRENT_PROGRAM),name),data);}
+function drawCity(t){
+ const into=inOut((t-PHONE_ON)/1.5),out=inOut((t-CITY-.35)/3.9);
+ const cam=camera(AZIMUTH+mix(-.10,.06,clamp((t-CITY)/5)),mix(.92,.80,out));
+ const start=INCIDENTS[0].mid,center=bend(-3.2,-5.8),x=mix(start[0],center[0],out),z=mix(start[1],center[1],out);
+ const half=mix(mix(2.5,8.4,out),9.700,into)+t*.02,halfH=half*1920/1080;
+ const view=p=>{p.set('uRight',...cam.right);p.set('uUp',...cam.up);p.set('uView',...cam.view);p.set('uTarget',x,0,z);p.set('uHalf',half,halfH);p.set('uShift',0,shiftY(into));};
+ const spot=INCIDENTS.flatMap((e,i)=>{const a=t-e.at,g=grown[i](t);return [...e.mid,g*(.55+.9*Math.exp(-Math.max(0,a)*1.8)+.10*Math.sin(t*2.6+i*1.7)),e.kind];});
+ gl.bindFramebuffer(gl.FRAMEBUFFER,drawTo);gl.viewport(0,0,W,H);gl.depthMask(true);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+ const reach=mix(5,42,smooth((t-CITY)/2.6));
+ const look=p=>{array(p,'uSpot',4,spot);view(p);p.set('uTime',t);p.set('uLight',x,.15,z);p.set('uReach',reach);p.set('uCity',smooth((t-CITY+.35)/.9)*mix(.92,1.15,into));p.set('uLamp',.0);};
+ look(solid);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(map);gl.drawArrays(gl.TRIANGLES,0,ground.length/7);
+ // utrudnienia leżą na jezdni, pod budynkami
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);array(strips,'uGrow',1,INCIDENTS.map((e,i)=>grown[i](t)*e.half));view(strips);strips.set('uTime',t);strips.set('uGain',1);gl.bindVertexArray(jams);gl.drawArrays(gl.TRIANGLES,0,jam.length/8);gl.disable(gl.BLEND);
+ look(solid);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(walls);gl.drawArrays(gl.TRIANGLES,0,faces.length/7);
+ look(wire);wire.set('uPixel',1.5/540);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(net);gl.drawArrays(gl.TRIANGLES,0,edges.length/9);
+ gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
+ label.use();view(label);gl.bindTexture(gl.TEXTURE_2D,letters);label.set('uLight',x,0,z);label.set('uReach',reach);label.set('uCity',smooth((t-CITY)/1.2));label.set('uS',0);gl.bindVertexArray(text);gl.drawArrays(gl.TRIANGLES,0,labels.length/5);
+ gl.disable(gl.BLEND);
+ gl.bindFramebuffer(gl.READ_FRAMEBUFFER,drawTo);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,resolveTo);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.bindTexture(gl.TEXTURE_2D,image);gl.generateMipmap(gl.TEXTURE_2D);
+ post.use();gl.bindVertexArray(blank);post.set('uRes',W,H);post.set('uBloom',.55);post.set('uVignette',1-into);gl.drawArrays(gl.TRIANGLES,0,3);
+ // punkt ziemi → piksele kanwy (1080 × 1920)
+ return p=>{const dx=p[0]-x,dz=p[1]-z;return [540+540*(dx*cam.right[0]+dz*cam.right[2])/half,960-960*((dx*cam.up[0]+dz*cam.up[2])/halfH+shiftY(into))];};
+}
+const shiftY=into=>mix(-.12,0,into);                 // w pełnym kadrze środek mapy leży pod nagłówkiem
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0),into=inOut((t-PHONE_ON)/1.5);
+ // ---------- Zapora i skok w światło ----------
+ barrier.style.display=t<CITY?'block':'none';
+ if(t<CITY)drawBarrier(t);
+ barrier.style.opacity=smooth(t/.3);
+ const jump=t-CITY,flash=jump<0?smooth((jump+.42)/.40):Math.exp(-Math.max(0,jump-.06)*2.6);
+ $('.flash').style.display=flash>.004?'block':'none';$('.flash').style.opacity=Math.min(1,flash*1.1);
+ // ---------- Mapa ----------
+ let point=null;if(t>=CITY)point=drawCity(t);
+ const box=$('.map'),phoneX=540-PHONE.w/2,phoneY=PHONE.y-819*K,r=8*K;
+ const Wd=mix(1080,746*K,into),Ht=mix(1920,1622*K,into),L=mix(0,phoneX+r,into),Tp=mix(0,phoneY+r,into),zoom=mix(1,.42,into);
+ box.style.cssText=`left:${L}px;top:${Tp}px;width:${Wd}px;height:${Ht}px;border-radius:${109*K*smooth(into*2.5)}px;opacity:${point?1:0}`;
+ const cx=Wd/2,cy=mix(960,262,into);canvas.style.transform=`translate(${cx-540}px,${cy-960}px) scale(${zoom})`;
+ canvas.style.maskImage=canvas.style.webkitMaskImage=into>0?`linear-gradient(#000 ${mix(100,72,into)}%,transparent ${mix(130,96,into)}%)`:'none';
+ const origin=point?point(INCIDENTS[0].mid):[540,960];$('.flash').style.transform=`translate(${jump<0?540:origin[0]}px,${jump<0?960:mix(960,origin[1],smooth(jump/.3))}px) scale(${jump<0?mix(.5,1.5,smooth((jump+.42)/.42)):mix(1.5,.16,ease(jump/1.1))})`;
+ if(point)INCIDENTS.forEach((e,i)=>{
+  const [px,py]=point(e.mid),a=t-e.at,s=back(a/.55),size=mix(1,.40,into)*mix(1.12,1,smooth((t-CITY)/3));
+  e.el.style.display=a>0?'block':'none';e.el.style.transform=`translate(${cx+(px-540)*zoom}px,${cy+(py-960)*zoom}px) scale(${size})`;
+  e.el.style.zIndex=Math.round(py);e.mark.style.transform=`scale(${Math.max(0,s)})`;
+  e.waves.forEach((w,j)=>{const loop=into>=1?((t-e.at+i*.37)%3.4)-j*.35:a-j*.22,k=clamp(loop/1.5),d=mix(70,300,ease(k))*size;w.style.cssText=`--c:${COLORS[e.kind]};width:${d}px;height:${d}px;left:${cx+(px-540)*zoom-d/2}px;top:${cy+(py-960)*zoom-d/2}px;opacity:${k>0&&k<1?(1-k)**1.700*(into>=1?.55:.9):0}`;});
+  const show=ease((a-.18)/.8),hide=smooth((t-PHONE_ON+.35)/.35);e.tip.style.opacity=i<4?show*(1-hide):0;e.tip.style.transform=`translateX(${(1-show)*(e.left?24:-24)}px)`;e.tip.style.filter=show<1||hide>0?`blur(${(1-show)*8+hide*8}px)`:'none';
+ });
+ // ---------- Telefon ----------
+ const glowing=smooth((into-.8)/.2),frame=Wd/746;
+ for(const [node,o] of [[$('#P'),smooth((into-.62)/.3)],[$('#O'),smooth((into-.86)/.14)]]){node.style.opacity=o;node.style.transform=`translate(${L-8*frame}px,${Tp+Ht/2-819*frame}px) scale(${frame})`;node.style.setProperty('--angle',`${-125+t*18+240*ease((t-PHONE_ON-.6)/2.4)}deg`);}
+ panel.style.transform=`translateY(${(1-ease((t-PHONE_ON-.95)/1.2))*470}px)`;
+ rowsEl.forEach((row,i)=>{const p=ease((t-PHONE_ON-1.2-i*.13)/.9);row.style.opacity=p;row.style.transform=`translateY(${(1-p)*26}px)`;});
+ $('.bloom').style.opacity=glowing;
+ // ---------- Tekst ----------
+ reveal($('.first'),t,.75,1.4,60);reveal($('.second'),t,1.1,1.5,70);reveal($('.lead'),t,4.3,1.3,24);reveal($('.brand'),t,PHONE_ON+2.3,1.4,24);
+ $('.top').style.opacity=smooth((t-CITY+.2)/.8)*(1-into);
+ fade.style.opacity=Math.max(1-clamp(t/.15),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

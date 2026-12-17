@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejestracja trasy GPS — pilotaż</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+#city{position:absolute;inset:0;width:100%;height:100%}
+.bloom{position:absolute;inset:0;background:radial-gradient(ellipse 50% 42% at 50% 57%,#1b667f70,#0d324244 45%,transparent 100%);opacity:0}
+/* Treść mieści się w środkowym kadrze 4:5 rolki (y 285–1635) */
+.copy{position:absolute;top:298px;left:40px;right:40px;text-align:center;z-index:3}
+.badge{position:relative;display:inline-block;padding:9px 25px 10px;border-radius:99px;font-size:27px;line-height:1.3;font-weight:500;letter-spacing:-.3px;color:#c4eefa}
+.badge:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(100deg,#2d7f9b,#b3f3ff 32%,#38a8cc 60%,#204957);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+h1{margin:20px 0 0;font-size:92px;line-height:1.1;letter-spacing:-5.5px;font-weight:600}h1 span{display:block;padding-bottom:6px;background:linear-gradient(180deg,#fff 25%,#b4bbc5 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{margin:12px 0 0;font-size:36px;line-height:1.3;letter-spacing:-1px;color:#a7aeb9;font-weight:500}
+/* Telefon narysowany jak w „unexpected-zero” (762×1638) i pomniejszony, żeby krawędź i poświata były te same */
+.phone{position:absolute;left:159px;top:281px;width:762px;height:1638px;border-radius:117px;background:#030406;isolation:isolate;opacity:0}
+.screen{position:absolute;inset:8px;border-radius:109px;overflow:hidden;background:#030406;z-index:4}
+.screen img{display:block;width:100%;height:auto}
+.screen:after{content:"";position:absolute;inset:0;opacity:var(--dim,1);border-radius:inherit;background:radial-gradient(ellipse 440px 420px at 50% var(--spot-y,0%),rgb(3 4 6 / .02) 0%,rgb(3 4 6 / .12) 24%,rgb(3 4 6 / .65) 57%,rgb(3 4 6 / .96) 100%)}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:inherit;filter:blur(26px);opacity:.85;z-index:-1}.halo .rim{padding:22px}.near{inset:-1px;filter:blur(7px);opacity:1}.near .rim{padding:9px}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
+</style>
+<main id="stage" aria-label="Rejestracja trasy GPS w aplikacji OSKAdmin, pilotaż">
+ <canvas id="city"></canvas><div class="bloom"></div>
+ <header class="copy">
+  <div class="badge">Pilotaż</div>
+  <h1><span>Rejestracja trasy GPS.</span></h1>
+  <p class="lead">Nagrywanie z urządzenia lub integracja z lokalizatorami.</p>
+ </header>
+ <div class="phone"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="rim"></div><div class="screen"><img src="references/screen.png" width="1206" height="2622" alt="Ekran aplikacji" decoding="sync"></div></div>
+ <div class="fade"></div>
+</main>
+
+<script id="common" type="x-shader">#version 300 es
+precision highp float;
+// Świat: x, z = ziemia, y = góra; 1 jednostka ≈ 10 m. Rzut równoległy (izometria), kamera celuje w uTarget.
+uniform vec3 uRight, uUp, uView, uTarget; uniform vec2 uHalf, uShift;
+vec4 project(vec3 p){p-=uTarget;return vec4(vec2(dot(p,uRight),dot(p,uUp))/uHalf+uShift,dot(p,uView)/70.,1.);}
+</script>
+<script id="face-vs" type="x-shader">
+layout(location=0) in vec3 aPos; layout(location=1) in vec2 aUv; layout(location=2) in vec2 aInfo;
+out vec3 vPos; out vec2 vUv, vInfo;
+void main(){vPos=aPos;vUv=aUv;vInfo=aInfo;gl_Position=project(aPos);}
+</script>
+<script id="face-fs" type="x-shader">
+// Mapa nawigacji w trybie nocnym. aInfo.x: 0 teren, 1 ściana, 2 dach, 3 park, 4 woda, 5 obrys ulicy, 6 ulica, 7 ulica główna, 8 alejka
+in vec3 vPos; in vec2 vUv, vInfo; out vec4 color;
+uniform float uTime, uReach, uCity, uLamp; uniform vec3 uLight;
+void main(){
+ float d=length(uLight-vPos),fog=smoothstep(uReach,uReach*.35,d),near=1./(1.+d*d*.22);int k=int(vInfo.x+.5);
+ vec3 c=k==0?vec3(.020,.030,.037):k==1?vec3(.026,.041,.050):k==2?vec3(.050,.072,.085):k==3?vec3(.014,.056,.052):k==4?vec3(.008,.050,.085):k==5?vec3(.012,.019,.024):k==6?vec3(.098,.135,.158):k==7?vec3(.150,.205,.235):vec3(.030,.085,.080);
+ if(k==1)c*=.75+.5*vInfo.y;
+ c*=1.+near*vec3(.35,1.1,1.35)*uLamp;
+ if(k!=1&&k!=2){float ring=fract(uTime/1.8),l=length(uLight.xz-vPos.xz),e=smoothstep(.04,0.,abs(l-ring*1.5));c+=vec3(.16,.60,.80)*(e*.35+.10*step(l,ring*1.5))*(1.-ring)*(1.-ring)*uLamp;}
+ color=vec4(c*fog*uCity,1.);
+}
+</script>
+<script id="edge-vs" type="x-shader">
+// Krawędź siatki: odcinek rozciągnięty do stałej grubości na ekranie
+layout(location=0) in vec3 aFrom; layout(location=1) in vec3 aTo; layout(location=2) in vec3 aInfo;
+uniform float uPixel; out vec3 vPos; out float vAcross, vWeight;
+void main(){
+ vec4 a=project(aFrom),b=project(aTo);vec2 dir=(b.xy-a.xy)*vec2(1.,1920./1080.);dir/=max(length(dir),1e-6);
+ vec4 p=aInfo.x<.5?a:b;vPos=aInfo.x<.5?aFrom:aTo;vAcross=aInfo.y;vWeight=aInfo.z;
+ p.xy+=vec2(-dir.y,dir.x)*aInfo.y*uPixel*vec2(1.,1080./1920.);p.z-=.0004;gl_Position=p;
+}
+</script>
+<script id="edge-fs" type="x-shader">
+in vec3 vPos; in float vAcross, vWeight; out vec4 color;
+uniform float uTime, uReach, uCity, uLamp; uniform vec3 uLight;
+void main(){
+ float d=length(uLight-vPos),fog=smoothstep(uReach,uReach*.35,d),near=1./(1.+d*d*.22);
+ color=vec4(vec3(.055,.085,.10)*(1.+near*vec3(1.2,2.6,3.)*uLamp)*smoothstep(1.,.4,abs(vAcross))*vWeight*fog*uCity,0.);
+}
+</script>
+<script id="label-vs" type="x-shader">
+layout(location=0) in vec2 aPos; layout(location=1) in vec2 aUv; layout(location=2) in float aS;
+uniform float uS; out vec2 vUv, vGround; out float vShow; void main(){vUv=aUv;vShow=smoothstep(.5,1.5,aS-uS);vGround=aPos;gl_Position=project(vec3(aPos.x,0.,aPos.y));}
+</script>
+<script id="label-fs" type="x-shader">
+in vec2 vUv, vGround; in float vShow; out vec4 color; uniform sampler2D uText; uniform float uReach, uCity; uniform vec3 uLight;
+void main(){
+ vec4 t=texture(uText,vUv);float fog=smoothstep(uReach,uReach*.35,length(uLight.xz-vGround))*uCity*vShow;
+ float fill=t.r,halo=t.a;color=vec4(vec3(.46,.56,.62)*fill,halo*.85)*fog;
+}
+</script>
+<script id="trail-vs" type="x-shader">
+layout(location=0) in vec2 aPos; layout(location=1) in vec2 aSide; layout(location=2) in vec2 aInfo;
+uniform float uWidth; out float vSide, vS;
+void main(){vSide=aInfo.x;vS=aInfo.y;vec2 p=aPos+aSide*aInfo.x*uWidth;gl_Position=project(vec3(p.x,.07,p.y));}
+</script>
+<script id="trail-fs" type="x-shader">
+in float vSide, vS; out vec4 color; uniform float uS, uGain, uAge, uWidth;
+void main(){
+ float behind=uS-vS;if(behind<0.||vS<-uWidth)discard;
+ // jak w nawigacji: pełna linia z ciemniejszym obrysem, a wokół lekka poświata
+ float a=length(vec2(vSide,min(vS,0.)/uWidth)),e=fwidth(vSide),core=smoothstep(.30+e,.30-e,a),cased=smoothstep(.42+e,.42-e,a),glow=exp(-a*a*5.)*(1.-a);
+ float age=mix(1.,exp(-behind*.10)*.5+.5,uAge);
+ vec3 c=mix(vec3(.03,.22,.32),mix(vec3(.12,.62,.95),vec3(.30,.86,1.),exp(-behind*.5)),core)*cased*age+glow*vec3(.02,.15,.22);
+ color=vec4(c,cased)*uGain;
+}
+</script>
+<script id="post-vs" type="x-shader">
+void main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}
+</script>
+<script id="post-fs" type="x-shader">
+uniform sampler2D uImage; uniform vec2 uRes, uDot; uniform float uDotGain, uBloom; out vec4 color;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes,px=uv*vec2(1080.,1920.),dotPx=(uDot*.5+.5)*vec2(1080.,1920.);
+ vec3 c=texture(uImage,uv).rgb;
+ float lod=log2(uRes.x/1080.);vec3 b=vec3(0);
+ for(int i=3;i<7;i++)b+=textureLod(uImage,uv,float(i)+lod).rgb*.25;
+ c+=b*uBloom;
+ float d=length(px-dotPx);
+ // punkt lokalizacji: biała obwódka, turkusowy środek
+ float rim=smoothstep(23.,21.5,d)*uDotGain,core=smoothstep(16.,14.5,d);
+ c=mix(c,mix(vec3(1.9),vec3(.05,.62,1.05),core),rim);
+ c+=uDotGain*(1.-rim)*(exp(-d*d/1500.)*vec3(.08,.34,.46)+exp(-d/80.)*vec3(.03,.16,.22));
+ vec2 e=abs(uv-.5)*2.;c*=1.-smoothstep(.45,1.2,length(e*vec2(.62,.98)))*.8;
+ c=1.-exp(-c*1.5);c=pow(c,vec3(.92));
+ c+=(hash(gl_FragCoord.xy+7.)-.5)/255.;
+ color=vec4(max(c,vec3(3.,4.,6.)/255.),1.);
+}
+</script>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:18});
+// Kropka jedzie przez miasto → miasto nagle gaśnie (DARK), zostaje sam ślad i zbiega się → w tym miejscu zapala się telefon (PHONE_ON)
+const DRIVE=.7, DARK=7.1, PHONE_ON=8.1, FADE=.7;
+const PHONE={w:478,y:1108};
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q);
+const stage=$('#stage'),canvas=$('#city'),phone=$('.phone'),fade=$('.fade');
+// W poście 4:5 scena jest węższa niż kadr: mapa gaśnie po bokach, zamiast kończyć się prostą krawędzią
+if(!params.has('reel'))canvas.style.maskImage=canvas.style.webkitMaskImage='linear-gradient(90deg,transparent 1%,#0005 12%,#000 32%,#000 68%,#0005 88%,transparent 99%)';
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const glide=x=>1-Math.pow(1-Math.pow(clamp(x),1.7),4);
+const inOut=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+function reveal(el,t,start,duration,distance){const p=ease((t-start)/duration);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=`blur(${(1-p)*15}px)`;}
+
+// ---------- Kamera: prawo i góra ekranu, kierunek patrzenia ----------
+function camera(azimuth,elevation){
+ const c=Math.cos(azimuth),s=Math.sin(azimuth),ce=Math.cos(elevation),se=Math.sin(elevation);
+ return {right:[c,0,-s],up:[-s*se,ce,-c*se],view:[-s*ce,-se,-c*ce]};
+}
+const AZIMUTH=Math.PI/4,ELEVATION=.74;
+
+// ---------- Trasa: osie ulic, jazda prawym pasem, łuki na skrzyżowaniach ----------
+const STREETS={x:[-29,-24.5,-19,-14.5,-9.5,-5,0,5.5,10,15.5,20],z:[16,11.5,7,2.5,-2,-7.5,-12,-17.5,-22,-26.5,-32]};
+const ROAD=.6,LANE=0;
+// Szachownica ulic lekko wygięta — miasto ma krzywizny, a nie kąty proste
+const bend=(x,z)=>[x+1.25*Math.sin(z*.21+.6)+.35*Math.sin(x*.31+z*.17),z+1.05*Math.sin(x*.24-.4)+.4*Math.sin(z*.29-x*.13+1)];
+const NODES=[[0,5],[0,-2],[-5,-2],[-5,-12],[8,-12]];
+const route=(()=>{
+ const heading=NODES.slice(1).map((n,i)=>[Math.sign(n[0]-NODES[i][0]),Math.sign(n[1]-NODES[i][1])]);
+ const side=heading.map(h=>[-h[1]*LANE,h[0]*LANE]);
+ const corner=NODES.map((n,i)=>{const a=side[Math.max(0,i-1)],b=side[Math.min(side.length-1,i)];return i&&i<side.length?[n[0]+a[0]+b[0],n[1]+a[1]+b[1]]:[n[0]+a[0],n[1]+a[1]];});
+ const pts=[];const put=(x,z)=>{const l=pts[pts.length-1];if(!l||Math.hypot(x-l[0],z-l[1])>1e-4)pts.push([x,z]);};
+ const line=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.04);for(let i=0;i<=n;i++)put(mix(a[0],b[0],i/n),mix(a[1],b[1],i/n));};
+ let from=corner[0];
+ for(let i=1;i<corner.length;i++){
+  const p=corner[i],h=heading[i-1],k=heading[i];
+  if(!k){line(from,p);break;}
+  const right=h[0]*k[1]-h[1]*k[0]>0,r=right?.6:.6;
+  const a=[p[0]-h[0]*r,p[1]-h[1]*r],o=[a[0]+k[0]*r,a[1]+k[1]*r];
+  line(from,a);
+  for(let j=1;j<=28;j++){const q=j/28*Math.PI/2;put(o[0]-k[0]*r*Math.cos(q)+h[0]*r*Math.sin(q),o[1]-k[1]*r*Math.cos(q)+h[1]*r*Math.sin(q));}
+  from=[p[0]+k[0]*r,p[1]+k[1]*r];
+ }
+ for(const p of pts){const q=bend(p[0],p[1]);p[0]=q[0];p[1]=q[1];}
+ const s=[0];for(let i=1;i<pts.length;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ return {pts,s,length:s[s.length-1]};
+})();
+function at(s){
+ s=Math.max(0,Math.min(route.length,s));let a=0,b=route.s.length-1;
+ while(b-a>1){const m=(a+b)>>1;route.s[m]<=s?a=m:b=m;}
+ const k=(s-route.s[a])/(route.s[b]-route.s[a]);return [mix(route.pts[a][0],route.pts[b][0],k),mix(route.pts[a][1],route.pts[b][1],k)];
+}
+// Droga w czasie: łagodny start i zwalnianie przed zakrętem — policzone raz, potem tylko odczyt
+const START_S=1.2,STEP=1/120;
+const travelled=(()=>{
+ const curve=s=>{const a=at(s-.25),b=at(s),c=at(s+.25);return Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))/.0625;};
+ const out=[START_S];let v=0;
+ for(let t=0;t<12;t+=STEP){
+  const s=out[out.length-1];let turn=0;for(let d=0;d<=1.2;d+=.2)turn=Math.max(turn,curve(s+d)*(1-d*.45));
+  const want=t<DRIVE?0:mix(4.3,2.3,clamp(turn*2.2));
+  v+=(want-v)*(1-Math.exp(-STEP*3.4));out.push(Math.min(route.length,s+v*STEP));
+ }
+ return out;
+})();
+const distance=t=>{const i=Math.max(0,Math.min(travelled.length-2,t/STEP)),k=Math.floor(i);return mix(travelled[k],travelled[k+1],i-k);};
+
+// ---------- Miasto: ściany (trójkąty) i krawędzie siatki (odcinki) ----------
+let seed=20;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+const faces=[],edges=[];
+const lift=(p,y)=>[p[0],y,p[1]],middle=(a,b)=>a.map((v,i)=>(v+b[i])/2),far=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+function edge(a,b,weight=1){for(const [end,side] of [[0,-1],[0,1],[1,1],[0,-1],[1,1],[1,-1]])edges.push(...a,...b,end,side,weight);}
+// Wielokąt wypukły; u biegnie wzdłuż pierwszego boku, v — w poprzek
+function face(points,kind,luck){
+ const [o,b]=points,l=far(o,b)||1,u=b.map((v,i)=>(v-o[i])/l);
+ const uv=p=>{const d=p.map((v,i)=>v-o[i]),x=d[0]*u[0]+d[1]*u[1]+d[2]*u[2];return [x,Math.sqrt(Math.max(0,d[0]**2+d[1]**2+d[2]**2-x*x))];};
+ for(let i=1;i+1<points.length;i++)for(const p of [points[0],points[i],points[i+1]])faces.push(...p,...uv(p),kind,luck);
+}
+// Najwyższa wysokość, przy której budynek nie zasłania trasy
+const toCamera=[Math.sin(AZIMUTH),Math.cos(AZIMUTH)];
+function ceiling(base){
+ const xs=base.map(p=>p[0]),zs=base.map(p=>p[1]),x0=Math.min(...xs)-.1,x1=Math.max(...xs)+.1,z0=Math.min(...zs)-.1,z1=Math.max(...zs)+.1;let limit=9;
+ for(let i=0;i<route.pts.length;i+=4){const [x,z]=route.pts[i],a=Math.max(0,(x0-x)/toCamera[0],(z0-z)/toCamera[1]),b=Math.min((x1-x)/toCamera[0],(z1-z)/toCamera[1]);if(a<b)limit=Math.min(limit,a*Math.tan(ELEVATION)-.06);}
+ return limit;
+}
+// base: cztery rogi na ziemi; proste bryły jak w mapach 3D
+function building(base,height){
+ const limit=ceiling(base);if(limit<.12)return;
+ height=Math.min(height,limit);
+ const low=base.map(p=>lift(p,0)),top=base.map(p=>lift(p,height)),next=i=>(i+1)%4;
+ for(let i=0;i<4;i++){const dx=base[next(i)][0]-base[i][0],dz=base[next(i)][1]-base[i][1];face([low[i],low[next(i)],top[next(i)],top[i]],1,Math.abs(dx)/Math.hypot(dx,dz));edge(low[i],top[i],.5);edge(top[i],top[next(i)]);}
+ face(top,2,0);
+}
+const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(p=>bend(...p));
+// Zabudowa wzdłuż boku kwartału; kierunek (dx,dz), podwórko po stronie (ix,iz)
+function row(x,z,dx,dz,length,ix,iz,depth){
+ let done=0;while(done<length-.02){
+  let w=.7+random()*1.1;if(length-done-w<.6)w=length-done;
+  if(random()>.14){const gap=random()<.4?.07:0,s=random()*.1,a=[x+dx*(done+gap)+ix*s,z+dz*(done+gap)+iz*s],b=[x+dx*(done+w-gap)+ix*s,z+dz*(done+w-gap)+iz*s],d=depth*(.75+random()*.4);
+   building([a,b,[b[0]+ix*d,b[1]+iz*d],[a[0]+ix*d,a[1]+iz*d]].map(p=>bend(...p)),.22+random()*.34);}
+  done+=w;
+ }
+}
+const ground=[];// warstwy płaskie, rysowane po kolei przed budynkami
+function strip(points,half,kind){
+ const row=points.map((p,i)=>{const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*half,(b[0]-a[0])/l*half];return [[p[0]+n[0],0,p[1]+n[1]],[p[0]-n[0],0,p[1]-n[1]]];});
+ for(let i=0;i+1<row.length;i++)for(const p of [row[i][0],row[i][1],row[i+1][1],row[i][0],row[i+1][1],row[i+1][0]])ground.push(...p,0,0,kind,0);
+}
+function disc(p,radius,kind){for(let i=0;i<24;i++){const at=a=>[p[0]+Math.cos(a)*radius,0,p[1]+Math.sin(a)*radius];for(const q of [[p[0],0,p[1]],at(i*Math.PI/12),at((i+1)*Math.PI/12)])ground.push(...q,0,0,kind,0);}}
+const track=(ax,az,bx,bz,n=10)=>Array.from({length:n+1},(_,i)=>bend(mix(ax,bx,i/n),mix(az,bz,i/n)));
+const RIVER=[5.5,10];// między tymi ulicami płynie rzeka
+function quarter(x0,z0,x1,z1,kind){
+ const w=x1-x0,d=z1-z0;
+ if(kind==='park'){
+  strip(track(x0-.2,(z0+z1)/2,x1+.2,(z0+z1)/2),d/2+.2,3);
+  strip(track(x0,z0,x1,z1),.05,8);strip(track(x1,z0,x0,z1),.05,8);const c=bend((x0+x1)/2,(z0+z1)/2);disc(c,.42,8);disc(c,.32,4);return;
+ }
+ const luck=random();
+ if(luck<.2){// osiedle: bloki ustawione równolegle
+  const n=Math.max(2,Math.round(d/1.15));for(let i=0;i<n;i++){const z=z0+(i+.5)*d/n,cut=random()*.5;building(rect(x0+.1,z-.24,x1-.1-cut,z+.24),.4+random()*.25);}
+ }else if(luck<.42){// domy
+  const nx=Math.max(2,Math.round(w/1.05)),nz=Math.max(2,Math.round(d/1.05));
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){if(random()<.12)continue;const cx=x0+(i+.5)*w/nx,cz=z0+(j+.5)*d/nz,a=.24+random()*.1,b=.2+random()*.1;building(rect(cx-a,cz-b,cx+a,cz+b),.18+random()*.12);}
+ }else if(luck<.54){// duże obiekty
+  const k=.45+random()*.2,xm=mix(x0,x1,k);building(rect(x0+.1,z0+.1,xm-.15,z1-.6),.5+random()*.5);building(rect(xm+.1,z0+.4,x1-.1,z1-.1),.3+random()*.4);
+ }else{
+  const q=.62;row(x0,z0,1,0,w,0,1,q);row(x1,z1,-1,0,w,0,-1,q);row(x1,z0+q+.1,0,1,d-2*q-.2,-1,0,q);row(x0,z1-q-.1,0,-1,d-2*q-.2,1,0,q);
+  if(w>2.6&&d>2.6&&random()<.6)building(rect(x0+w*.4,z0+d*.4,x0+w*.62,z0+d*.6),.2);
+ }
+}
+for(const p of [[-60,-60],[-60,50],[50,50],[-60,-60],[50,50],[50,-60]])ground.push(p[0],0,p[1],0,0,0,0);
+const xs=[...STREETS.x].sort((a,b)=>a-b),zs=[...STREETS.z].sort((a,b)=>a-b);
+const MAIN={x:[-5,-19,15.5],z:[-12,2.5]};
+for(const [x,z] of [[-9.5,-2],[0,-12],[-14.5,-17.5],[10,-7.5]]){const i=xs.indexOf(x),j=zs.indexOf(z);quarter(xs[i]+.4,zs[j]+.4,xs[i+1]-.4,zs[j+1]-.4,'park');}
+const PARKS=new Set(['-9.5,-2','0,-12','-14.5,-17.5','10,-7.5']);
+strip(Array.from({length:60},(_,i)=>{const z=-34+i*.9;return bend(7.75+.35*Math.sin(z*.5),z);}),1.45,4);
+for(let i=0;i+1<xs.length;i++)for(let j=0;j+1<zs.length;j++)if(xs[i]!==RIVER[0]&&!PARKS.has(xs[i]+','+zs[j]))quarter(xs[i]+ROAD+.12,zs[j]+ROAD+.12,xs[i+1]-ROAD-.12,zs[j+1]-ROAD-.12);
+// Ulice: odcinki między skrzyżowaniami; części bocznych brakuje, więc to nie jest równa szachownica
+const onRoute=(a,b)=>NODES.slice(1).some((n,i)=>{const m=NODES[i];return a[0]===b[0]?m[0]===a[0]&&n[0]===a[0]&&Math.min(m[1],n[1])<b[1]&&Math.max(m[1],n[1])>a[1]:m[1]===a[1]&&n[1]===a[1]&&Math.min(m[0],n[0])<b[0]&&Math.max(m[0],n[0])>a[0];});
+const roads=[];
+for(const x of xs)for(let j=0;j+1<zs.length;j++){const a=[x,zs[j]],b=[x,zs[j+1]],main=MAIN.x.includes(x);if(main||onRoute(a,b)||random()>.2)roads.push({a,b,main,street:'x'+x});}
+for(const z of zs)for(let i=0;i+1<xs.length;i++){const a=[xs[i],z],b=[xs[i+1],z],main=MAIN.z.includes(z);if(main||onRoute(a,b)||(xs[i]!==RIVER[0]&&random()>.2))roads.push({a,b,main,street:'z'+z});}
+for(const [main,extra,kind] of [[false,.05,5],[false,0,6],[true,.06,5],[true,0,7]])for(const road of roads)if(road.main===main){
+ const half=(main?.46:.31)+extra;strip(track(...road.a,...road.b),half,kind);for(const p of [road.a,road.b])disc(bend(...p),half,kind);
+}
+// Nazwy ulic leżą na jezdni i wyginają się razem z nią
+const NAMES={'x-5':'Aleja Parkowa','z-12':'Aleja Niepodległości','z2.5':'Aleja Jana Pawła II','x-19':'Aleja Wolności','x15.5':'Aleja Lotników',x0:'ul. Szkolna','x-9.5':'ul. Lipowa','x-14.5':'ul. Ogrodowa','x5.5':'Bulwar Nadrzeczny',x10:'ul. Wiślana','z-2':'ul. Słoneczna','z-7.5':'ul. Kwiatowa','z-17.5':'ul. Długa','z-22':'ul. Polna',z7:'ul. Leśna'};
+const names=[...new Set(Object.values(NAMES))],ROW=80,sheet=document.createElement('canvas');sheet.width=1024;sheet.height=ROW*names.length;
+const pen=sheet.getContext('2d'),widths={};pen.font='600 46px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';pen.textBaseline='middle';pen.lineJoin='round';
+names.forEach((n,i)=>{widths[n]=pen.measureText(n).width+24;pen.strokeStyle='#000';pen.lineWidth=12;pen.strokeText(n,12,(i+.5)*ROW);pen.fillStyle='#fff';pen.fillText(n,12,(i+.5)*ROW);});
+const labels=[];
+roads.forEach((road,n)=>{
+ const name=NAMES[road.street];if(!name||n%2)return;
+ const vertical=road.a[0]===road.b[0],size=road.main?.48:.42,length=widths[name]/ROW*size,row=names.indexOf(name)/names.length,span=1/names.length;
+ const room=vertical?road.b[1]-road.a[1]:road.b[0]-road.a[0];if(length>room-1)return;
+ const cx=(road.a[0]+road.b[0])/2,cz=(road.a[1]+road.b[1])/2;
+ const mid=bend(cx,cz);let passed=1e9;if(onRoute(road.a,road.b)){let best=9;route.pts.forEach((p,i)=>{const d=Math.hypot(p[0]-mid[0],p[1]-mid[1]);if(d<best){best=d;passed=route.s[i]-START_S-length/2;}});}
+ const put=(k,up)=>{const along=(k-.5)*length,side=(up?1:-1)*size/2,p=vertical?bend(cx-side,cz-along):bend(cx+along,cz-side);labels.push(p[0],p[1],k*widths[name]/1024,row+(up?0:span),passed);};
+ for(let i=0;i<10;i++){const a=i/10,b=(i+1)/10;put(a,0);put(b,0);put(b,1);put(a,0);put(b,1);put(a,1);}
+});
+
+// ---------- WebGL ----------
+// Podgląd (kilka ramek naraz) rysuje w mniejszej rozdzielczości, eksport w pełnej
+const density=rendering?Math.min(2,devicePixelRatio):.8;
+const W=canvas.width=Math.round(SCENE.width*density),H=canvas.height=Math.round(SCENE.height*density);
+const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+if(!gl||!gl.getExtension('EXT_color_buffer_float'))throw Error('Scena wymaga WebGL2 z buforem float');
+function program(name){
+ const p=gl.createProgram(),common=$('#common').textContent.trim()+'\n';
+ for(const [type,id] of [[gl.VERTEX_SHADER,name+'-vs'],[gl.FRAGMENT_SHADER,name+'-fs']]){
+  const s=gl.createShader(type);gl.shaderSource(s,common+$('#'+id).textContent);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(id+': '+gl.getShaderInfoLog(s));gl.attachShader(p,s);
+ }
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const where={};return {use(){gl.useProgram(p);},set(n,...v){const l=n in where?where[n]:where[n]=gl.getUniformLocation(p,n);gl['uniform'+v.length+'f'](l,...v);}};
+}
+function mesh(data,layout){
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ const stride=layout.reduce((a,b)=>a+b)*4;let o=0;layout.forEach((n,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride,o);o+=n*4;});
+ return vao;
+}
+const solid=program('face'),wire=program('edge'),trail=program('trail'),post=program('post');
+const map=mesh(ground,[3,2,2]),walls=mesh(faces,[3,2,2]),text=mesh(labels,[2,2,1]),label=program('label'),net=mesh(edges,[3,3,3]);
+const ribbon=[];route.pts.forEach((p,i)=>{const a=route.pts[Math.max(0,i-1)],b=route.pts[Math.min(route.pts.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l,(b[0]-a[0])/l];for(const s of [-1,1])ribbon.push(p[0],p[1],n[0],n[1],s,route.s[i]-START_S);});
+const line=mesh(ribbon,[2,2,2]),blank=gl.createVertexArray();
+const samples=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));
+const buffer=(format)=>{const b=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,b);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,format,W,H);return b;};
+const drawTo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,drawTo);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,buffer(gl.RGBA16F));
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,buffer(gl.DEPTH_COMPONENT24));
+const image=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,image);gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(W,H)))+1,gl.RGBA16F,W,H);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const resolveTo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,resolveTo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,image,0);
+const letters=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,letters);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+// Środek całego śladu: tu celuje kamera, gdy miasto zgaśnie
+const finalS=distance(DARK+.9);
+function drawCity(t){
+ const s=distance(Math.min(t,DARK+.9)),dot=at(s);
+ const lamp=smooth((t-.15)/1.1),dark=smooth((t-DARK)/.28),gather=inOut((t-DARK-.05)/1.15);
+ const azimuth=AZIMUTH+mix(-.05,.05,clamp(t/DARK)),cam=camera(azimuth,ELEVATION);
+ // kamera goni kropkę z wyprzedzeniem, uśredniona po czasie — bez szarpnięć na zakrętach
+ let x=0,z=0,w=0;for(let i=-8;i<=8;i++){const g=Math.exp(-i*i/24),p=at(distance(Math.max(0,Math.min(t,DARK+.9)+.12+i*.075)));x+=p[0]*g;z+=p[1]*g;w+=g;}
+ x/=w;z/=w;
+ const on=(p)=>[p[0]*cam.right[0]+p[1]*cam.right[2],p[0]*cam.up[0]+p[1]*cam.up[2]];
+ let box=[1e9,-1e9,1e9,-1e9];for(let q=START_S;q<=finalS;q+=.2){const [a,b]=on(at(q));box=[Math.min(box[0],a),Math.max(box[1],a),Math.min(box[2],b),Math.max(box[3],b)];}
+ const here=on([x,z]),target=[mix(here[0],(box[0]+box[1])/2,gather),mix(here[1],(box[2]+box[3])/2,gather)];
+ const whole=Math.max((box[1]-box[0])/2/(PHONE.w*.3/540),(box[3]-box[2])/2/(PHONE.w*.75/540));
+ const half=mix(mix(4.1,5.8,smooth((t-.4)/5.5)),whole,gather);
+ // cel w układzie ekranu zamieniony z powrotem na punkt ziemi
+ const det=cam.right[0]*cam.up[2]-cam.right[2]*cam.up[0];
+ const tx=(target[0]*cam.up[2]-cam.right[2]*target[1])/det,tz=(cam.right[0]*target[1]-target[0]*cam.up[0])/det;
+ const shift=mix(0,(960-PHONE.y)/960,gather),halfH=half*1920/1080;
+ const view=p=>{p.set('uRight',...cam.right);p.set('uUp',...cam.up);p.set('uView',...cam.view);p.set('uTarget',tx,0,tz);p.set('uHalf',half,halfH);p.set('uShift',0,shift);};
+ gl.bindFramebuffer(gl.FRAMEBUFFER,drawTo);gl.viewport(0,0,W,H);gl.depthMask(true);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+ if(dark<1){
+  const look=p=>{p.use();view(p);p.set('uTime',t);p.set('uLight',dot[0],.15,dot[1]);p.set('uReach',mix(1.2,19.,ease((t-.3)/3)));p.set('uCity',1-dark);p.set('uLamp',lamp);};
+  look(solid);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(map);gl.drawArrays(gl.TRIANGLES,0,ground.length/7);
+  gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(walls);gl.drawArrays(gl.TRIANGLES,0,faces.length/7);
+  look(wire);wire.set('uPixel',1.5/540);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(net);gl.drawArrays(gl.TRIANGLES,0,edges.length/9);
+ }
+ const gone=1-smooth((t-PHONE_ON-.1)/.6);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
+ trail.use();view(trail);gl.bindVertexArray(line);trail.set('uS',s-START_S);trail.set('uWidth',half*mix(.062,.04,gather));trail.set('uAge',1-gather);
+ trail.set('uGain',gone*lamp);gl.drawArrays(gl.TRIANGLE_STRIP,0,ribbon.length/6);
+ if(dark<1){label.use();view(label);gl.bindTexture(gl.TEXTURE_2D,letters);label.set('uLight',dot[0],0,dot[1]);label.set('uReach',mix(1.2,19.,ease((t-.3)/3)));label.set('uCity',1-dark);label.set('uS',s-START_S);gl.bindVertexArray(text);gl.drawArrays(gl.TRIANGLES,0,labels.length/5);}
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+ gl.bindFramebuffer(gl.READ_FRAMEBUFFER,drawTo);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,resolveTo);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);
+ gl.bindTexture(gl.TEXTURE_2D,image);gl.generateMipmap(gl.TEXTURE_2D);
+ const p=on(dot);
+ post.use();gl.bindVertexArray(blank);post.set('uRes',W,H);post.set('uDot',(p[0]-target[0])/half,(p[1]+.07*cam.up[1]-target[1])/halfH+shift);
+ post.set('uDotGain',smooth(t/.5)*gone);post.set('uBloom',.3);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ const on=ease((t-PHONE_ON)/1.1),light=glide((t-PHONE_ON-.2)/1.9);
+ canvas.style.visibility=t<PHONE_ON+.8?'visible':'hidden';
+ if(t<PHONE_ON+.8)drawCity(t);
+ $('.bloom').style.opacity=light;
+ phone.style.opacity=on;phone.style.transform=`translateY(${PHONE.y-1100}px) scale(${PHONE.w/762*mix(.965,1,on)})`;
+ // światło obiega krawędź szybko przy zapaleniu, potem krąży powoli
+ phone.style.setProperty('--angle',`${-125+t*18+260*glide((t-PHONE_ON)/2.4)}deg`);
+ phone.style.setProperty('--spot-y',`${mix(-8,40,light)}%`);phone.style.setProperty('--dim',1-light);
+ reveal($('h1'),t,PHONE_ON+.6,1.5,60);reveal($('.badge'),t,PHONE_ON+1,1.3,24);reveal($('.lead'),t,PHONE_ON+1.25,1.4,24);
+ fade.style.opacity=Math.max(1-clamp(t/.3),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

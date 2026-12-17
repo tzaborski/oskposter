@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalizacja: jasny i ciemny motyw, trzy style</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center}
+p,h1{margin:0}
+#orbs{position:absolute;inset:0;width:100%;height:100%}
+/* Ta sama scena dwa razy: noc pod spodem, dzień nad nią, odsłaniany skośną granicą światła. */
+.world{position:absolute;inset:0;isolation:isolate}
+.day{background:radial-gradient(ellipse 900px 900px at 50% 55%,#fff,#eef1f6 55%,#dfe4ec)}
+.copy{position:absolute;top:340px;left:40px;right:40px;text-align:center;color:#f5f6f8}
+h1{font-size:92px;line-height:1.06;letter-spacing:-5.5px;font-weight:600}h1 span{display:block}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:8px}
+.lead{margin-top:20px;font-size:36px;line-height:1.3;letter-spacing:-.9px;color:#a7aeb9;font-weight:500}
+.day .copy{color:#0d1014}.day .second{background-image:linear-gradient(180deg,#14181e 15%,#59626f)}.day .lead{color:#5b6470}
+.slot{position:absolute;width:0;height:0}
+.phone{position:absolute;left:-381px;top:-819px;width:762px;height:1638px;border-radius:117px;background:#030406;isolation:isolate}
+.screen{position:absolute;inset:8px;border-radius:109px;overflow:hidden;background:#030406;z-index:4}.screen img{display:block;width:100%;height:auto}
+.night .screen:after{content:"";position:absolute;inset:0;opacity:var(--dim,1);background:radial-gradient(ellipse 440px 420px at 50% var(--spot-y,0%),rgb(3 4 6 / .02) 0%,rgb(3 4 6 / .12) 24%,rgb(3 4 6 / .65) 57%,rgb(3 4 6 / .96) 100%)}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a0e19 0deg,var(--lo) 50deg,var(--mid) 100deg,var(--hi) 124deg,#fff 134deg,var(--mid) 148deg,var(--lo) 178deg,#0b0f20 230deg,var(--mid) 280deg,var(--hi) 305deg,var(--lo) 330deg,#0a0e19 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:inherit;filter:blur(26px);opacity:.85;z-index:-1}.halo .rim{padding:22px}.near{filter:blur(7px);opacity:1}.near .rim{padding:9px}
+.day .phone{background:#fff;box-shadow:0 70px 130px -20px var(--cast),0 24px 50px #1f2a4426}
+.day .rim{background:conic-gradient(from var(--angle),#aab2bf,#fff 50deg,#8d97a8 100deg,#f6f8fb 130deg,#c3cad5 180deg,#fff 240deg,#98a2b3 290deg,#fff 325deg,#aab2bf)}
+.label{position:absolute;top:1532px;width:320px;text-align:center;font-size:34px;line-height:1.3;font-weight:500;letter-spacing:-.8px;color:#e6e9ee}.label i{display:inline-block;width:17px;height:17px;margin-right:13px;border-radius:50%;background:var(--dot);vertical-align:3px}
+.day .label{color:#1a1f27}
+/* Granica dnia i nocy */
+.beam{position:absolute;left:540px;top:0;width:0;height:0}.beam i{position:absolute;left:-1100px;width:2200px;border-radius:50%}
+.beam i:nth-child(1){top:-150px;height:300px;background:radial-gradient(closest-side,#7fb4ff55,#8f6cf022 55%,transparent);filter:blur(12px)}
+.beam i:nth-child(2){top:-26px;height:52px;background:radial-gradient(closest-side,#fff,#cfe0ff99 40%,transparent);filter:blur(10px)}
+.beam i:nth-child(3){top:-1.5px;height:3px;background:linear-gradient(90deg,transparent,#fff 20%,#fff 80%,transparent)}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
+</style>
+<main id="stage" aria-label="Aplikacja OSKAdmin w jasnym i ciemnym motywie, w stylach Domyślny, Indygo i Lawenda">
+ <canvas id="orbs"></canvas>
+ <div class="world night"></div>
+ <div class="world day"></div>
+ <div class="beam"><i></i><i></i><i></i></div>
+ <div class="fade"></div>
+</main>
+<script id="shader" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+// Jedna kula w zaćmieniu → trzy kule w kolorach stylów → trzy płyty o kształcie telefonów.
+// Współrzędne: środek sceny = 0, 540 px = 1, y w górę. Bryły: 0 = środek, 1 = lewa, 2 = prawa.
+uniform vec2 uRes; uniform float uTime,uSep,uCy,uNeck,uMorph,uAlpha,uLight,uHue,uPhase,uCorona,uFlash,uRad; uniform vec3 uHalfA,uHalfB; uniform int uAA;
+out vec4 color;
+const vec3 TINT[3]=vec3[3](vec3(.05,.27,1.),vec3(.20,.22,.86),vec3(.50,.20,.98));
+float hash(float n){return fract(sin(n*127.1)*43758.5453);}
+float body(vec3 p,vec3 h){
+ // kula to zaokrąglone pudełko bez boków: promień maleje, boki rosną
+ float r=h.z;vec2 q=abs(p.xy)-max(h.xy-r,0.);
+ float d=length(max(q,0.))+min(max(q.x,q.y),0.);
+ if(uMorph<=0.)return length(p)-r;
+ float c=mix(r,.055,uMorph),rr=mix(r,.155*h.x/.39,uMorph);
+ vec2 e=abs(p.xy)-h.xy+rr;float f=length(max(e,0.))+min(max(e.x,e.y),0.)-rr;
+ vec2 w=vec2(f+c,abs(p.z)-h.z+c);float slab=min(max(w.x,w.y),0.)+length(max(w,0.))-c;
+ return mix(length(vec3(max(q,0.),p.z))-r,slab,uMorph);
+}
+vec3 parts(vec3 p){p.y-=uCy;return vec3(body(p,uHalfA),body(p+vec3(uSep,0,.12*uMorph),uHalfB),body(p-vec3(uSep,0,-.12*uMorph),uHalfB));}
+float smin(float a,float b,float k){if(k<.001)return min(a,b);float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float map(vec3 p){vec3 d=parts(p);return smin(smin(d.x,d.y,uNeck),d.z,uNeck);}
+vec3 normal(vec3 p){vec2 e=vec2(.012,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+float strip(float x,float c,float w){x=(x-c)/w;return exp(-x*x);}
+vec3 lamp(){return normalize(vec3(.62*sin(uPhase),.5*sin(uPhase),cos(uPhase)));}
+vec3 shade(vec3 p,vec3 n){
+ vec3 v=vec3(0,0,-1),L=lamp(),r=reflect(v,n);
+ float g=1.-max(n.z,0.),lit=dot(n,L);
+ // satynowa powierzchnia: miękki terminator, delikatne pasy studia po jasnej stronie
+ float day=smoothstep(-.12,.75,lit);day=mix(day,day*day*(3.-2.*day),.5);
+ float gloss=.55*strip(r.x-.4*r.y,.25+.1*sin(uTime*.6),.34)+pow(max(dot(r,L),0.),26.)*1.1;
+ vec3 w=exp(-max(parts(p),0.)*16.);w/=w.x+w.y+w.z;
+ vec3 tint=TINT[0]*w.x+TINT[1]*w.y+TINT[2]*w.z;
+ vec3 silver=vec3(.80,.87,1.),base=mix(silver,tint*1.25,uHue);
+ float glass=smoothstep(.15,1.,uMorph);
+ vec3 c=base*(day*.95*(1.-.93*glass)+.012)+(1.-.8*glass)*day*gloss*mix(vec3(1),mix(tint,vec3(1),.55),uHue)*.62;
+ c+=base*pow(g,4.)*(.10+.9*smoothstep(-1.,.3,lit))*(.55+1.5*glass);          // światło ślizgające się po krawędzi
+ c+=uFlash*mix(vec3(.6,.75,1),tint,.4)*pow(g,1.5);
+ return c*uLight;
+}
+vec4 trace(vec2 uv,float pixel){
+ vec3 p=vec3(uv,.8),q=p;float d=1.,near=1.;
+ for(int i=0;i<80;i++){d=map(p);if(d<near){near=d;q=p;}if(d<.0012||p.z<-.8)break;p.z-=d*.8;}
+ float cover=1.-smoothstep(.0012,pixel*1.6,near);
+ return cover>0.?vec4(shade(q,normal(q)),1.)*cover:vec4(0);
+}
+void main(){
+ vec2 px=gl_FragCoord.xy/uRes*vec2(1080.,1920.)-vec2(540.,960.),uv=px/540.;
+ float edge=smoothstep(1.,.5,abs(uv.x))*smoothstep(1.78,1.1,abs(uv.y));
+ vec2 q=uv-vec2(0.,uCy);float dist=length(q),a=atan(q.x,q.y);
+ // korona zaćmienia: cienki pierścień i promienie mocniejsze od strony lampy
+ float out_=max(dist-uRad,0.),dir=.5+.5*dot(normalize(q+1e-4),normalize(vec2(.62,.5)));
+ float rays=.7+.3*sin(a*9.+2.*sin(a*4.+uTime*.3))*sin(a*5.-uTime*.22);
+ vec3 bg=uCorona*(vec3(.75,.88,1.)*exp(-out_*38.)*mix(.25,1.5,pow(dir,2.5))+vec3(.12,.30,.62)*exp(-out_*6.)*mix(.35,1.1,dir)*rays+vec3(.05,.10,.26)*exp(-out_*2.1)*rays)*step(0.,dist-uRad*.9);
+ // po rozdzieleniu poświata przybiera kolory trzech stylów
+ for(int i=0;i<3;i++){float x=i==0?0.:i==1?-uSep:uSep;vec2 s=(q-vec2(x,0.))/vec2(1.,mix(1.,1.9,uMorph));bg+=TINT[i]*exp(-dot(s,s)*5.)*.20*uHue*uLight;}
+ bg+=uFlash*(exp(-abs(q.y)*110.)*exp(-q.x*q.x*3.)+.25*exp(-abs(q.y)*14.)*exp(-q.x*q.x*4.))*vec3(.6,.72,1.);
+ bg*=edge;
+ vec4 sum=vec4(0);float pixel=2./uRes.x;
+ if(uAlpha>0.)for(int i=0;i<uAA;i++)for(int j=0;j<uAA;j++)sum+=trace(uv+((vec2(i,j)+.5)/float(uAA)-.5)*pixel,pixel);
+ sum/=float(uAA*uAA);
+ vec3 c=bg*(1.-sum.a*uAlpha)+sum.rgb*uAlpha;
+ c=1.-exp(-c*1.35);c=pow(c,vec3(.92));
+ c+=(hash(dot(gl_FragCoord.xy,vec2(.1271,.3117)))-.5)/255.;
+ color=vec4(max(c,vec3(3.,4.,6.)/255.),1.);
+}</script>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:19});
+// Zaćmienie → trzy kolory (SPLIT) → telefony (MORPH, SCREENS) → dzień zalewa scenę (DAY) → granica wraca do połowy (HALF)
+const SPLIT=2.2, MORPH=4.1, SCREENS=5.4, DAY=7.9, HALF=10.8, FADE=.7;
+const Y=1070, STYLES=[
+ {id:'domyslny',name:'Domyślny',x:0,w:400,z:2,lo:'#173b78',mid:'#2a85ff',hi:'#a9d2ff',cast:'#2a85ff3d',dot:'#2a85ff'},
+ {id:'indygo',name:'Indygo',x:-334,w:326,z:1,lo:'#272d6b',mid:'#5e6ad2',hi:'#c3c9ff',cast:'#5e6ad247',dot:'#6672de'},
+ {id:'lawenda',name:'Lawenda',x:334,w:326,z:1,lo:'#4a2478',mid:'#ab6ff0',hi:'#ead4ff',cast:'#ab6ff052',dot:'#ab6ff0'},
+];
+const SLOPE=-.30, MIDDLE=1075;                       // nachylenie granicy i jej wysokość w finale
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),canvas=$('#orbs'),night=$('.night'),day=$('.day'),beam=$('.beam'),fade=$('.fade');
+for(const [world,mode] of [[night,'dark'],[day,'light']]){
+ world.innerHTML=`<header class="copy"><h1><span class="first">Aplikacja</span><span class="second">po Twojemu.</span></h1><p class="lead">Motyw jasny i ciemny. Trzy style do wyboru.</p></header>`+
+ STYLES.map(s=>`<div class="slot" style="left:${540+s.x}px;top:${Y}px;z-index:${s.z};--lo:${s.lo};--mid:${s.mid};--hi:${s.hi};--cast:${s.cast}"><div class="phone" data-w="${s.w}">${mode==='dark'?'<div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div>':''}<div class="rim"></div><div class="screen"><img src="references/${s.id}-${mode}.png" width="1206" height="2622" alt="" decoding="sync"></div></div></div><p class="label" style="left:${540+s.x-160}px;--dot:${s.dot}"><i></i>${s.name}</p>`).join('');
+}
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const inOut=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+const glide=x=>1-Math.pow(1-Math.pow(clamp(x),1.7),4);
+function reveal(els,t,start,duration,distance){const p=ease((t-start)/duration);for(const el of els){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=p<1?`blur(${(1-p)*15}px)`:'none';}}
+const first=$$('.first'),second=$$('.second'),lead=$$('.lead'),labels=$$('.label'),phones=$$('.phone');
+
+// Podgląd (kilka ramek naraz) rysuje kule w mniejszej rozdzielczości, eksport w pełnej z wygładzaniem
+const density=rendering?Math.min(2,devicePixelRatio):.8;
+canvas.width=Math.round(SCENE.width*density);canvas.height=Math.round(SCENE.height*density);
+const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+if(!gl)throw Error('Scena wymaga WebGL2');
+const program=gl.createProgram();
+for(const [type,source] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,$('#shader').textContent.trim()]]){
+ const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+gl.linkProgram(program);gl.useProgram(program);gl.viewport(0,0,canvas.width,canvas.height);
+const at={};for(const n of ['uRes','uTime','uSep','uCy','uNeck','uMorph','uAlpha','uLight','uHue','uPhase','uCorona','uFlash','uRad','uHalfA','uHalfB','uAA'])at[n]=gl.getUniformLocation(program,n);
+const set=(n,...v)=>gl['uniform'+v.length+'f'](at[n],...v);
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ const split=inOut((t-SPLIT)/2),morph=inOut((t-MORPH)/1.7),on=ease((t-SCREENS)/1.1),light=glide((t-SCREENS-.05)/1.7);
+ // ---------- Kule ----------
+ if(t<SCREENS+1.4){
+  const big=mix(.40,.47,ease(t/2.6)),rA=mix(big,.235,split),rB=mix(big*.82,.235,split),thin=.07;
+  const size=(r,w)=>[mix(r,w/1080,morph),mix(r,w*1638/762/1080,morph),mix(r,thin,morph)];
+  set('uRes',canvas.width,canvas.height);set('uTime',t);gl.uniform1i(at.uAA,rendering?2:1);
+  set('uHalfA',...size(rA,STYLES[0].w));set('uHalfB',...size(rB,STYLES[1].w));
+  set('uSep',mix(.60*split,STYLES[2].x/540,morph));set('uCy',mix(0,(960-Y)/540,morph));
+  set('uNeck',.34*Math.sin(Math.PI*clamp(split*1.04))*(1-split)+.0001);set('uMorph',morph);
+  // lampa wychodzi zza kuli: cienki sierp → pół dnia, pół nocy → niemal od przodu, gdy powstają telefony
+  set('uPhase',mix(mix(2.75,1.42,inOut((t-.3)/2.2)),.75,smooth((t-SPLIT-.6)/2.4)));
+  set('uHue',smooth((t-SPLIT-.25)/1.3));set('uLight',smooth(t/.9));
+  set('uCorona',smooth(t/1.1)*(1-smooth((t-1.3)/1.5)));set('uRad',rA);
+  const snap=t-SPLIT-1.18;set('uFlash',(snap<0?Math.exp(-snap*snap*16):Math.exp(-snap*2.8))*.8);
+  set('uAlpha',1-on);gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ // ---------- Telefony i tekst (w obu światach naraz) ----------
+ phones.forEach((p,i)=>{p.style.opacity=on;p.style.transform=`scale(${p.dataset.w/762})`;p.style.setProperty('--angle',`${[-125,-60,70][i%3]+[1,1,-1][i%3]*t*18}deg`);p.style.setProperty('--spot-y',`${mix(-8,40,light)}%`);p.style.setProperty('--dim',1-light);});
+ reveal(first,t,SCREENS+.35,1.5,60);reveal(second,t,SCREENS+.65,1.6,70);reveal(lead,t,SCREENS+1.15,1.4,24);
+ labels.forEach((l,i)=>reveal([l],t,SCREENS+1.1+[.12,0,.24][i%3],1.2,20));
+ // ---------- Dzień i noc ----------
+ const reach=540*-SLOPE+60;               // żeby skos zszedł całkiem poza kadr
+ let y=mix(-reach,1920+reach,inOut((t-DAY)/2));
+ if(t>HALF-.4)y=mix(1920+reach,MIDDLE,inOut((t-HALF)/2.1));
+ if(t>HALF+2)y+=Math.sin((t-HALF-2)*.55)*14*smooth((t-HALF-2)/2);
+ const visible=t>DAY;day.style.display=visible?'block':'none';
+ const l=y-SLOPE*540,r=y+SLOPE*540;
+ day.style.clipPath=`polygon(0 0,100% 0,100% ${r}px,0 ${l}px)`;
+ const moving=Math.max(Math.sin(Math.PI*clamp((t-DAY)/2)),Math.sin(Math.PI*clamp((t-HALF)/2.1)),.62*smooth((t-HALF-1)/1.2));
+ beam.style.opacity=visible?moving:0;beam.style.transform=`translateY(${y}px) rotate(${Math.atan(SLOPE)}rad)`;
+ fade.style.opacity=Math.max(1-clamp(t/.4),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

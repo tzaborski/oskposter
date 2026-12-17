@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To nie jest zwykły terminarz</title>
+<style>
+@font-face{font-family:DM;font-weight:500;src:url(references/fonts/DMSans-Medium.ttf)}@font-face{font-family:DM;font-weight:600;src:url(references/fonts/DMSans-SemiBold.ttf)}@font-face{font-family:DM;font-weight:700;src:url(references/fonts/DMSans-Bold.ttf)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+p,h1{margin:0}
+.bloom{position:absolute;inset:0;background:radial-gradient(ellipse 52% 40% at 50% 60%,#1b667f70,#0d324244 45%,transparent)}
+/* Treść mieści się w środkowym kadrze 4:5 rolki (y 285–1635) */
+.copy{position:absolute;top:328px;left:40px;right:40px;text-align:center;z-index:6}
+h1{font-size:90px;line-height:1.04;letter-spacing:-5.4px;font-weight:600;transform-origin:50% 0}h1 span{display:block}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:10px}
+.lead{position:absolute;left:0;right:0;top:208px;font-size:38px;line-height:1.3;letter-spacing:-1px;color:#a7aeb9;font-weight:500}
+/* ---------- Telefony ---------- */
+.phone{position:absolute;left:0;top:0;width:762px;height:1638px;border-radius:117px;transform-origin:0 0}
+.body{position:absolute;inset:0;border-radius:117px;background:#030406}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:117px;filter:blur(26px);opacity:.85}.halo .rim{padding:22px}.near{filter:blur(7px);opacity:1}.near .rim{padding:9px}
+/* Ekran w punktach iPhone'a (402 × 874) */
+.ui{position:absolute;left:8px;top:8px;width:402px;height:874px;transform-origin:0 0;transform:scale(1.8557);font:500 14px/20px DM;color:#f4f4f4}
+.screen{border-radius:58.5px;overflow:hidden;background:#08090a}
+.ui *{position:absolute;white-space:nowrap}.ui .st,.ui .st *{position:static}
+.status{top:20px;left:0;right:0;height:22px;padding:0 36px 0 52px;display:flex;align-items:center;font:600 17px/22px -apple-system,"SF Pro Text"}.status svg{position:static;margin-left:auto}
+.title{left:18px;top:62px;font-size:22px;line-height:36px;font-weight:700;letter-spacing:-.6px}
+.seg{height:36px;border-radius:18px;background:#16191c;box-shadow:inset 0 0 0 1px #ffffff12}.seg b{top:0;font-size:13px;line-height:36px;font-weight:600;text-align:center}.seg i{top:3px;bottom:3px;border-radius:15px;background:#2d3238;box-shadow:0 1px 4px #0008}
+.who{right:14px;top:62px;width:136px}.views{left:14px;right:14px;top:110px}
+.dn{width:40px;margin-left:-20px;text-align:center;top:157px;font-size:10px;line-height:13px;font-weight:600;color:#9a9fa5}.dn b{left:6px;top:14px;width:28px;height:28px;border-radius:50%;font-size:15px;line-height:28px;font-weight:700;color:#f4f4f4}.dn.on b{background:#2a85ff}
+.av{top:164px;width:28px;height:28px;margin-left:-14px;border-radius:50%;font-size:10px;line-height:28px;font-weight:700;text-align:center;text-shadow:0 1px 2px #0f2a5c99}.avn{top:168px;font-size:12px;font-weight:600}
+.ln{height:1px;background:#1d2024}.vl{width:1px;background:#1d2024}.hr{left:0;width:38px;text-align:right;font-size:11px;line-height:14px;font-weight:600;color:#858b92}
+.num{font-size:11px;line-height:18px;width:20px;height:18px;text-align:center;font-weight:600;border-radius:9px}
+.now{height:1.5px;background:#ff4a30;box-shadow:0 0 8px #ff4a3088}.now:before{content:"";position:absolute;left:-4px;top:-3px;width:7px;height:7px;border-radius:50%;background:#ff4a30}
+.grid{left:0;top:213px;width:402px;height:661px;overflow:hidden}
+/* ---------- Kafelki zajęć ---------- */
+.tile{left:0;top:0;transform-origin:50% 50%;overflow:hidden;box-shadow:inset 0 0 0 .5px #ffffff26}
+.tile>div{left:0;top:0;transform-origin:0 0}
+.full{padding:6px 10px}.full *{position:static!important;display:block}.full b{font-size:15px;line-height:20px;font-weight:600}.full span{font-size:12px;line-height:17px;opacity:.86;font-variant-numeric:tabular-nums}
+.comp{padding:3px 4px;font-size:8.600px;letter-spacing:-.15px;line-height:11.5px;font-weight:600;white-space:pre!important}.line{padding:0 3px;font-size:8px;line-height:14px;font-weight:600}
+.ghost{border:1.5px dashed #2dd4bf99;border-radius:14px;background:#14b8a612}
+.touch{width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle,#ffffff66,#ffffff38 60%,#ffffff5c 92%,#ffffff99);box-shadow:0 4px 18px #0009}
+.pulse{border-radius:18px;border:1.5px solid #8ff7e6;box-shadow:0 0 26px #2dd4bf,inset 0 0 18px #2dd4bf88}
+/* Kalendarz w telefonie */
+.ios{font-family:-apple-system,"SF Pro Text",sans-serif}.ios .dn.on b{background:#ff453a}.ios .red{color:#ff453a}
+.entry{border-radius:7px;padding:4px 9px 4px 11px;font-size:13px;line-height:17px;font-weight:600;overflow:hidden}.entry:before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:3px;border-radius:2px;background:currentColor}.entry *{position:static;display:block}.entry span{font-weight:400;font-size:12px;opacity:.85}
+.copyTile{position:absolute;left:0;top:0;transform-origin:0 0;z-index:5}.copyTile *{white-space:nowrap}
+.copyTile .entry,.copyTile .app{position:absolute;inset:0}.copyTile .app{border-radius:14px;overflow:hidden}
+.label{position:absolute;top:1508px;width:400px;text-align:center;font-size:32px;line-height:1.3;font-weight:500;letter-spacing:-.8px;color:#c3c9d1;z-index:6}
+.bottom{position:absolute;left:0;right:0;bottom:0;height:470px;z-index:5;background:linear-gradient(transparent,#030406 42%)}
+.veil{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse 640px 300px at 50% 49.5%,#030406e6 25%,#03040699 60%,transparent),linear-gradient(#030406,transparent 24%,transparent 76%,#030406)}
+.beam{position:absolute;left:-200px;right:-200px;top:958px;height:4px;z-index:4;background:radial-gradient(closest-side,#eaffff,#52badb 30%,transparent);filter:blur(1px)}
+.beam:after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(closest-side,#38a8cc66,transparent);filter:blur(16px)}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
+</style>
+<main id="stage" aria-label="Terminarz OSKAdmin: zespół, przybliżanie, przenoszenie zajęć, widok dnia, tygodnia i miesiąca, synchronizacja z kalendarzem">
+ <div class="bloom"></div><div class="beam"></div>
+ <div class="phone" id="B"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="body"></div><div class="rim"></div><div class="ui screen ios"></div></div>
+ <div class="phone" id="A"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="body"></div><div class="rim"></div><div class="ui screen"></div></div>
+ <div class="phone" id="T"><div class="ui tiles"></div></div>
+ <div class="bottom"></div><div class="veil"></div>
+ <header class="copy"><h1><span class="first">To nie jest</span><span class="second">zwykły terminarz.</span></h1></header>
+ <p class="label" style="left:124px">Terminarz</p><p class="label" style="left:556px">Kalendarz w telefonie</p>
+ <div class="fade"></div>
+</main>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:25});
+// Kafelki lecą w ciemności → układają się w dzień całego zespołu (LAND) → zoom → jeden pracownik → przeniesienie → tydzień → miesiąc → synchronizacja
+const LAND=2.5, ZOOM=5.5, ONE=8.4, DRAG=10.3, WEEK=13.1, MONTH=14.9, SYNC=16.9, FADE=.7;
+const LEADS=[[3.7,'Cały zespół na jednym ekranie.'],[5.4,'Przybliżaj i oddalaj.'],[8.2,'Jeden pracownik albo wszyscy.'],[10.1,'Przenoś zajęcia jednym ruchem.'],[12.8,'Dzień, tydzień, miesiąc.'],[16.9,'Synchronizacja z kalendarzem w telefonie.']];
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const inOut=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+const spring=x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(8.5*x);
+const rnd=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v);};
+const el=(parent,cls,html='',css='')=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.cssText=css;parent.append(e);return e;};
+const hm=h=>`${Math.floor(h+1e-6)}:${String(Math.round((h%1)*60)%60).padStart(2,'0')}`;
+
+// ---------- Dane (zmyślone) ----------
+const STAFF=[['Marek','Adamczyk','#9ed0ff,#2a85ff 45%,#0f2a5c'],['Joanna','Baran','#5bd1e6,#1fa9a0 45%,#4c5fd5'],['Paweł','Duda','#8e6cef,#4c5fd5 45%,#0f2a5c'],['Ewa','Górska','#9ed0ff,#8e6cef 50%,#2a85ff'],['Rafał','Król','#1fa9a0,#5bd1e6 45%,#2a85ff'],['Tomasz','Lis','#2a85ff,#0f2a5c'],['Anna','Maj','#ffbc99,#8e6cef 55%,#4c5fd5'],['Piotr','Nowak','#5bd1e6,#2a85ff 60%,#0f2a5c']];
+const ME=3,TODAY=17;                                 // 17 grudnia 2026, czwartek
+const FIRST='Filip Hanna Lena Jakub Zuzanna Oskar Maja Antoni Julia Wojtek Alicja Szymon Nina Kacper Iga Bartek'.split(' ');
+const LAST='Dąbrowski Szymańska Kozłowska Wójcik Lewandowska Jankowski Kamińska Woźniak Mazur Krawczyk Pawlak Zając Wrona Sikora Bąk Wilk'.split(' ');
+const THEME={primary:['#2159d2','#fff'],green:['#0c7a55','#fff'],indigo:['linear-gradient(135deg,#3730a3,#5b5ee0)','#fff'],teal:['linear-gradient(135deg,#14b8a6,#0c8a80)','#fff'],yellow:['#e7bd52','#111315'],pink:['linear-gradient(135deg,#be185d,#dc4590)','#fff'],red:['#be123c','#fff']};
+const PALETTE=['primary','primary','green','indigo','primary','teal','yellow','primary','pink','green','primary','red'];
+const events=[],add=(staff,day,a,b,person,theme)=>events.push({staff,day,a,b,first:FIRST[person%16],last:LAST[person%16],theme:theme||PALETTE[(person*5+day+staff*5+Math.round(a*2)*7)%12],n:events.length});
+[[7.5,9,0,'green'],[9.5,11,1,'primary'],[11.5,13,2,'teal'],[13.25,14.25,3,'yellow'],[16.25,17.75,4,'indigo']].forEach(e=>add(ME,TODAY,...e));
+const LENA=events[2],LENA_TO=14.5;
+const fill=(staff,day,count,seed)=>{let h=7+Math.floor(rnd(seed)*3)*.5;for(let i=0;i<count&&h<18;i++){const d=[1.5,2,1.5,1,2][Math.floor(rnd(seed+i*3.7+1)*5)];add(staff,day,h,h+d,Math.floor(rnd(seed+i*9.1+2)*16));h+=d+[.25,.5,.5,1][Math.floor(rnd(seed+i*5.3+3)*4)];}};
+STAFF.forEach((_,s)=>{if(s!==ME)fill(s,TODAY,5,s*31+5);});
+const weekday=d=>(d+1)%7+0;                          // 1 grudnia 2026 = wtorek → kolumna 1
+const column=d=>(d)%7;                               // pn = 0
+for(let d=1;d<=31;d++){if(d===TODAY)continue;const c=column(d);if(c===6||[24,25,26].includes(d))continue;fill(ME,d,c===5?2:d>=14&&d<=20?5:3+Math.floor(rnd(d*3.3)*2),d*17+3);}
+const order={};events.forEach(e=>{if(e.staff===ME)e.slot=(order[e.day]=(order[e.day]??-1)+1);});
+
+// ---------- Układy: gdzie leży kafelek w danym widoku (punkty ekranu, y od góry siatki) ----------
+const GX=46,GT=213,GW=348,HOUR=61,COL=118,TALL=140;
+const board={z:.37,ox:0,oy:0};
+const view={
+ board(e){const z=board.z;if(e.day!==TODAY)return null;return {x:GX+(e.staff*COL+3-board.ox)*z,y:((e.a-7)*TALL+2-board.oy)*z,w:(COL-6)*z,h:((e.b-e.a)*TALL-4)*z,r:14*z,s:z*.92,m:0};},
+ day(e){if(e.staff!==ME||e.day!==TODAY)return null;return {x:GX+2,y:(e.a-7)*HOUR+2,w:GW-6,h:(e.b-e.a)*HOUR-4,r:14,s:1,m:0};},
+ week(e){if(e.staff!==ME||e.day<14||e.day>20)return null;const w=GW/7;return {x:GX+column(e.day)*w+1,y:(e.a-7)*HOUR+1,w:w-2,h:(e.b-e.a)*HOUR-2,r:7,s:1,m:1};},
+ month(e){if(e.staff!==ME||e.slot>5)return null;const w=386/7,row=Math.floor((e.day)/7);return {x:8+column(e.day)*w+1.5,y:row*128+25+e.slot*16.500,w:w-3,h:14.5,r:4,s:1,m:2};},
+};
+// Kafelek, którego w widoku nie ma, odpływa w bok (albo z niego przypływa) i gaśnie
+function place(e,name,other){
+ const p=view[name](e);if(p)return {...p,o:1};
+ const q=view[other](e);if(!q)return null;
+ const d=name==='day'&&other==='board'||name==='board'?[(e.staff-ME||(e.day-TODAY))*150,0]:other==='week'||name==='week'&&other==='day'?[(column(e.day)-3)*70,0]:[0,(Math.floor(e.day/7)-2)*70+(column(e.day)-3)*4];
+ return {...q,x:q.x+d[0],y:q.y+d[1],o:0};
+}
+const blend=(p,q,k)=>{const o={};for(const n of ['x','y','w','h','r','s','o'])o[n]=mix(p[n],q[n],k);o.m=[0,1,2].map(i=>mix(p.m===i?1:0,q.m===i?1:0,k));return o;};
+
+// ---------- Ekran terminarza ----------
+const STATUS='<div class="status">9:41<svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/><rect x="10" y="3.500" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/><g fill="none" stroke="#fff" stroke-width="2.1"><path d="M26 5.2a10.5 10.5 0 0 1 15 0"/><path d="M28.8 8.2a6.600 6.600 0 0 1 9.400 0"/></g><path d="M33.500 13.200l-2.400-2.500a3.400 3.400 0 0 1 4.800 0z"/><rect x="50" y=".6" width="24" height="12.800" rx="4"/></svg></div>';
+const A=$('#A'),B=$('#B'),T=$('#T'),ui=$('#A .ui'),tiles=$('.tiles'),ios=$('#B .ui');
+ui.innerHTML=STATUS;
+const titles=['Czw., 17 grudnia','14–20 grudnia','Grudzień 2026'].map(x=>el(ui,'title',x));
+const who=el(ui,'seg who','<i style="width:65px"></i><b style="left:0;width:68px">Mój</b><b style="left:68px;width:68px">Wszyscy</b>'),views=el(ui,'seg views','<i style="width:121px"></i><b style="left:0;width:125px">Dzień</b><b style="left:125px;width:124px">Tydzień</b><b style="left:249px;width:125px">Miesiąc</b>');
+const WEEKDAYS=['Pn','Wt','Śr','Cz','Pt','Sb','Nd'];
+const days=WEEKDAYS.map((n,i)=>el(ui,'dn'+(i===3?' on':''),`${n}<b>${14+i}</b>`));
+const heads=STAFF.map(([f,l,g])=>[el(ui,'av',f[0]+l[0],`background:linear-gradient(140deg,${g})`),el(ui,'avn',`${f} ${l[0]}.`)]);
+const grid=el(ui,'grid');
+const hours=[...Array(13)].map((_,i)=>[el(grid,'ln'),el(grid,'hr',`${7+i}:00`)]);
+const cols=[...Array(9)].map(()=>el(grid,'vl','','top:0;height:700px'));
+const month=el(grid,'','','left:0;top:0;width:402px;height:661px');
+for(let r=0;r<5;r++){el(month,'ln','',`left:8px;width:386px;top:${r*128}px`);for(let c=0;c<7;c++){const d=r*7+c,out=d<1||d>31;el(month,'num',d<1?30:d>31?d-31:d,`left:${8+c*386/7+17}px;top:${r*128+4}px;${out?'opacity:.3':d===TODAY?'background:#2a85ff':''}`);}}
+const now=el(grid,'now');
+const ghost=el(tiles,'ghost'),slot=el(tiles,'ghost');
+for(const e of events){const [bg,ink]=THEME[e.theme];e.el=el(tiles,'tile',`<div class="full"><b>${e.first} ${e.last}</b><span>${hm(e.a)} – ${hm(e.b)}</span></div>${e.staff===ME?`<div class="comp">${hm(e.a)}\n${e.first}\n${e.last}</div><div class="line">${hm(e.a)} ${e.last}</div>`:''}`,`background:${bg};color:${ink}`);[e.full,e.comp,e.line]=e.el.children;}
+const pulse=el(tiles,'pulse'),fingers=[0,1].map(()=>el(tiles,'touch'));
+
+// ---------- Kalendarz systemowy ----------
+const IH=57;
+ios.innerHTML=STATUS+`<div class="red" style="left:18px;top:66px;font-size:17px;line-height:28px;font-weight:500">‹ Grudzień</div><div class="red" style="right:20px;top:63px;font-size:26px;line-height:30px;font-weight:300">+</div><div style="left:0;right:0;top:104px;text-align:center;font-size:16px;line-height:24px;font-weight:600">czwartek, 17 grudnia 2026</div>`;
+WEEKDAYS.forEach((n,i)=>{el(ios,'dn'+(i===3?' on':''),`${n}<b>${14+i}</b>`,`left:${GX+(i+.5)*GW/7}px`);});
+el(ios,'ln','','left:0;right:0;top:208px;background:#2a2d31');
+const ig=el(ios,'grid');for(let i=0;i<12;i++){el(ig,'ln','',`left:${GX}px;right:0;top:${i*IH+8}px`);el(ig,'hr',`${7+i}:00`,`top:${i*IH+1}px`);}
+const entry=(title,a,b,bg,ink)=>`<div class="entry" style="background:${bg};color:${ink}"><b>${title}</b><span>${hm(a)} – ${hm(b)}</span></div>`;
+el(ig,'',entry('Obiad z Olą',12,13,'#3d2a12','#ffb35c'),`left:${GX+2}px;top:${5*IH+9}px;width:${GW-6}px;height:${IH-3}px`).firstChild.style.cssText+=';inset:0';
+const mine=events.filter(e=>e.staff===ME&&e.day===TODAY).map(e=>e===LENA?{...e,a:LENA_TO,b:LENA_TO+1.5}:e).sort((p,q)=>p.a-q.a);
+const copies=mine.map(e=>{const [bg,ink]=THEME[e.theme];const c=el($('#stage'),'copyTile',`<div class="app" style="background:${bg};color:${ink}"><div class="full" style="font:500 12px/17px DM"><b>${e.first} ${e.last}</b><span>${hm(e.a)} – ${hm(e.b)}</span></div></div>${entry(`${e.first} ${e.last}`,e.a,e.b,'#16304f','#6fb6ff')}`);return {el:c,app:c.children[0],entry:c.children[1],e};});
+
+const leads=LEADS.map(([at,text])=>{const p=document.createElement('p');p.className='lead';p.textContent=text;$('.copy').append(p);return p;});
+const h1=$('h1'),spans=$$('h1 span'),labels=$$('.label'),rims=$$('.phone');
+
+// ---------- Początek: ten sam dzień zespołu jako ukośna ściana, kolumny suną na przemian w górę i w dół ----------
+const WALL=1.28, SKEW=[.90,-.40,.36,.80];            // powiększenie i macierz płaszczyzny (a, b, c, d)
+
+const stageOf=(phone,x,y)=>[phone.cx+(8+x*1.8557-381)*phone.k,phone.cy+(8+y*1.8557-819)*phone.k];
+function setPhone(node,p){node.style.transform=`translate(${p.cx-381*p.k}px,${p.cy-819*p.k}px) scale(${p.k})`;}
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ // ---------- Telefony ----------
+ const sync=inOut((t-SYNC)/1.5),rise=ease((t-LAND)/1.7);
+ const a={k:mix(500,400,sync)/762,cx:mix(540,324,sync),cy:mix(1146,1060,sync)};
+ const b={k:400/762,cx:mix(1250,756,ease((t-SYNC-.35)/1.6)),cy:1060};
+ setPhone(A,a);setPhone(T,a);setPhone(B,b);
+ A.style.opacity=smooth((t-LAND-.2)/1.1);B.style.opacity=smooth((t-SYNC-.35)/.8);B.style.display=t>SYNC?'block':'none';
+ rims.forEach((r,i)=>r.style.setProperty('--angle',`${(i?-125:40)+(i?1:-1)*t*18+200*ease((t-LAND-.4)/2.4)}deg`));
+ $('.bloom').style.opacity=smooth((t-LAND)/1.6);
+ $('.bottom').style.opacity=1-sync;
+ // ---------- Widoki ----------
+ const zin=inOut((t-ZOOM-.25)/1.25),zout=inOut((t-ZOOM-1.75)/.95);
+ const z0=.37,z1=1.55,z2=1;board.z=Math.exp(mix(mix(Math.log(z0),Math.log(z1),zin),Math.log(z2),zout));
+ const f=(1/z0-1/board.z)/(1/z0-1/z1);board.ox=f*298;board.oy=f*mix(270,262,zout);
+ const steps=[['board','day',ONE,1.15],['day','week',WEEK,1.1],['week','month',MONTH,1.15],['month','day',SYNC,1.2]];
+ let step=steps[0];for(const s of steps)if(t>=s[2])step=s;
+ const [from,to,at,long]=step,k=inOut((t-at)/long),W=n=>(from===n?1-k:0)+(to===n?k:0);
+ const wBoard=W('board'),wDay=W('day'),wWeek=W('week'),wMonth=W('month');
+ // ---------- Przenoszenie ----------
+ const lift=smooth((t-DRAG)/.35)*(1-smooth((t-DRAG-1.95)/.35)),move=inOut((t-DRAG-.45)/1.35),drop=t-DRAG-2;
+ const raw=mix(11.5,LENA_TO,move),snapped=Math.round(raw*4)/4;
+ LENA.a=t<DRAG+1.95?raw:LENA_TO;LENA.b=LENA.a+1.5;
+ const label=`${hm(snapped)} – ${hm(snapped+1.5)}`;if(LENA.full.lastChild.textContent!==label){LENA.full.lastChild.textContent=label;LENA.comp.textContent=`${hm(snapped)}\n${LENA.first}\n${LENA.last}`;LENA.line.textContent=`${hm(snapped)} ${LENA.last}`;}
+ for(const [g,h,o] of [[ghost,11.5,lift],[slot,snapped,lift*.9]]){g.style.opacity=o;g.style.cssText+=`;transform:translate(${GX+2}px,${GT+(h-7)*HOUR+2}px);width:${GW-6}px;height:${1.5*HOUR-4}px`;}
+ // ---------- Kafelki ----------
+ tiles.style.clipPath=t>LAND+1.9&&t<DRAG-.4||t>WEEK?'inset(213px 0px 0px 0px round 0px 0px 58px 58px)':'none';
+ for(const e of events){
+  const own=at+(e.n%9)*.022,kk=inOut((t-own)/(long-.18));
+  const p=place(e,from,to),q=place(e,to,from);
+  if(!p||!q||p.o+q.o===0||kk===0&&!p.o||kk===1&&!q.o){e.el.style.display='none';continue;}
+  const c=blend(p,q,kk);let {x,y,w,h,s,o}=c,tf='',blur=0,dark=1;y+=GT;
+  if(e.day===TODAY&&t<LAND+2){
+   const u=inOut((t-LAND-Math.abs(e.staff-3.5)*.07)/1.5),way=e.staff%2?1:-1,S=mix(WALL/board.z,1,u);
+   const px=(e.staff-3.5)*COL*WALL*1.04,py=((e.a+e.b)/2-12.4)*TALL*WALL+way*(t*34-58);
+   const fx=201+px*SKEW[0]+py*SKEW[2],fy=287+px*SKEW[1]+py*SKEW[3];
+   x=mix(fx,x+w/2,u)-w/2;y=mix(fy,y+h/2,u)-h/2;
+   tf=`matrix(${[0,1,2,3].map(n=>mix(SKEW[n],n%3?0:1,u)*S)},0,0)`;
+   blur=Math.max(0,Math.abs(fy-287)-330)/75*(1-u);dark=mix(.62,1,u);o*=smooth((t-.05-Math.abs(e.staff-3.5)*.12)/1.1);
+  }
+  if(e===LENA&&lift>0){tf=`translate(${lift*9}px,${-lift*5}px) rotate(${-1.6*lift+Math.sin(move*Math.PI)*-1.2}deg) scale(${1+.13*lift})`;}
+  const st=e.el.style;st.display='block';st.left=x+'px';st.top=y+'px';st.width=w+'px';st.height=h+'px';st.borderRadius=c.r+'px';st.opacity=o;st.transform=tf;st.filter=blur>.15||dark<1?`brightness(${dark}) blur(${blur}px)`:'none';
+  st.zIndex=e===LENA&&lift>0?5:0;
+  st.boxShadow=e===LENA&&lift>0?`inset 0 0 0 1px rgb(200 255 246/${.6*lift}),0 ${26*lift}px ${46*lift}px rgb(0 0 0/.65),0 0 ${44*lift}px rgb(45 212 191/${.55*lift})`:'';
+  e.full.style.opacity=c.m[0];e.full.style.transform=`scale(${s})`;if(e.comp){e.comp.style.opacity=c.m[1];e.line.style.opacity=c.m[2];}
+ }
+ // ---------- Nagłówek i siatka ekranu ----------
+ [wDay+wBoard,wWeek,wMonth].forEach((o,i)=>{titles[i].style.opacity=smooth(o*2-1);titles[i].style.transform=`translateY(${(1-o)*8}px)`;});
+ who.firstChild.style.left=mix(68,3,inOut((t-ONE+.15)/.5))+'px';
+ views.firstChild.style.left=mix(mix(mix(3,126,inOut((t-WEEK+.15)/.5)),250,inOut((t-MONTH+.15)/.5)),3,inOut((t-SYNC)/.6))+'px';
+ days.forEach((d,i)=>{d.style.left=mix(GX+(i+.5)*GW/7,8+(i+.5)*386/7,wMonth)+'px';d.style.opacity=1-wBoard;d.style.transform=`translateY(${wMonth*13}px)`;d.lastChild.style.opacity=1-smooth(wMonth*2);});
+ heads.forEach(([av,name],i)=>{const z=board.z,x=GX+((i+.5)*COL-board.ox)*z,wide=smooth((z-.6)/.4);const left=mix(x,x-38*Math.min(z,1.1),wide);const vis=wBoard*smooth((left-GX+6)/12);av.style.left=left+'px';av.style.opacity=vis;name.style.left=left+18+'px';name.style.opacity=vis*wide;});
+ hours.forEach(([line,text],i)=>{const y=mix(i*HOUR,(i*TALL-board.oy)*board.z,wBoard),o=1-smooth(wMonth*2);line.style.cssText=`left:${GX}px;right:0;top:${y}px;opacity:${o}`;text.style.top=y-7+(i?0:7)+'px';text.style.opacity=o*(y>-4?1:0);});
+ cols.forEach((c,i)=>{const bx=GX+(i*COL-board.ox)*board.z,wx=GX+i*GW/7;const o=Math.max(wBoard,i<8?wWeek:0);c.style.left=(wBoard>0?bx:wx)+'px';c.style.opacity=o*(wBoard>0&&bx<GX?0:1);});
+ month.style.opacity=smooth(wMonth*2-1);
+ {const h=9+41/60-7,y=mix(h*HOUR,(h*TALL-board.oy)*board.z,wBoard);now.style.cssText=`left:${mix(GX,GX+3*GW/7,wWeek)}px;width:${mix(GW+8,GW/7,wWeek)}px;top:${y}px;opacity:${1-smooth(wMonth*2)}`;}
+ // ---------- Palce ----------
+ const finger=(i,x,y,o,press=1)=>{fingers[i].style.cssText=`left:${x}px;top:${y}px;opacity:${o};transform:scale(${mix(1.5,1,press)});z-index:9;display:${o>0?'block':'none'}`;};
+ if(t<ONE-.35){const on=smooth((t-ZOOM)/.25)*(1-smooth((t-ZOOM-2.75)/.25)),d=mix(mix(26,150,zin),78,zout);finger(0,205-d*.55,540+d*.8,on,smooth((t-ZOOM)/.3));finger(1,205+d*.55,540-d*.8,on,smooth((t-ZOOM)/.3));}
+ else if(t<DRAG-.4){const on=smooth((t-ONE+.35)/.2)*(1-smooth((t-ONE-.15)/.3));finger(0,286,80,on,smooth((t-ONE+.35)/.3));finger(1,0,0,0);}
+ else if(t<WEEK-.35){const on=smooth((t-DRAG+.25)/.25)*(1-smooth((t-DRAG-2.1)/.3));finger(0,292+lift*9,GT+(LENA.a-7+.95)*HOUR,on,smooth((t-DRAG+.25)/.3));finger(1,0,0,0);}
+ else{const tap=(c)=>smooth((t-c+.35)/.2)*(1-smooth((t-c-.1)/.25)),w=tap(WEEK),m=tap(MONTH);finger(0,w>m?201:326,128,Math.max(w,m),1);finger(1,0,0,0);}
+ const ring=clamp(drop/.9),R=ease(ring);pulse.style.cssText=`opacity:${drop>0&&ring<1?(1-ring)**1.6:0};left:${GX+2-R*26}px;top:${GT+(LENA_TO-7)*HOUR+2-R*26}px;width:${GW-6+R*52}px;height:${1.5*HOUR-4+R*52}px`;
+ // ---------- Synchronizacja: kopie zajęć przelatują do kalendarza ----------
+ copies.forEach(({el:c,app,entry,e},i)=>{
+  const u=inOut((t-SYNC-1.45-i*.17)/1.15);c.style.display=u>0?'block':'none';if(u<=0)return;
+  const w=mix(GW-6,GW-6,u),h=mix((e.b-e.a)*HOUR-4,(e.b-e.a)*IH-3,u);
+  const [x0,y0]=stageOf(a,GX+2,GT+(e.a-7)*HOUR+2),[x1,y1]=stageOf(b,GX+2,GT+(e.a-7)*IH+9),arc=Math.sin(Math.PI*u),S=a.k*1.8557*(1+.1*arc);
+  c.style.width=w+'px';c.style.height=h+'px';c.style.transform=`translate(${mix(x0,x1,u)}px,${mix(y0,y1,u)-arc*46}px) scale(${S})`;
+  app.style.opacity=1-smooth((u-.45)/.4);entry.style.opacity=smooth((u-.35)/.4);
+  c.style.filter=`drop-shadow(0 ${18*arc}px ${26*arc}px rgb(0 0 0/.6)) drop-shadow(0 0 ${22*arc}px rgb(82 186 219/${.7*arc}))`;
+ });
+ labels.forEach((l,i)=>{const p=ease((t-SYNC-1.3-i*.2)/1.3);l.style.opacity=p;l.style.transform=`translateY(${(1-p)*20}px)`;});
+ // ---------- Tekst ----------
+ const up=inOut((t-LAND+.1)/1.4);h1.style.transform=`translateY(${mix(530,0,up)}px) scale(${mix(1.16,1,up)})`;
+ spans.forEach((s,i)=>{const p=ease((t-.45-i*.35)/1.4);s.style.opacity=p;s.style.filter=p<1?`blur(${(1-p)*15}px)`:'none';s.style.transform=`translateY(${(1-p)*55}px)`;});
+ $('.veil').style.opacity=smooth((t-.2)/.9)*(1-up);
+ leads.forEach((l,i)=>{const p=ease((t-LEADS[i][0]-(i?.12:0))/.8),out=i+1<LEADS.length?smooth((t-LEADS[i+1][0]+.12)/.3):0;l.style.opacity=p*(1-out);l.style.transform=`translateY(${(1-p)*22-out*16}px)`;l.style.filter=p<1||out>0?`blur(${(1-p)*10+out*8}px)`:'none';});
+ // ---------- Smuga światła, w której kafelki znajdują swoje miejsce ----------
+ const flash=t-LAND-1.15;$('.beam').style.opacity=.8*(flash<0?Math.exp(-flash*flash*9):Math.exp(-flash*2.6));
+ $('.fade').style.opacity=Math.max(1-clamp(t/.4),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){$('#stage').style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

@@ -16,7 +16,8 @@
   const frame = post.querySelector("iframe");
   const height = params.has("reel") ? 1920 : 1350;
   post.style.height = height + "px";
-  const scale = Math.min(1080 / {{width}}, height / {{height}});
+  // "fit": "cover" w scene.json: scena 9:16 wypełnia też kadr 4:5 (widać jej środek, y 285–1635)
+  const scale = Math["{{fit}}" === "cover" ? "max" : "min"](1080 / {{width}}, height / {{height}});
   frame.width = {{width}};
   frame.height = {{height}};
   frame.style.transform = "translate(-50%, -50%) scale(" + scale + ")";

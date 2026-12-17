@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postęp kursanta zawsze pod ręką</title>
+<style>
+@font-face{font-family:DM;font-weight:500;src:url(references/fonts/DMSans-Medium.ttf)}@font-face{font-family:DM;font-weight:600;src:url(references/fonts/DMSans-SemiBold.ttf)}@font-face{font-family:DM;font-weight:700;src:url(references/fonts/DMSans-Bold.ttf)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+p,h1{margin:0}
+.bloom{position:absolute;inset:0;background:radial-gradient(ellipse 50% 42% at 50% 58%,#1b667f70,#0d324244 45%,transparent 100%)}
+/* Treść mieści się w środkowym kadrze 4:5 rolki (y 285–1635) */
+.copy{position:absolute;top:298px;left:40px;right:40px;text-align:center;z-index:6}
+h1{font-size:90px;line-height:1.06;letter-spacing:-5.4px;font-weight:600}h1 span{display:block}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5 100%);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:8px}
+.lead{margin-top:20px;font-size:36px;line-height:1.3;letter-spacing:-.9px;color:#a7aeb9;font-weight:500}
+/* ---------- Telefon: płaszczyzna w przestrzeni, nad którą unoszą się warstwy ekranu ---------- */
+.world{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 48%}
+.phone{position:absolute;left:0;top:0;width:762px;height:1638px;transform-origin:0 0;transform-style:preserve-3d}
+.body{position:absolute;inset:0;border-radius:117px;background:#030406}
+.glass{position:absolute;inset:8px;border-radius:109px;background:#08090a}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:117px;filter:blur(26px);opacity:.85}.halo .rim{padding:22px}.near{filter:blur(7px);opacity:1}.near .rim{padding:9px}
+.lights{position:absolute;inset:0;border-radius:117px}
+/* ---------- Ekran w punktach iPhone'a (402 × 874) ---------- */
+.ui{position:absolute;left:8px;top:8px;width:402px;height:874px;transform-origin:0 0;transform:none;transform-style:preserve-3d;font:500 16px/24px DM;color:#f4f4f4}
+.ui>*{position:absolute}.m{color:#9a9fa5}.row{display:flex;align-items:center}
+.status{top:20px;left:0;right:0;height:22px;padding:0 36px 0 52px;display:flex;align-items:center;font:600 17px/22px -apple-system,"SF Pro Text"}.status svg{margin-left:auto}
+.bar{top:60px;left:16px;right:16px;height:48px;text-align:center}.bar b{display:block;font-size:18px;line-height:24px;font-weight:700;letter-spacing:-.4px}.bar span{display:block;font-size:14px;line-height:20px}
+.x{position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#111315;box-shadow:inset 0 0 0 1px #ffffff1c}
+.sum{top:126px;left:16px;right:16px;display:flex;align-items:baseline}.sum b{flex:1;font-size:36px;line-height:40px;font-weight:700;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.sum span{font-size:15px}
+.track{top:174px;left:16px;right:16px;height:12px;border-radius:9px;background:#ffffff1a}.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00a656,#35e39a);box-shadow:0 0 18px #21d98a88}
+.seg{top:206px;left:16px;right:16px;height:44px;border-radius:22px;background:#111315;box-shadow:inset 0 0 0 1px #ffffff12;display:flex;padding:4px;font-size:14px;font-weight:600;text-align:center;line-height:36px}.seg span{flex:1;border-radius:18px;color:#9a9fa5}.seg .on{background:#2a2e33;color:#f4f4f4}.seg i{font-style:normal;display:inline-block;min-width:18px;height:18px;margin-left:6px;border-radius:9px;background:#2a85ff;color:#fff;font-size:11px;line-height:18px}
+.t{left:20px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9a9fa5}
+.card{left:16px;right:16px;border-radius:24px;background:#111315;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1a}
+/* krawędź i połysk uniesionej warstwy: gasną, gdy ekran się składa */
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--lift);background:linear-gradient(115deg,transparent calc(var(--sheen) - 22%),#b3f3ff1f var(--sheen),transparent calc(var(--sheen) + 22%));box-shadow:inset 0 0 0 1px #8fdcf04d,inset 0 1.2px 0 #d8f8ff80;pointer-events:none}
+.item{position:relative;height:88px;padding:12px 16px;transform-style:preserve-3d}.item+.item:before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:#212428}
+.item p{font-weight:600}.pips{display:flex;gap:8px;margin-top:8px;transform-style:preserve-3d}
+.pip{position:relative;width:32px;height:32px;transform-style:preserve-3d}
+.pip svg{position:absolute;inset:0}.pip .fill{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 25%,#2fd68b,#00a656 62%,#008a47)}
+/* poświata z gradientu: cień CSS ma w takim powiększeniu poszarpany brzeg */
+.pip .glow{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle closest-side,#2bea9b 30%,#2bea9b66 48%,#2bea9b1f 70%,transparent)}
+.wave{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border-radius:50%;background:radial-gradient(circle closest-side,transparent 84%,#2bea9b40 93%,#9dffd8 96.5%,#2bea9b40 98%,transparent)}
+.last{overflow:hidden;border-radius:24px 24px 0 0;-webkit-mask:linear-gradient(#000,transparent 70%)}
+.foot{left:0;right:0;bottom:0;height:120px;border-radius:0 0 58px 58px;background:linear-gradient(transparent,#08090a 88%)}
+/* ---------- Światło i głębia ostrości ---------- */
+.soft{position:absolute;left:0;right:0;height:760px;z-index:2;backdrop-filter:blur(9px)}.soft.up{top:0;-webkit-mask:linear-gradient(#000 25%,transparent)}.soft.down{bottom:0;-webkit-mask:linear-gradient(transparent,#000 75%)}
+.dark{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 620px 640px at 50% 47%,transparent 12%,#030406a0 58%,#030406 100%)}
+.flash{position:absolute;left:50%;top:902px;z-index:4;mix-blend-mode:screen}.flash i{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+.flash i:nth-child(1){width:1500px;height:1500px;background:radial-gradient(circle,#1fae7a66,#0c5a5a30 38%,transparent 68%)}
+.flash i:nth-child(2){width:2000px;height:5px;background:radial-gradient(closest-side,#d9fff0,#3fe0a588 35%,transparent);filter:blur(1.5px)}
+.flash i:nth-child(3){width:1700px;height:70px;background:radial-gradient(closest-side,#2fd69a66,transparent);filter:blur(14px)}
+/* ---------- Komentarze ---------- */
+.note{position:absolute;z-index:5;width:430px;padding:26px 28px 28px;border-radius:38px;background:linear-gradient(160deg,#1b2127e8,#0c0f12ee);backdrop-filter:blur(22px);box-shadow:0 34px 80px #000c,0 0 60px #1b667f2e;font:500 28px/37px DM;letter-spacing:-.3px;color:#e9edf1}
+.note:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(130deg,#b3f3ffb0,#38a8cc55 26%,#ffffff14 55%,#52badb80);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.who{display:flex;align-items:center;gap:15px;margin-bottom:17px}.who i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 20px DM;color:#fff;text-shadow:0 1px 2px #0f2a5c99}.who b{display:block;font-weight:700;font-size:26px;line-height:32px}.who span{display:block;font-size:21px;line-height:27px;color:#9a9fa5;letter-spacing:0}
+.note em{font-style:normal}
+.side{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,#030406 1%,#03040699 13%,transparent 32%,transparent 68%,#03040699 87%,#030406 99%)}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
+</style>
+<main id="stage" aria-label="Listy kontrolne i komentarze o kursancie w aplikacji OSKAdmin">
+ <div class="bloom"></div>
+ <div class="world"><div class="phone">
+  <div class="lights"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div></div>
+  <div class="body"><div class="glass"></div></div><div class="lights"><div class="rim"></div></div>
+  <div class="ui"></div>
+ </div></div>
+ <div class="soft up"></div><div class="soft down"></div><div class="dark"></div>
+ <div class="flash"><i></i><i></i><i></i></div>
+ <div class="side"></div>
+ <header class="copy"><h1><span class="first">Postęp kursanta.</span><span class="second">Zawsze pod ręką.</span></h1><p class="lead">Listy kontrolne i komentarze w jednym miejscu.</p></header>
+ <div class="note" style="left:618px;top:930px"><div class="who"><i style="background:linear-gradient(140deg,#9ed0ff,#2a85ff 45%,#0f2a5c)">JB</i><div><b>Joanna Baran</b><span>wczoraj, 16:05</span></div></div><p>Ronda i zmiana pasa bez podpowiedzi. Świetny postęp!</p></div>
+ <div class="note" style="left:32px;top:1388px"><div class="who"><i style="background:linear-gradient(140deg,#5bd1e6,#1fa9a0 45%,#4c5fd5)">MA</i><div><b>Marek Adamczyk</b><span>dziś, 12:10</span></div></div><p>Następnym razem poćwiczyć ruszanie na wzniesieniu.</p></div>
+ <div class="fade"></div>
+</main>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:17.5});
+// Makro jednego punktu → odhaczenie (TICK) → kamera się cofa, a punkty zapalają się falą → warstwy składają się w telefon (SETTLE) → komentarze (NOTES)
+const TICK=1.35, PULL=1.55, SETTLE=6, NOTES=7.1, FADE=.7;
+const PHONE={w:470,y:1112}, TOTAL=34, DONE=[14,27];
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),phone=$('.phone'),ui=$('.ui'),fade=$('.fade');
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const inOut=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+// łagodniejsze niż inOut: odjazd jest równy, bez szarpnięcia w połowie
+const glideIn=x=>{x=clamp(x);return mix(smooth(x),1-(1-x)**2.6,x);};
+const back=x=>{x=clamp(x)-1;return 1+2.4*x**3+1.4*x*x;};
+function reveal(el,t,start,duration,distance){const p=ease((t-start)/duration);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=`blur(${(1-p)*15}px)`;}
+
+// ---------- Ekran: punkty z czasem odhaczenia (0 = odhaczony wcześniej, null = jeszcze nie) ----------
+const GROUPS=[
+ ['Plac manewrowy',282,[['Ruszanie i jazda po łuku',[0,0,0,2.75,2.9]],['Ruszanie na wzniesieniu',[0,3.15,null]]]],
+ ['Parkowanie i zawracanie',506,[['Parkowanie prostopadłe',[0,2.15,2.3]],['Parkowanie równoległe',[0,0,TICK]],['Parkowanie skośne',[2.5,2.65]]]],
+];
+const pip=at=>`<div class="pip" data-at="${at===null?'':at}"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="#686868" stroke-opacity=".75" stroke-width="2" stroke-dasharray="5.2 4.22"/></svg>${at===TICK?'<div class="wave"></div><div class="wave"></div>':''}${at===null?'':'<div class="glow"></div><div class="fill"></div><svg class="check" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke-dasharray="1 1" d="M10.6 16.400l3.600 3.600 7.300-7.400"/></svg>'}</div>`;
+ui.innerHTML=`<div class="status" data-z="84">13:35<svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/><rect x="10" y="3.5" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/><g fill="none" stroke="#fff" stroke-width="2.1"><path d="M26 5.2a10.5 10.5 0 0 1 15 0"/><path d="M28.8 8.2a6.6 6.6 0 0 1 9.4 0"/></g><path d="M33.5 13.2l-2.4-2.5a3.4 3.4 0 0 1 4.800 0z"/><rect x="50" y=".6" width="24" height="12.800" rx="4"/></svg></div>
+<div class="bar" data-z="76"><div class="x"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#f4f4f4" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><b>Lena Kozłowska</b><span class="m">Kategoria B</span></div>
+<div class="sum" data-z="68"><b></b><span class="m"></span></div><div class="track" data-z="68"><i></i></div>
+<div class="seg" data-z="60"><span class="on">Lista</span><span>Komentarze<i>2</i></span></div>
+${GROUPS.map(([title,top,items],g)=>`<div class="t" data-z="${52-g*8}" style="top:${top-24}px">${title}</div><div class="card" data-z="${52-g*8}" style="top:${top}px">${items.map(([label,ats])=>`<div class="item"><p>${label}</p><div class="pips">${ats.map(pip).join('')}</div></div>`).join('')}</div>`).join('')}
+<div class="t" data-z="34" style="top:794px">Skrzyżowania</div><div class="card last" data-z="34" style="top:818px;height:48px"><div class="item"><p>Z ruchem okrężnym (rondo)</p></div></div><div class="foot" data-z="35"></div>`;
+const layers=[...ui.querySelectorAll('[data-z]')],pips=$$('.pip').map(el=>({el,at:el.dataset.at===''?null:+el.dataset.at,fill:el.querySelector('.fill'),glow:el.querySelector('.glow'),ring:el.querySelector('circle'),path:el.querySelector('path')}));
+const waves=$$('.wave');
+// środek odhaczanego kółka z wymiarów układu, nie z pomiaru: ukryta ramka podglądu nie ma layoutu
+const UI=1.8557,focus=[8+(16+16+2*40+16)*UI,8+(GROUPS[1][1]+88+12+24+8+16)*UI];
+const words=$$('.note p').map(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<em>${w}</em>`).join(' ');return [...p.children];});
+const notes=$$('.note');
+let lastZoom=0;
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ // ---------- Kamera: jedno ujęcie od makra do całego telefonu ----------
+ const pull=glideIn((t-PULL)/(SETTLE-PULL+.3)),turn=inOut((t-PULL-1.2)/(SETTLE-PULL-.9)),drift=t*.9;
+ const scale=Math.exp(mix(Math.log(3.75+t*.1),Math.log(PHONE.w/762),pull));
+ const fx=mix(focus[0]-52+t*7,381,smooth(pull*1.15)),fy=mix(focus[1]-10,819,smooth(pull*1.15));
+ phone.style.transform=`translate3d(540px,${mix(902,PHONE.y,pull)}px,0) rotateX(${mix(48-drift,0,turn)}deg) rotateY(${mix(-6,0,turn)}deg) rotateZ(${mix(-27+drift*1.4,0,turn)}deg) scale3d(${scale},${scale},${scale}) translate3d(${-fx}px,${-fy}px,0)`;
+ // Chrome rysuje warstwy 3D w ich naturalnym rozmiarze i dopiero rozciąga, więc w zbliżeniu ekran musi być naprawdę większy
+ const zoom=UI*(scale>1.7?4:scale>.85?2:1);
+ if(zoom!==lastZoom){lastZoom=zoom;ui.style.zoom=zoom;ui.style.left=ui.style.top=8/zoom+'px';ui.style.transform=`scale3d(${UI/zoom},${UI/zoom},${UI/zoom})`;}
+ // warstwy ekranu unoszą się nad szkłem, najwyżej w połowie odjazdu
+ const lift=(1-turn)*mix(.12,1,smooth((t-PULL)/1.6));
+ const sheen=`${mix(-30,130,((t*.22)%1))}%`;
+ layers.forEach(l=>{l.style.transform=lift>0?`translateZ(${l.dataset.z*lift*1.45}px)`:'none';l.style.setProperty('--lift',Math.min(1,(1-turn)*1.2));l.style.setProperty('--sheen',sheen);});
+ // ---------- Odhaczanie ----------
+ for(const p of pips){
+  if(p.at===null)continue;
+  const age=p.at?t-p.at:9,on=back(age/.42),glow=p.at?Math.exp(-Math.max(0,age-.1)*1.5)*(age>0):0;
+  p.fill.style.opacity=clamp(age/.1);p.fill.style.inset=16*(1-Math.max(0,on))+'px';p.glow.style.opacity=glow;
+  p.ring.style.opacity=1-clamp((age-.12)/.2);
+  p.path.style.strokeDashoffset=1-ease((age-.14)/.4);p.path.style.opacity=age>.14?1:0;
+  p.el.style.transform=lift>0?`translateZ(${lift*3.8+glow*lift*4.3}px)`:'none';
+ }
+ waves.forEach((w,i)=>{const k=clamp((t-TICK-.04-i*.16)/1.5),q=ease(k);w.style.opacity=k>0&&k<1?(1-k)**1.6*(i?.5:.9):0;const d=mix(32,440,q);w.style.width=w.style.height=d+'px';w.style.margin=-d/2+'px';});
+ const hit=t-TICK-.06,flash=hit<0?Math.exp(-hit*hit*300):Math.exp(-hit*2.6);
+ $('.flash').style.opacity=flash;$('.flash i:nth-child(2)').style.transform=`translate(-50%,-50%) scaleX(${mix(.4,1,ease(hit/.6))})`;
+ const k=inOut((t-TICK)/3.9),done=Math.round(mix(DONE[0],DONE[1],k));
+ $('.sum b').textContent=Math.round(done/TOTAL*100)+'%';$('.sum span').textContent=`${done} z ${TOTAL} ukończonych`;
+ $('.track i').style.width=mix(DONE[0],DONE[1],k)/TOTAL*100+'%';
+ // ---------- Światło ----------
+ const open=smooth((t-PULL-.2)/3.4);
+ $('.dark').style.opacity=1-open;$$('.soft').forEach(s=>{s.style.opacity=1-smooth((t-PULL-1.6)/1.8);s.style.display=t>PULL+3.5?'none':'block';});
+ $$('.lights').forEach(l=>l.style.opacity=smooth((t-PULL-1)/2));
+ // w poście 4:5 scena jest węższa niż kadr: obraz gaśnie po bokach, zamiast kończyć się prostą krawędzią
+ $('.side').style.opacity=params.has('reel')?0:1-smooth((t-3.9)/1.1);
+ $('.bloom').style.opacity=smooth((t-PULL-2)/2.6);
+ phone.style.setProperty('--angle',`${-125+t*18+200*ease((t-SETTLE+1.6)/3)}deg`);
+ // ---------- Tekst i komentarze ----------
+ reveal($('.first'),t,SETTLE-.3,1.5,60);reveal($('.second'),t,SETTLE+.05,1.6,70);reveal($('.lead'),t,SETTLE+.6,1.4,24);
+ notes.forEach((n,i)=>{
+  const s=NOTES+i*.75,p=ease((t-s)/1.5),side=i?-1:1,float=Math.sin(t*.8+i*2.2)*5;
+  n.style.opacity=clamp(p*1.3);n.style.filter=p<1?`blur(${(1-p)*14}px)`:'none';
+  n.style.transform=`perspective(1600px) translate3d(${side*(1-p)*50}px,${(1-p)*50+float*p}px,${(1-p)*150}px) rotateY(${side*-(1-p)*24}deg)`;
+  words[i].forEach((w,j)=>{const q=ease((t-s-.55-j*.09)/.8);w.style.opacity=mix(.0,1,q);});
+ });
+ fade.style.opacity=Math.max(1-clamp(t/.5),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

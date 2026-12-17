@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dla biura i instruktora — jedna aplikacja</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{display:grid;place-items:center}#stage{position:relative;width:1080px;height:1920px;flex-shrink:0;overflow:hidden;transform-origin:center;background:#030406}
+#metal{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:absolute;top:300px;left:40px;right:40px;text-align:center;z-index:3}
+h1{margin:0;font-size:90px;line-height:1.06;letter-spacing:-5.4px;font-weight:600}h1 span{display:block;will-change:transform,opacity,filter}.second{background:linear-gradient(180deg,#fff 15%,#b4bbc5 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{margin:30px 0 0;font-size:36px;line-height:1.3;letter-spacing:-.9px;color:#a7aeb9;font-weight:500}
+/* Telefon narysowany jak w „unexpected-zero” (762×1638) i pomniejszony, żeby krawędź i poświata były te same */
+.phone{position:absolute;left:-381px;top:-819px;width:762px;height:1638px;border-radius:117px;background:#030406;isolation:isolate;opacity:0}
+.slot{position:absolute;width:0;height:0}
+.screen{position:absolute;inset:8px;border-radius:109px;overflow:hidden;background:#030406;z-index:4}
+.screen img{display:block;width:100%;height:auto}
+.screen:after{content:"";position:absolute;inset:0;opacity:var(--dim,1);border-radius:inherit;background:radial-gradient(ellipse 440px 420px at 50% var(--spot-y,0%),rgb(3 4 6 / .02) 0%,rgb(3 4 6 / .12) 24%,rgb(3 4 6 / .65) 57%,rgb(3 4 6 / .96) 100%)}
+.rim{position:absolute;inset:0;border-radius:inherit;padding:4px;background:conic-gradient(from var(--angle),#0a1119 0deg,#204957 50deg,#38a8cc 100deg,#b3f3ff 124deg,#f1fdff 134deg,#52badb 148deg,#173b50 178deg,#0b1720 230deg,#3888ac 280deg,#a3eaff 305deg,#204657 330deg,#0a1119 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.halo{position:absolute;inset:-1px;border-radius:inherit;filter:blur(26px);opacity:.85;z-index:-1}.halo .rim{padding:22px}.near{inset:-1px;filter:blur(7px);opacity:1}.near .rim{padding:9px}
+.label{position:absolute;top:1474px;width:396px;margin:0;text-align:center;font-size:32px;line-height:1.3;font-weight:500;letter-spacing:-.8px;color:#a7aeb9}
+/* Najniższy element: kończy się nad y = 1635, czyli w środkowym kadrze 4:5 rolki */
+.note{position:absolute;top:1560px;left:0;right:0;margin:0;text-align:center;font-size:44px;line-height:1.3;font-weight:600;letter-spacing:-1.8px;color:#f5f6f8}
+.fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
+</style>
+<main id="stage" aria-label="Aplikacja OSKAdmin dla biura i instruktora">
+ <canvas id="metal"></canvas>
+ <header class="copy">
+  <h1><span class="first">Dla biura i instruktora.</span><span class="second">Jedna aplikacja.</span></h1>
+  <p class="lead">Dwa profile. Każdy ze swoim pulpitem.</p>
+ </header>
+ <div class="slot"><div class="phone"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="rim"></div><div class="screen"><img src="references/office.png" width="1206" height="2622" alt="Pulpit biura" decoding="sync"></div></div></div>
+ <div class="slot"><div class="phone"><div class="halo"><div class="rim"></div></div><div class="halo near"><div class="rim"></div></div><div class="rim"></div><div class="screen"><img src="references/instructor.png" width="1206" height="2622" alt="Pulpit instruktora" decoding="sync"></div></div></div>
+ <p class="label">Biuro</p><p class="label">Instruktor</p>
+ <p class="note">Bez konieczności przelogowania.</p>
+ <div class="fade"></div>
+</main>
+<script id="shader" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+// Płynny metal: jedna bryła (SDF) dzieli się na dwie, a te stają się płytami o kształcie telefonów.
+// Współrzędne: środek sceny = 0, 540 px = 1, y w górę.
+uniform vec2 uRes; uniform float uTime, uSep, uCy, uNeck, uTilt, uFlash, uAlpha, uBeams, uLight, uLiquid, uSplit, uMorph; uniform vec3 uHalf; uniform float uRound, uBevel; uniform int uAA;
+out vec4 color;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float hash(float n){return fract(sin(n*127.1)*43758.5453);}
+float noise(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hash(i),hash(i+1.),f);}
+// Wypukły „kamyk” o obrysie squircle'a (x² + y² − s·x²y² = 1, tłumione na zewnątrz): gładki także pośrodku, więc odbicia płyną bez załamań
+float pebble(vec3 p){
+ vec3 q=abs(p)/uHalf;vec2 a=q.xy*q.xy;float k=a.x*a.y;
+ return (sqrt(a.x+a.y-.55*k/(1.+.5*k)+q.z*q.z+1e-5)-1.)*min(uHalf.z,uHalf.x)*.85;
+}
+float slab(vec3 p){
+ vec2 q=abs(p.xy)-uHalf.xy+uRound;
+ float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uRound;
+ vec2 w=vec2(d+uBevel,abs(p.z)-uHalf.z+uBevel);
+ return min(max(w.x,w.y),0.)+length(max(w,0.))-uBevel;
+}
+float smin(float a,float b,float k){if(k<.001)return min(a,b);float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+vec3 turn(vec3 p,float side){p.xz*=rot(uTilt*(.42*sin(uTime*.9)+side*.2*uSplit));p.yz*=rot(uTilt*(.2*cos(uTime*.75)+.1));return p;}
+float body(vec3 p){return uMorph<=0.?pebble(p):uMorph>=1.?slab(p):mix(pebble(p),slab(p),uMorph);}
+float map(vec3 p){
+ p.y-=uCy;
+ float a=body(turn(p+vec3(uSep,0,0),-1.)),b=body(turn(p-vec3(uSep,0,0),1.));
+ float d=smin(a,b,uNeck);
+ // falowanie powierzchni — odbicia płyną jak w rtęci
+ d+=uLiquid*(sin(p.x*5.3+uTime*1.3)*sin(p.y*4.1-uTime*1.05)+.5*sin(p.x*3.1-p.y*7.2+uTime*1.7));
+ return d;
+}
+// Szeroki krok uśrednia normalną, więc fazy i załamania przechodzą łagodnie
+vec3 normal(vec3 p){vec2 e=vec2(.028,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+float strip(float x,float c,float w){x=(x-c)/w;return exp(-x*x);}
+// Studio jak do zdjęć chromu: jasne niebo gasnące ku górze, ostry ciemny horyzont, srebrna podłoga i dwa świetlne pasy
+float studio(vec3 r,float shift){
+ float t=uTime*.32,u=r.x+.35*r.y+shift*.8,v=r.y+.16*sin(r.x*2.6+t*2.2)+.10+shift;
+ float sky=mix(.95,.10,smoothstep(.0,.62,v))+.55*strip(v,.74,.26);
+ float ground=mix(.015,.42,smoothstep(-.05,-.75,v));
+ float l=mix(ground,sky,smoothstep(-.13,.14,v));
+ l*=.62+.38*sin(u*3.2+t*1.6);
+ l+=1.2*strip(u,-.56+.2*sin(t*1.3),.21)+.28*strip(u,.58+.18*cos(t),.3);
+ return l;
+}
+vec3 shade(vec3 p,vec3 n){
+ vec3 v=normalize(vec3(p.xy*.36,-1.)),r=reflect(v,n);
+ float g=1.-max(dot(-v,n),0.),f=pow(g,3.);
+ // lekkie rozszczepienie światła na krawędziach pasów
+ vec3 l=vec3(studio(r,-.016),studio(r,0.),studio(r,.02));
+ // przy krawędzi odbicia się ściskają w ostre linie — tam przechodzą w miękki półton
+ l=mix(l,vec3(.045,.06,.07),smoothstep(.3,.95,g)*.92);
+ vec3 c=l*mix(vec3(.60,.84,.96),vec3(1.),smoothstep(.1,1.1,l.g));
+ c+=f*vec3(.16,.50,.64)*.1;
+ c+=uFlash*vec3(.55,.92,1.)*exp(-abs(p.x)*5.)*.9;
+ return c*uLight;
+}
+// Obrys wygładzony analitycznie: promień, który minął bryłę o mniej niż piksel, dostaje jej kolor z częściowym kryciem
+vec4 trace(vec2 uv,float pixel){
+ vec3 p=vec3(uv,.8),q=p;float d=1.,near=1.;
+ for(int i=0;i<90;i++){d=map(p);if(d<near){near=d;q=p;}if(d<.0012||p.z<-.7)break;p.z-=d*.7;}
+ float cover=1.-smoothstep(.0012,pixel*1.6,near);
+ return cover>0.?vec4(shade(q,normal(q)),1.)*cover:vec4(0);
+}
+void main(){
+ vec2 px=gl_FragCoord.xy/uRes*vec2(1080.,1920.)-vec2(540.,960.),uv=px/540.;
+ float edge=smoothstep(1.,.55,abs(uv.x))*smoothstep(1.78,1.1,abs(uv.y));
+ // smugi światła za bryłą
+ vec2 q=uv-vec2(0.,uCy);float a=atan(q.x,q.y),dist=length(q);
+ // Szerokie, miękkie snopy: głównie w górę i w dół, wygaszone w samym środku, żeby nie zbiegały się w punkt
+ float ray=pow(.5+.5*sin(a*3.+1.3*sin(a*2.+uTime*.21)+uTime*.16),3.)*.6+pow(.5+.5*sin(a*7.-1.1*sin(a*3.-uTime*.17)),4.)*.35;
+ ray*=smoothstep(.15,.85,dist)*mix(.25,1.,abs(cos(a)));
+ vec3 bg=vec3(.05,.24,.32)*ray*exp(-dist*1.35)*uBeams*edge;
+ bg+=vec3(.03,.15,.205)*exp(-dist*dist*1.7)*uBeams*edge;
+ vec4 sum=vec4(0);float pixel=2./uRes.x;
+ if(uAlpha>0.)for(int i=0;i<uAA;i++)for(int j=0;j<uAA;j++)sum+=trace(uv+((vec2(i,j)+.5)/float(uAA)-.5)*pixel,pixel);
+ sum/=float(uAA*uAA);
+ vec3 c=bg*(1.-sum.a*uAlpha)+sum.rgb*uAlpha;
+ // rozbłysk w szczelinie, gdy bryła pęka na dwie
+ float y=uv.y-uCy;
+ float gap=exp(-abs(uv.x)*60.)*exp(-y*y*3.2)+.34*exp(-abs(uv.x)*9.)*exp(-y*y*2.6)+.5*exp(-abs(y)*90.)*exp(-uv.x*uv.x*7.);
+ c+=uFlash*gap*vec3(.62,.93,1.)*edge;
+ c=1.-exp(-c*1.35);
+ c=pow(c,vec3(.92));
+ c+=(hash(dot(gl_FragCoord.xy,vec2(.1271,.3117)))-.5)/255.;
+ color=vec4(max(c,vec3(3.,4.,6.)/255.),1.);
+}</script>
+<script>
+// Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
+const SCENE=Object.freeze({width:1080,height:1920,duration:17.5});
+// Metal wchodzi → pęka na dwa (SPLIT) → nagłówek → bryły stają się telefonami (MORPH) → ekrany się zapalają (LIGHT)
+const SPLIT=1.7, MORPH=4.5, LIGHT=6.2, FADE=.7;
+const PHONE={w:396,h:396*1638/762,x:218,y:1032};
+const params=new URLSearchParams(location.search),rendering=params.has('render');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),canvas=$('#metal'),phones=$$('.phone'),slots=$$('.slot'),labels=$$('.label'),fade=$('.fade');
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const glide=x=>1-Math.pow(1-Math.pow(clamp(x),1.7),4);
+const inOut=x=>{x=clamp(x);return x<.5?8*x**4:1-8*(1-x)**4;};
+const stretch=x=>{x=clamp(x);return x<.5?4*x**3:1-4*(1-x)**3;};
+function reveal(el,t,start,duration,distance){const p=ease((t-start)/duration);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*distance}px)`;el.style.filter=`blur(${(1-p)*15}px)`;}
+slots.forEach((s,i)=>{s.style.left=540+(i?1:-1)*PHONE.x+'px';s.style.top=PHONE.y+'px';});
+labels.forEach((l,i)=>{l.style.left=540+(i?1:-1)*PHONE.x-PHONE.w/2+'px';});
+
+// Podgląd (kilka ramek naraz) rysuje metal w mniejszej rozdzielczości, eksport w pełnej z wygładzaniem
+const density=rendering?Math.min(2,devicePixelRatio):.8;
+canvas.width=Math.round(SCENE.width*density);canvas.height=Math.round(SCENE.height*density);
+const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+if(!gl)throw Error('Scena wymaga WebGL2');
+const program=gl.createProgram();
+for(const [type,source] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,$('#shader').textContent.trim()]]){
+ const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+gl.linkProgram(program);gl.useProgram(program);gl.viewport(0,0,canvas.width,canvas.height);
+const at=Object.fromEntries(['uRes','uTime','uSep','uCy','uNeck','uTilt','uFlash','uAlpha','uBeams','uLight','uLiquid','uSplit','uMorph','uHalf','uRound','uBevel','uAA'].map(n=>[n,gl.getUniformLocation(program,n)]));
+const set=(n,...v)=>gl['uniform'+v.length+'f'](at[n],...v);
+
+window.renderFrame=function(seconds){
+ const t=Math.max(0,Number(seconds)||0);
+ const enter=ease((t-.1)/2),split=stretch((t-SPLIT)/2.4),morph=inOut((t-MORPH)/1.6),light=glide((t-LIGHT+.15)/1.7);
+ const turnOn=ease((t-LIGHT+.25)/1.1);
+ // ---------- Metal ----------
+ const big=mix(.44,.54,enter),small=.36;
+ const h=mix(big,small,split);
+ set('uRes',canvas.width,canvas.height);set('uTime',t);gl.uniform1i(at.uAA,rendering?2:1);
+ set('uHalf',mix(h,PHONE.w/1080,morph),mix(h,PHONE.h/1080,morph),mix(mix(.34,.25,split),.06,morph));
+ set('uRound',mix(h*.62,117*PHONE.w/762/540,morph));set('uBevel',mix(mix(.28,.22,split),.055,morph));
+ set('uSep',mix(.46*split,PHONE.x/540,morph));set('uCy',mix(0,(960-PHONE.y)/540,morph));
+ set('uNeck',.42*Math.sin(Math.PI*clamp(split*1.02))*(1-split)+.0001);
+ set('uTilt',1-morph);set('uSplit',split);set('uMorph',morph);set('uLiquid',mix(.016,.0,morph));
+ set('uLight',enter*mix(1,.8,morph));
+ const snap=t-SPLIT-1.42;set('uFlash',snap<0?Math.exp(-snap*snap*12):Math.exp(-snap*2.6));
+ set('uBeams',enter*mix(.75,.5,morph));set('uAlpha',1-turnOn);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ // ---------- Tekst ----------
+ reveal($('.first'),t,SPLIT+1.8,1.5,65);reveal($('.second'),t,SPLIT+2.15,1.6,75);reveal($('.lead'),t,SPLIT+2.9,1.4,24);
+ // ---------- Telefony ----------
+ phones.forEach((phone,i)=>{
+  phone.style.opacity=turnOn;phone.style.transform=`scale(${PHONE.w/762})`;
+  phone.style.setProperty('--angle',`${(i?55:-125)+(i?-1:1)*t*18}deg`);
+  phone.style.setProperty('--spot-y',`${mix(-8,40,light)}%`);phone.style.setProperty('--dim',1-light);
+ });
+ labels.forEach((l,i)=>reveal(l,t,LIGHT+1+i*.15,1.2,20));
+ reveal($('.note'),t,LIGHT+1.8,1.4,24);
+ fade.style.opacity=Math.max(1-clamp(t/.4),clamp((t-SCENE.duration+FADE)/(FADE-1/30)));
+};
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+const start=performance.now();
+function tick(now){renderFrame(((now-start)/1000)%SCENE.duration);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>
