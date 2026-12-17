@@ -17,13 +17,14 @@ global.window = {};
 require(path.join(SCENE, "lektor.js"));
 const { duration, segments } = window.LEKTOR;
 const entries = Object.entries(segments);
+const voice = entries.filter(([, s]) => !s.sound); // sound = gotowy plik ze scene/ zamiast lektora
 
-fs.writeFileSync(path.join(SCENE, "dialogues.json"), JSON.stringify(entries.map(([id, s]) => ({ id, text: s.say || s.text })), null, 1) + "\n");
+fs.writeFileSync(path.join(SCENE, "dialogues.json"), JSON.stringify(voice.map(([id, s]) => ({ id, text: s.say || s.text })), null, 1) + "\n");
 // Generator usuwa z audio/ pliki mp3 spoza listy fragmentów, więc miks powstaje po nim.
 execFileSync("node", [TTS, SCENE], { stdio: "inherit", env: { ...process.env, ELEVENLABS_VOICE_ID: VOICE } });
 
 const { clips } = JSON.parse(fs.readFileSync(path.join(AUDIO, "manifest.json"), "utf8"));
-const timings = Object.fromEntries(entries.map(([id]) => [id, { duration: clips[id].duration, words: clips[id].words }]));
+const timings = Object.fromEntries(voice.map(([id]) => [id, { duration: clips[id].duration, words: clips[id].words }]));
 fs.writeFileSync(path.join(AUDIO, "timings.js"), `// Wygenerowane przez nagraj.js — nie edytuj ręcznie.\nwindow.LEKTOR_AUDIO = ${JSON.stringify(timings)};\n`);
 
 // Kolejne fragmenty nie mogą na siebie nachodzić
@@ -37,16 +38,13 @@ for (const [id, s] of entries) {
 if (prev > duration) throw new Error(`Lektor kończy się w ${prev.toFixed(2)} s, a rolka trwa ${duration} s`);
 
 // ---------- Miks ----------
-const parts = entries.flatMap(([id, s]) => {
-  const file = path.join(AUDIO, clips[id].file);
-  if (!s.length) return [{ file, from: 0, to: clips[id].duration, at: s.start }];
-  // odliczanie: cięcie w ciszy 0,25 s przed słowem, początek słowa równo z cyfrą na ekranie
-  const step = s.length / clips[id].words.length, LEAD = 0.25;
-  const cuts = clips[id].words.map((w, i) => (i ? w[1] - LEAD : 0));
-  return cuts.map((from, i) => ({ file, from, to: cuts[i + 1] ?? clips[id].duration, at: s.start + i * step - (i ? LEAD - 0.05 : 0) }));
-});
-const filter = parts.map((p, i) => `[${i}:a]atrim=${p.from}:${p.to},asetpts=PTS-STARTPTS,adelay=${Math.round(p.at * 1000)}:all=1[p${i}]`).join(";")
-  + `;${parts.map((_, i) => `[p${i}]`).join("")}amix=inputs=${parts.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur=${duration},atrim=0:${duration}[out]`;
+// Głośność wyrównujemy tylko na głosie; efekty dochodzą po tym, we własnej głośności.
+const parts = [...voice, ...entries.filter(([, s]) => s.sound)].map(([id, s]) => ({ file: s.sound ? path.join(SCENE, s.sound) : path.join(AUDIO, clips[id].file), at: s.soundAt ?? s.start }));
+const labels = parts.map((_, i) => `[p${i}]`);
+const effects = labels.slice(voice.length);
+const filter = parts.map((p, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(p.at * 1000)}:all=1[p${i}]`).join(";")
+  + `;${labels.slice(0, voice.length).join("")}amix=inputs=${voice.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[voice]`
+  + `;[voice]${effects.join("")}amix=inputs=${effects.length + 1}:normalize=0,apad=whole_dur=${duration},atrim=0:${duration}[out]`;
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...parts.flatMap((p) => ["-i", p.file]), "-filter_complex", filter, "-map", "[out]", "-ar", "44100", "-b:a", "160k", path.join(AUDIO, "lektor.mp3")]);
 
 // ---------- Długość sceny i transkrypcja ----------
@@ -62,7 +60,7 @@ Pytanie 13576 (kat. B, 3 pkt), poprawna odpowiedź: Nie. Plik generuje \`nagraj.
 
 Głos \`${VOICE}\`. Każdy akapit to osobny fragment audio, znaki są zapisane fonetycznie.
 
-${entries.map(([, s]) => s.say || s.text).join("\n\n")}
+${voice.map(([, s]) => s.say || s.text).join("\n\n")}
 
 ## Oś czasu
 

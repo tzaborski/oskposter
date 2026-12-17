@@ -8,8 +8,6 @@ Głos `ozf4fnQ34uFcOcKX71uX`. Każdy akapit to osobny fragment audio, znaki są 
 
 Czy podczas wjazdu na to skrzyżowanie masz obowiązek ustąpić pierwszeństwa pojazdowi nadjeżdżającemu z lewej strony?
 
-Trzy. Dwa. Jeden.
-
 Poprawna odpowiedź to: nie.
 
 Przed rondem stoi tylko znak ce dwanaście, ruch okrężny.
@@ -27,7 +25,7 @@ Udało Ci się? Napisz w komentarzu. Więcej trudnych pytań znajdziesz w O-ES-K
 | Fragment | Start (s) | Koniec (s) | Napis |
 |---|---|---|---|
 | pytanie | 0,5 | 7,1 | Czy podczas wjazdu na to skrzyżowanie masz obowiązek ustąpić pierwszeństwa pojazdowi nadjeżdżającemu z lewej strony? |
-| odliczanie | 7,5 | 10,5 | 3, 2, 1 |
+| odliczanie | 7,5 | 10,5 | 3, 2, 1 (stoper) |
 | odpowiedz | 10,8 | 13,3 | Poprawna odpowiedź to: nie. |
 | c12 | 14,3 | 18,3 | Przed rondem stoi tylko znak C-12, ruch okrężny. |
 | a7 | 18,4 | 21,8 | Brakuje znaku A-7, ustąp pierwszeństwa. |

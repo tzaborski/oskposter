@@ -84,28 +84,6 @@
     ]
    ]
   },
-  "odliczanie": {
-   "file": "odliczanie.mp3",
-   "hash": "77ee54b44375",
-   "duration": 2.586,
-   "words": [
-    [
-     "Trzy.",
-     0,
-     0.88
-    ],
-    [
-     "Dwa.",
-     0.92,
-     1.84
-    ],
-    [
-     "Jeden.",
-     1.92,
-     2.64
-    ]
-   ]
-  },
   "odpowiedz": {
    "file": "odpowiedz.mp3",
    "hash": "72b87b342ac3",

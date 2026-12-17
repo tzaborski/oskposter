@@ -5,8 +5,8 @@ window.LEKTOR = {
   duration: 44,
   segments: {
     pytanie: { start: 0.5, text: "Czy podczas wjazdu na to skrzyżowanie masz obowiązek ustąpić pierwszeństwa pojazdowi nadjeżdżającemu z lewej strony?" },
-    // Trzy słowa rozłożone w miksie co sekundę
-    odliczanie: { start: 7.5, length: 3, text: "3, 2, 1", say: "Trzy. Dwa. Jeden." },
+    // Bez lektora: tykanie stopera. Wchodzi 0,1 s wcześniej i wybrzmiewa pod początek odpowiedzi.
+    odliczanie: { start: 7.5, length: 3, text: "3, 2, 1 (stoper)", sound: "stoper.mp3", soundAt: 7.4 },
     odpowiedz: { start: 10.75, text: "Poprawna odpowiedź to: nie." },
     c12: { start: 14.3, text: "Przed rondem stoi tylko znak C-12, ruch okrężny.", say: "Przed rondem stoi tylko znak ce dwanaście, ruch okrężny." },
     a7: { start: 18.45, text: "Brakuje znaku A-7, ustąp pierwszeństwa.", say: "Brakuje znaku a siedem, ustąp pierwszeństwa." },
