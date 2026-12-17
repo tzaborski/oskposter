@@ -10,6 +10,7 @@ npm run build          # generuje posts/*/index.html z post.json
 npm run export         # wszystkie posty → export/<slug>@2x.png (lub: npm run export -- kursy)
 npm run video -- slug  # animowany post → export/<slug>.mp4 — rolka 9:16 (1080×1920, H.264, 30 fps, jedna pętla)
                        #   --post → export/<slug>-4x5.mp4 (1080×1350, gdy wideo nie idzie jako rolka)
+                       #   dźwięk: pole "audio" w scene/scene.json (np. "audio/lektor.mp3")
                        #   opcje: --fps=60 --scale=2 (2160×2700) --loops=2 --seconds=10
 npm run drive          # drive/index.html — lista plików z drive/ do pobrania (grafiki @2x i MP4 kopiuje z export/ sam)
 ```

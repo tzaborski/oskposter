@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trudne pytania na prawko: rondo bez A-7</title>
+<style>
+@font-face { font-family: "Inter Display"; src: url("../../../assets/fonts/InterDisplay-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter Display"; src: url("../../../assets/fonts/InterDisplay-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: Quicksand; src: url("Quicksand-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Quicksand; src: url("Quicksand-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: Quicksand; src: url("Quicksand-Bold.ttf"); font-weight: 700; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #f6f1fc; }
+#stage { position: absolute; left: 50%; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #f6f1fc;
+  transform-origin: 0 0; font-family: "Inter Display", system-ui, sans-serif; color: #17131f; -webkit-font-smoothing: antialiased; }
+.ellipse { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: #8560f6; filter: blur(80px); }
+
+/* ---------- Emblemat serii: „L” z dachu auta nauki jazdy ---------- */
+#badge { position: absolute; z-index: 20; left: 0; right: 0; top: 240px; margin: 0 auto; width: max-content; height: 136px; display: flex; align-items: center; gap: 22px;
+  padding: 12px 40px 12px 12px; border-radius: 32px; background: #fff; box-shadow: 0 18px 44px rgba(60,30,130,.2), 0 3px 8px rgba(60,30,130,.1);
+  font-weight: 700; font-size: 56px; line-height: 60px; letter-spacing: -.025em; white-space: nowrap; }
+#badge span { display: block; font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -.01em; color: #5a5462; }
+#badge i { width: 112px; height: 112px; border-radius: 22px; background: #0b5cab; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 88px; line-height: 1; letter-spacing: 0; }
+#stat { position: absolute; z-index: 21; left: 636px; top: 424px; padding: 14px 26px; border-radius: 20px; background: #ffd159; font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -.01em;
+  box-shadow: 0 14px 30px rgba(90,60,0,.22); }
+#stat b { font-size: 52px; display: block; letter-spacing: -.03em; line-height: 1; }
+
+/* ---------- Telefon (wymiary w pt aplikacji, zoom = px/pt) ---------- */
+#camera { position: absolute; inset: 0; transform-origin: 0 0; }
+#phone { position: absolute; left: 194px; top: 425px; width: 692px; height: 1549px; border-radius: 92px; background: #f4f4f4; box-shadow: 0 0 0 14px #111315, 0 50px 110px rgba(50,25,110,.35); overflow: hidden; }
+#app { zoom: 1.76; position: relative; width: 393.18px; height: 880px; font-family: Quicksand, sans-serif; color: #1a1d1f; background: #f4f4f4; overflow: hidden; }
+.status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px 28px 0 36px; font-weight: 700; font-size: 16px; }
+.nav { position: relative; height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-align: center; }
+.nav svg { width: 24px; height: 24px; display: block; }
+.nav b { display: block; font-size: 16px; line-height: 20px; }
+.nav span { display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+.counter { height: 44px; padding-top: 8px; text-align: center; font-weight: 600; font-size: 18px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.media { position: relative; height: 221px; background: #efefef; overflow: hidden; }
+.media video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.save { position: absolute; left: 6px; top: 6px; display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; background: rgba(99,102,241,.8); color: #e0e7ff; font-weight: 700; font-size: 14px; line-height: 20px; }
+.save svg { width: 20px; height: 20px; }
+.meta { margin: 14px 0 4px; display: flex; justify-content: center; gap: 24px; font-size: 12px; line-height: 16px; font-weight: 500; color: #6f767e; }
+.question { padding: 6px 10px 0; text-align: center; font-weight: 600; font-size: 20px; line-height: 24px; color: #1f2937; }
+.question span { border-radius: 5px; box-decoration-break: clone; }
+.answers { padding: 14px 8px 0; display: grid; gap: 10px; }
+.answer { border: 2px solid transparent; border-radius: 99px; padding: 2px; margin: 0 -4px; }
+.answer div { height: 48px; border-radius: 99px; background: #6366f1; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+#sheet { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(17,19,21,.12); padding: 22px 16px 0; }
+#sheet::before { content: ""; position: absolute; left: 50%; top: 8px; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: #d9dbde; }
+.verdict { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(131,191,110,.5); background: rgba(131,191,110,.1); color: #4f8f39; font-size: 15px; font-weight: 500; }
+.verdict svg { width: 24px; height: 24px; color: #83bf6e; }
+.verdict b { font-weight: 700; }
+#why { padding-top: 14px; font-size: 14px; line-height: 20px; font-weight: 500; }
+#why b { display: block; font-size: 18px; line-height: 28px; font-weight: 600; margin-bottom: 6px; }
+
+#touch { position: absolute; z-index: 3; width: 92px; height: 92px; border-radius: 50%; background: rgba(17,19,21,.28); border: 4px solid rgba(255,255,255,.85); }
+#ring { position: absolute; z-index: 3; width: 84px; height: 84px; border-radius: 50%; border: 7px solid #ffd159; box-shadow: 0 0 0 4px rgba(17,19,21,.35); }
+
+/* ---------- Odliczanie ---------- */
+#count { position: absolute; z-index: 10; left: 425px; top: 762px; width: 230px; height: 230px; border-radius: 50%; background: #fff; box-shadow: 0 18px 50px rgba(17,19,21,.4); display: grid; place-items: center; }
+#count svg { position: absolute; inset: 12px; width: 206px; height: 206px; transform: rotate(-90deg); }
+#count b { font-size: 138px; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Karty wyjaśnienia (strefa 1025–1370) ---------- */
+.card { position: absolute; z-index: 12; background: #fff; border-radius: 36px; box-shadow: 0 22px 54px rgba(40,20,90,.24), 0 3px 10px rgba(40,20,90,.1); }
+.sign { top: 1030px; width: 370px; height: 340px; text-align: center; padding-top: 216px; }
+.sign .pic { position: absolute; left: 50%; top: 28px; width: 176px; height: 176px; margin-left: -88px; display: grid; place-items: center; }
+.sign .pic img { width: 100%; display: block; }
+.sign b { display: block; font-size: 44px; line-height: 50px; letter-spacing: -.02em; }
+.sign span { display: block; font-size: 30px; line-height: 38px; font-weight: 600; color: #5a5462; }
+#signC { left: 155px; } #signA { left: 555px; }
+#cross { position: absolute; inset: -14px; width: 204px; height: 204px; }
+#missing { position: absolute; right: -20px; top: -24px; padding: 10px 22px; border-radius: 16px; background: #e23434; color: #fff; font-size: 34px; font-weight: 700; rotate: 6deg; }
+
+#rule { left: 140px; top: 1030px; width: 800px; height: 340px; overflow: hidden; }
+#rule svg { position: absolute; left: 0; top: 0; width: 400px; height: 340px; }
+.who { position: absolute; left: 432px; right: 24px; display: flex; gap: 18px; align-items: center; font-size: 32px; line-height: 36px; font-weight: 600; color: #5a5462; }
+.who i { flex: none; width: 34px; height: 54px; border-radius: 10px; }
+.who b { display: block; color: #17131f; font-size: 35px; line-height: 40px; white-space: nowrap; letter-spacing: -.02em; }
+
+.remember { left: 140px; width: 800px; height: 162px; display: flex; align-items: center; gap: 18px; padding: 0 32px; font-weight: 700; font-size: 40px; line-height: 46px; letter-spacing: -.02em; }
+.remember .set { flex: none; width: 280px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 44px; }
+.remember img { width: 112px; height: 112px; object-fit: contain; }
+
+/* ---------- Napisy ---------- */
+#caption { position: absolute; z-index: 15; left: 0; right: 0; top: 1404px; text-align: center; }
+#caption div { display: inline-block; padding: 16px 30px 18px; border-radius: 24px; background: #17131f; color: #fff; font-size: 46px; line-height: 56px; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
+
+/* ---------- Koniec ---------- */
+#end { position: absolute; z-index: 13; left: 0; right: 0; top: 560px; text-align: center; }
+#end img { width: 250px; height: 250px; border-radius: 58px; display: block; margin: 0 auto 54px; box-shadow: 0 30px 70px rgba(50,25,110,.3); }
+#end h2 { font-size: 96px; line-height: 102px; letter-spacing: -.035em; font-weight: 700; }
+#end p { margin-top: 34px; font-size: 46px; line-height: 58px; font-weight: 600; color: #5a5462; }
+
+#end .get { display: inline-block; margin-top: 56px; padding: 30px 56px 32px; border-radius: 99px; background: #6d47c7; color: #fff; font-size: 50px; line-height: 58px; font-weight: 700; letter-spacing: -.02em; box-shadow: 0 20px 44px rgba(80,45,170,.35); }
+
+/* ---------- Odtwarzacz (tylko podgląd sceny wprost w przeglądarce) ---------- */
+#player { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 56px; align-items: center; gap: 14px; padding: 0 18px; background: #17131f; color: #fff; font: 600 14px "Inter Display", system-ui; font-variant-numeric: tabular-nums; }
+#player button { font: inherit; color: #17131f; background: #fff; border: 0; border-radius: 99px; height: 34px; min-width: 88px; cursor: pointer; }
+#player button:focus-visible, #player input:focus-visible { outline: 3px solid #ffd159; outline-offset: 2px; }
+#player input { flex: 1; min-width: 0; accent-color: #ffd159; }
+body.player { background: #2a2730; } body.player #player { display: flex; }
+</style>
+
+<main id="stage">
+  <div class="ellipse" style="left:-420px;top:1180px;opacity:.22"></div>
+  <div class="ellipse" style="left:620px;top:260px;opacity:.28"></div>
+
+  <div id="camera">
+    <div id="phone"><div id="app">
+      <div class="status"><span>9:41</span>
+        <svg width="66" height="13" viewBox="0 0 66 13" fill="#1a1d1f"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><rect x="37.5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="#1a1d1f" opacity=".5"/><rect x="39.5" y="2.5" width="20" height="8" rx="2"/><rect x="63" y="4.5" width="2" height="4" rx="1" opacity=".5"/></svg>
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1d1f" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+        <div><b>Arcytrudne</b><span>Kategoria B · od najtrudniejszych</span></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 2.8c1-.1 2.200-.1 3.600-.1 7.600 0 9 1.500 9 9.200s-1.400 9.100-9 9.100-9-1.500-9-9.100c0-3.500.2-5.700 1.300-6.800M10.200 1 8.400 2.800l1.800 1.800"/></svg>
+      </div>
+      <div class="counter">Pytanie 28/44</div>
+      <div class="media"><video id="video" muted playsinline preload="auto"></video>
+        <div class="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.593 3.322c1.100.128 1.907 1.077 1.907 2.185V21L12 17.250 4.500 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>Zapisz</div>
+      </div>
+      <div class="meta"><span>Nr. <b>13576</b></span><span>Zakres <b>Podstawowy</b></span><span>Punkty <b>3</b></span></div>
+      <div class="question" id="question"></div>
+      <div class="answers"><div class="answer" id="yes"><div>Tak</div></div><div class="answer" id="no"><div>Nie</div></div></div>
+      <div id="sheet">
+        <div class="verdict"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm3 .071 4.243 4.243 7.070-7.071-1.413-1.415-5.657 5.657-2.829-2.828L6 12.071Z"/></svg><span>Twoja odpowiedź: <b>Nie</b></span></div>
+        <div id="why"><b>Wyjaśnienie</b>Na wjeździe widać znak ruchu okrężnego, ale nie widać znaku „ustąp pierwszeństwa”. Sam znak ronda nie oznacza, że pojazdy jadące po rondzie mają pierwszeństwo. W takiej sytuacji obowiązuje ogólna zasada pierwszeństwa z prawej strony, więc nie masz obowiązku ustępować pojazdowi nadjeżdżającemu z lewej strony.</div>
+      </div>
+    </div></div>
+    <div id="ring"></div>
+    <div id="touch"></div>
+  </div>
+
+  <div id="badge"><i>L</i><div><span>Egzamin kat. B</span>Arcytrudne pytania</div></div>
+  <div id="stat"><b>55%</b>błędnych odpowiedzi</div>
+
+  <div id="count"><svg viewBox="0 0 100 100" fill="none" stroke-width="7"><circle cx="50" cy="50" r="46" stroke="#ece8f5"/><circle id="arc" cx="50" cy="50" r="46" stroke="#6d47c7" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><b>3</b></div>
+
+  <div class="card sign" id="signC"><div class="pic"><img src="C-12.svg" alt=""></div><b>C-12</b><span>ruch okrężny</span></div>
+  <div class="card sign" id="signA"><div class="pic"><img src="A-7.svg" alt=""><svg id="cross" viewBox="0 0 100 100" fill="none" stroke="#e23434" stroke-width="10" stroke-linecap="round"><path pathLength="100" stroke-dasharray="100" d="M14 14 86 86"/><path pathLength="100" stroke-dasharray="100" d="M86 14 14 86"/></svg></div><b>A-7</b><span>ustąp pierwszeństwa</span><div id="missing">Brak!</div></div>
+
+  <div class="card" id="rule">
+    <svg viewBox="0 0 400 340">
+      <rect width="400" height="340" fill="#a9cf98"/>
+      <g fill="#555a63"><rect x="156" width="88" height="340"/><rect y="116" width="400" height="88"/><circle cx="200" cy="160" r="112"/></g>
+      <circle cx="200" cy="160" r="46" fill="#a9cf98" stroke="#e9ebee" stroke-width="5"/>
+      <g stroke="#fff" stroke-width="4" stroke-dasharray="14 11"><path d="M200 278v62M0 160h82M318 160h82M200 0v42"/></g>
+      <g id="carLeft"><rect x="-27" y="-16" width="54" height="32" rx="9" fill="#e2572b"/><rect x="5" y="-12" width="11" height="24" rx="3" fill="#2b2f36"/></g>
+      <g id="carMe"><rect x="-27" y="-16" width="54" height="32" rx="9" fill="#6d47c7" stroke="#fff" stroke-width="3"/><rect x="5" y="-12" width="11" height="24" rx="3" fill="#2b2f36"/></g>
+      <g id="stop"><rect x="-48" y="-21" width="96" height="42" rx="21" fill="#17131f"/><text y="8" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">czeka</text></g>
+    </svg>
+    <div class="who" style="top:34px"><i style="background:#e2572b"></i><div>Auto z lewej<b>ustępuje Tobie</b></div></div>
+    <div class="who" style="top:140px"><i style="background:#6d47c7"></i><div>Ty<b>wjeżdżasz</b></div></div>
+    <div class="who" style="top:246px"><i style="background:#c9c4d2"></i><div>Auto z prawej<b>ma pierwszeństwo</b></div></div>
+  </div>
+
+  <div class="card remember" style="top:1026px"><div class="set"><img src="C-12.svg" alt="">+<img src="A-7.svg" alt=""></div><div>Ustępujesz autom<br>na rondzie</div></div>
+  <div class="card remember" style="top:1208px"><div class="set"><img src="C-12.svg" alt=""></div><div>Ustępujesz autom<br>z prawej</div></div>
+
+  <div id="caption"><div></div></div>
+
+  <div id="end"><img src="oskapp.png" alt=""><h2>Udało Ci się?</h2><p>Napisz w komentarzu.<br>Więcej trudnych pytań w OSKApp.</p><div class="get">Pobierz na oskapp.pl</div></div>
+</main>
+
+<div id="player"><button type="button">Pauza</button><input type="range" min="0" step="0.01" value="0" aria-label="Czas rolki"><span></span></div>
+
+<script src="lektor.js"></script>
+<script src="audio/timings.js"></script>
+<script>
+// Cały obraz wynika z czasu t (s) i z osi w lektor.js — bez animacji CSS i timerów,
+// więc podgląd, przewijanie i późniejszy eksport pokazują dokładnie to samo.
+const { segments: S, duration: DURATION } = window.LEKTOR;
+for (const [id, s] of Object.entries(S)) s.end = s.start + (s.length ?? window.LEKTOR_AUDIO[id].duration);
+const $ = (s) => document.querySelector(s);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, start, dur) => clamp((t - start) / dur);
+const out = (p) => 1 - Math.pow(1 - p, 4);
+const inOut = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+// „pop”: lekkie przestrzelenie skali
+const back = (p) => 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2);
+
+// wejście (pop) w chwili a, wyjście w chwili b
+function pop(el, t, a, b = Infinity, { rot = 0, y = 60 } = {}) {
+  const i = prog(t, a, .5), o = prog(t, b, .25);
+  const visible = i > 0 && o < 1;
+  el.style.visibility = visible ? "visible" : "hidden";
+  if (!visible) return 0;
+  el.style.opacity = clamp(i * 4) * (1 - o);
+  el.style.transform = `translateY(${(1 - out(i)) * y - o * 30}px) scale(${lerp(.55, 1, back(i)) * (1 - .08 * o)}) rotate(${rot}deg)`;
+  return i;
+}
+
+// Czasy słów z nagrania. Napis bywa krótszy niż tekst czytany („C-12” → „ce dwanaście”):
+// takie słowo trwa, dopóki lektor nie dojdzie do następnego wspólnego.
+function wordTimes(id) {
+  const seg = S[id], spoken = window.LEKTOR_AUDIO[id].words, words = seg.text.split(" ");
+  let k = 0;
+  const starts = words.map((word, i) => {
+    const at = k++;
+    if (word !== spoken[at][0]) while (k < spoken.length && spoken[k][0] !== words[i + 1]) k++;
+    return spoken[at][1];
+  });
+  return words.map((word, i) => ({ word, from: seg.start + starts[i], to: i < words.length - 1 ? seg.start + starts[i + 1] : seg.end }));
+}
+
+const question = $("#question");
+const qWords = wordTimes("pytanie").map((w, i) => {
+  if (i) question.append(" ");
+  const el = document.createElement("span");
+  el.textContent = w.word;
+  question.append(el);
+  return { ...w, el };
+});
+
+// Napisy: krótkie porcje do ~34 znaków, dzielone też na końcu zdania.
+const captions = ["c12", "a7", "zasada", "zapamietaj"].flatMap((id) => {
+  const chunks = [[]];
+  for (const w of wordTimes(id)) {
+    const cur = chunks.at(-1);
+    const len = cur.reduce((n, x) => n + x.word.length + 1, 0);
+    if (cur.length && (len + w.word.length > 34 || /[.?,:]$/.test(cur.at(-1).word))) chunks.push([w]);
+    else cur.push(w);
+  }
+  return chunks.map((words, i) => ({ words, from: words[0].from, to: i < chunks.length - 1 ? chunks[i + 1][0].from : S[id].end + .25 }));
+});
+
+// ---------- Momenty ----------
+const word = (id, re) => wordTimes(id).find((w) => re.test(w.word)).from;
+const T = {
+  tap: word("odpowiedz", /^nie/) - .1, // odpowiedź odsłania się na słowie „nie”
+  explain: S.c12.start - .35,
+  rule: S.zasada.start - .1,
+  remember: S.zapamietaj.start - .1,
+  end: S.cta.start - .2,
+};
+const T_C12 = word("c12", /C-12/) - .15, T_A7 = word("a7", /A-7/) - .15;
+
+// Klip: gra od startu i staje tuż przed odliczaniem, na kadrze ze znakiem dobrze widocznym.
+const FREEZE = 6.4;
+const clipTime = (t) => prog(t, .3, S.odliczanie.start - .3) * FREEZE;
+
+// Serwer podglądu nie obsługuje Range, więc przez http wczytujemy plik w całości (blob da się przewijać).
+const seekable = async (file) => (location.protocol === "file:" ? file : URL.createObjectURL(await (await fetch(file)).blob()));
+const video = $("#video");
+const videoReady = (async () => {
+  video.src = await seekable("pytanie.mp4");
+  await new Promise((r, j) => { video.onloadeddata = r; video.onerror = () => j(Error("Nie wczytano pytanie.mp4")); });
+})();
+function seek(time) {
+  if (Math.abs(video.currentTime - time) < .015) return Promise.resolve();
+  return new Promise((r) => { video.addEventListener("seeked", r, { once: true }); video.currentTime = time; });
+}
+
+const els = Object.fromEntries(["camera", "phone", "sheet", "why", "yes", "no", "touch", "ring", "badge", "stat", "count", "arc", "signC", "signA", "missing", "rule", "carLeft", "carMe", "stop", "caption", "end"].map((id) => [id, document.getElementById(id)]));
+const chrome = document.querySelectorAll(".status, .nav, .counter"); // po najeździe chowa je emblemat
+const remember = document.querySelectorAll(".remember");
+const cross = document.querySelectorAll("#cross path");
+
+function draw(t) {
+  // Emblemat jest od pierwszej klatki (okładka), tylko lekko „siada”
+  els.badge.style.transform = `scale(${lerp(1.08, 1, out(prog(t, 0, .5)))})`;
+  pop(els.stat, t, .55, T.explain, { rot: 4 });
+
+  // Kamera: przy wyjaśnieniu najazd na klip, na końcu telefon zjeżdża w dół
+  const cam = inOut(prog(t, T.explain, .8)), leave = inOut(prog(t, T.end - .1, .7));
+  const k = lerp(1, 1.17, cam), mediaTop = lerp(682, 425, cam);
+  els.camera.style.transform = `translate(${540 - 540 * k}px, ${mediaTop - 682 * k + leave * 1900}px) scale(${k})`;
+
+  // Czytane słowo
+  for (const w of qWords) w.el.style.background = t >= w.from && t < w.to ? "#ffd159" : "";
+
+  // Odliczanie 3-2-1
+  const c = S.odliczanie, len = c.end - c.start, ct = clamp((t - c.start) / len) * 3;
+  if (pop(els.count, t, c.start - .12, c.end, { y: 0 })) {
+    const n = Math.min(2, Math.floor(ct)), f = ct - n;
+    const num = els.count.querySelector("b");
+    num.textContent = 3 - n;
+    num.style.transform = `scale(${lerp(1.45, 1, out(clamp(f * 3)))})`;
+    els.arc.style.strokeDashoffset = (ct / 3) * 100;
+  }
+
+  // Odpowiedź: dotknięcie „Nie”, obrys poprawnej, „Tak” przygaszone
+  const answered = t >= T.tap;
+  const tp = prog(t, T.tap - .3, .3), tq = prog(t, T.tap + .12, .25);
+  Object.assign(els.touch.style, { left: "494px", top: "1440px", opacity: tp * (1 - tq), transform: `scale(${lerp(1.5, 1, out(tp)) * (1 + .5 * tq)})` });
+  els.yes.style.opacity = lerp(1, .3, prog(t, T.tap, .25));
+  els.no.style.borderColor = answered ? "#26b194" : "transparent";
+  const press = Math.sin(Math.PI * prog(t, T.tap - .08, .4));
+  els.no.style.transform = `scale(${1 - .04 * press})`;
+  els.no.style.boxShadow = answered ? `0 0 0 ${lerp(0, 16, out(prog(t, T.tap, .6)))}px rgba(38,177,148,${.35 * (1 - prog(t, T.tap, .6))})` : "";
+
+  // Arkusz z wyjaśnieniem — jak w aplikacji: najpierw niski, potem do połowy ekranu
+  const s1 = out(prog(t, T.tap + .35, .55));
+  els.sheet.style.transform = `translateY(${lerp(lerp(900, 646, s1), 361, cam)}px)`;
+  els.why.style.opacity = 1 - cam;
+  for (const el of chrome) el.style.opacity = 1 - cam;
+
+  // Znak z klipu: obręcz na C-12, potem pop kart
+  const rp = prog(t, T_C12 - .55, .4), ro = prog(t, T.rule, .3);
+  const beat = 1 + .07 * Math.sin((t - T_C12) * 7);
+  Object.assign(els.ring.style, { left: `${194 + .89 * 692 - 42}px`, top: `${682 + .318 * 389 - 42}px`, opacity: rp * (1 - ro), transform: `scale(${lerp(2.2, 1, out(rp)) * beat})` });
+
+  pop(els.signC, t, T_C12, T.rule, { rot: -2 });
+  pop(els.signA, t, T_A7, T.rule, { rot: 2 });
+  cross.forEach((p, i) => { const q = out(prog(t, T_A7 + .6 + i * .16, .22)); p.style.strokeDashoffset = 100 * (1 - q); p.style.opacity = q ? 1 : 0; });
+  pop(els.missing, t, T_A7 + 1, T.rule, { y: 0 });
+
+  // Schemat ronda: auto z lewej hamuje przed wjazdem, Ty wjeżdżasz
+  pop(els.rule, t, T.rule + .15, T.remember);
+  const r0 = T.rule + .5;
+  els.carLeft.setAttribute("transform", `translate(${lerp(-40, 62, out(prog(t, r0, 1.5)))} 182)`);
+  // wjazd od dołu prawym pasem, potem po łuku w prawo dookoła wyspy
+  const m1 = out(prog(t, r0, 1.1)), m2 = inOut(prog(t, r0 + 2, 2.6));
+  let mx = 222, my = lerp(380, 300, m1), ma = -90;
+  if (m2 > 0) {
+    const leg = 66, arc = 78 * 1.15, total = leg + arc, d = m2 * total;
+    if (d <= leg) { const p = d / leg; mx = lerp(222, 239, p * p); my = 300 - d; ma = -90 + 45 * p * p; if (my < 232) my = 232; }
+    else { const a = (60 - ((d - leg) / 78) * 57.3) * Math.PI / 180; mx = 200 + 79 * Math.cos(a); my = 160 + 79 * Math.sin(a); ma = a * 180 / Math.PI - 90; }
+  }
+  els.carMe.setAttribute("transform", `translate(${mx} ${my}) rotate(${ma})`);
+  const st = back(prog(t, r0 + 1.4, .4));
+  els.stop.setAttribute("transform", `translate(62 232) scale(${prog(t, r0 + 1.4, .4) ? st : 0})`);
+
+  pop(remember[0], t, T.remember + .15, T.end);
+  pop(remember[1], t, T.remember + .6, T.end);
+
+  // Napisy
+  const cap = captions.find((x) => t >= x.from && t < x.to);
+  els.caption.style.visibility = cap ? "visible" : "hidden";
+  if (cap) {
+    const box = els.caption.firstElementChild;
+    box.replaceChildren(...cap.words.flatMap((w, i) => {
+      const el = document.createElement("span");
+      el.textContent = w.word;
+      if (t >= w.from && t < w.to) el.style.color = "#ffd159";
+      return i ? [" ", el] : [el];
+    }));
+    box.style.transform = `scale(${lerp(.92, 1, out(prog(t, cap.from, .18)))})`;
+  }
+
+  pop(els.end, t, T.end + .35, DURATION + 1);
+}
+
+// Eksport czeka na obietnicę: klatka klipu musi być gotowa, zanim zrobi zrzut.
+window.renderFrame = async (seconds) => {
+  const t = Math.max(0, Number(seconds) || 0);
+  draw(t);
+  await videoReady;
+  await seek(clipTime(t));
+};
+
+// ---------- Podgląd ----------
+const params = new URLSearchParams(location.search);
+const standalone = window === window.top && !params.has("render") && !params.has("bare");
+document.body.classList.toggle("player", standalone);
+function fit() {
+  const h = innerHeight - (standalone ? 56 : 0), k = Math.min(innerWidth / 1080, h / 1920);
+  $("#stage").style.transform = `scale(${k}) translateX(-50%)`;
+  $("#stage").style.top = `${(h - 1920 * k) / 2}px`;
+}
+addEventListener("resize", fit);
+fit();
+
+let now = Number(params.get("t")) || 0;
+let playing = !params.has("t") && !params.has("render");
+const [button, range, label] = $("#player").children;
+range.max = DURATION;
+
+// W podglądzie zegarem jest ścieżka lektora — obraz zawsze idzie równo z głosem.
+// W galerii (miniatura w iframe) scena gra bez dźwięku, z zegara przeglądarki.
+const audio = standalone ? new Audio() : null;
+const audioReady = audio && seekable("audio/lektor.mp3").then((src) => { audio.src = src; });
+let playId = 0; // wczytywanie trwa, a w tym czasie można przewinąć: liczy się tylko ostatnie wywołanie
+async function play() {
+  const id = ++playId;
+  playing = true;
+  if (audio) {
+    await audioReady;
+    if (!playing || id !== playId) return;
+    audio.currentTime = now;
+    // Przeglądarka blokuje dźwięk przed pierwszym kliknięciem: wtedy czekamy na „Odtwórz”
+    await audio.play().catch(() => { if (id === playId && audio.paused) playing = false; });
+  }
+  show();
+}
+function pause() { playing = false; audio?.pause(); show(); }
+const toggle = () => (playing ? pause() : play());
+function jump(t) { now = t; pause(); }
+
+let busy = false;
+async function show() {
+  range.value = now;
+  label.textContent = `${now.toFixed(1)} / ${DURATION.toFixed(1)} s`;
+  button.textContent = playing ? "Pauza" : "Odtwórz";
+  draw(now);
+  if (busy) return;
+  busy = true;
+  const at = now;
+  await videoReady;
+  await seek(clipTime(at));
+  busy = false;
+  if (!playing && now !== at) show();
+}
+button.addEventListener("click", toggle);
+range.addEventListener("input", () => jump(Number(range.value)));
+addEventListener("keydown", (e) => {
+  if (!standalone) return;
+  if (e.code === "Space" && e.target !== button) { e.preventDefault(); toggle(); }
+  if (e.target !== range && (e.key === "ArrowLeft" || e.key === "ArrowRight")) jump(clamp((now + (e.key === "ArrowLeft" ? -.5 : .5)) / DURATION) * DURATION);
+});
+let last = performance.now();
+function tick(ts) {
+  if (playing && !audio) { now = (now + Math.min(.1, (ts - last) / 1000)) % DURATION; show(); }
+  else if (playing && audio.ended) { now = 0; play(); }
+  else if (playing && !audio.paused) { now = audio.currentTime; show(); }
+  last = ts;
+  requestAnimationFrame(tick);
+}
+if (params.has("render")) renderFrame(now);
+else { show(); if (playing) play(); requestAnimationFrame(tick); }
+</script>
+</html>
