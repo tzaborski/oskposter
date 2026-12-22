@@ -1,0 +1,10 @@
+{
+  "title": "PKK obsłużysz nawet poza biurem",
+  "created": "2026-12-22T13:02:00Z",
+  "still": 0,
+  "headline": "PKK obsłużysz\n**nawet poza biurem**",
+  "subtitle": "W aplikacji OSKAdmin sprawdzisz dane kandydata,\npobierzesz profil, zwrócisz go lub zaktualizujesz.",
+  "caption": "Potrzebujesz sprawdzić PKK, a jesteś poza biurem? Otwórz kartę kursanta w aplikacji OSKAdmin i wybierz profil kandydata na kierowcę. Na telefonie sprawdzisz dane, pobierzesz profil do szkoły, zwrócisz go lub zaktualizujesz.\n\n#OSKAdmin #PKK #SzkołaJazdy",
+  "typography": { "headlineWeight": 600, "headlineSize": 70, "headlineLine": 76, "subtitleSize": 29, "subtitleLine": 38, "subtitleWidth": 916 },
+  "layers": [{ "type": "html", "file": "profile.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }]
+}
