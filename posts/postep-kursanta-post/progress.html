@@ -1,0 +1,243 @@
+<style>
+  /* Jasny wariant ekranu z rolki „Postęp kursanta”. */
+  @font-face { font-family: DM; font-weight: 500; src: url(../postep-kursanta/scene/references/fonts/DMSans-Medium.ttf); }
+  @font-face { font-family: DM; font-weight: 600; src: url(../postep-kursanta/scene/references/fonts/DMSans-SemiBold.ttf); }
+  @font-face { font-family: DM; font-weight: 700; src: url(../postep-kursanta/scene/references/fonts/DMSans-Bold.ttf); }
+
+  .progress-demo {
+    --green: #00a66a;
+    --purple: #8741de;
+    --secondary: #746589;
+    --cycle: 5s cubic-bezier(.22, 1, .36, 1) infinite;
+    font: 500 24px/1.35 DM, sans-serif;
+    color: #221932;
+  }
+  .phone {
+    position: absolute;
+    top: 423px;
+    left: 102px;
+    width: 635px;
+    height: 1346px;
+    border-radius: 100px;
+    border: 16px solid #0b0a0e;
+    box-shadow: 0 0 0 2px #686371, 0 0 0 5px #312c3c, 0 32px 80px #31146738, 0 8px 18px #30115b33;
+    transform: rotate(-5deg);
+    background: linear-gradient(155deg, #f3eaff 20%, #faf6ff 67%);
+    padding: 0 24px;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 52px;
+    height: 92px;
+    font: 700 25px var(--display);
+  }
+  .status::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 53px;
+    background: radial-gradient(circle at 85% 50%, #30304a, #10111b 5px, #050506 10px);
+    border-radius: 30px;
+  }
+  .student { position: relative; text-align: center; font-size: 27px; letter-spacing: -.5px; }
+  .student span { display: block; color: var(--secondary); font-size: 21px; }
+  .student svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    padding: 15px;
+    background: #ffffffc9;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px #4e256016;
+  }
+  .score {
+    margin: 20px 0 8px;
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    color: var(--secondary);
+    font-size: 23px;
+  }
+  .score b { font-size: 58px; color: #221932; letter-spacing: -2px; }
+  .counter { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: bottom; line-height: 1.2; }
+  .counter span { display: block; }
+  .bar { height: 18px; border-radius: 9px; background: #e0d5ef; }
+  .bar::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green);
+    width: calc(100% * 26 / 34);
+  }
+  .tabs {
+    display: flex;
+    margin-top: 30px;
+    padding: 6px;
+    border-radius: 40px;
+    background: #e7dcf6;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 54px;
+  }
+  .tabs span { flex: 1; }
+  .tabs span:first-child { background: white; border-radius: 32px; box-shadow: 0 2px 6px #36135514; }
+  .tabs small {
+    display: inline-block;
+    margin-left: 9px;
+    width: 28px;
+    border-radius: 50%;
+    line-height: 28px;
+    font-size: 17px;
+    background: var(--purple);
+    color: white;
+  }
+  .phone h2 {
+    margin: 29px 0 12px 8px;
+    text-transform: uppercase;
+    color: var(--secondary);
+    font-size: 18px;
+    letter-spacing: .9px;
+  }
+  .tasks { background: #ffffffdf; border: 1px solid #e6dcf3; border-radius: 36px; padding-left: 24px; }
+  .task { padding: 18px 0; font-weight: 600; }
+  .task + .task { border-top: 2px solid #eee6fa; }
+  .checks { display: flex; gap: 12px; margin-top: 12px; }
+  .checks i, .checks svg { display: block; width: 48px; height: 48px; border-radius: 50%; }
+  .checks i { position: relative; background: var(--green); }
+  .checks i::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 14px;
+    height: 7px;
+    border: solid white;
+    border-width: 0 0 4px 4px;
+    transform: rotate(-45deg);
+  }
+  .checks .next { position: relative; }
+  .next i { position: absolute; inset: 0; opacity: 0; }
+  .note {
+    position: absolute;
+    width: 426px;
+    background: #fff;
+    border-radius: 36px;
+    padding: 29px 32px 33px;
+    box-shadow: 0 24px 60px -8px #3b187738, 0 4px 12px #2b0d6412;
+    font-size: 30px;
+    letter-spacing: -.6px;
+  }
+  .note header { display: flex; gap: 17px; align-items: center; margin-bottom: 20px; font-size: 26px; }
+  .note small { display: block; font-size: 21px; color: var(--secondary); letter-spacing: 0; }
+  .initials {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    font-size: 24px;
+    background: linear-gradient(130deg, #7dceff, #2671fe 42%, #0a265b);
+  }
+  .joanna { top: 467px; left: 599px; transform: rotate(5deg); }
+  .marek { top: 900px; left: 548px; transform: rotate(-3deg); width: 460px; }
+  .marek .initials { background: linear-gradient(130deg, #3058cf, #2798ef 49%, #6df3f2); }
+
+  /* Jeden wpis na liście zmienia równocześnie licznik i pasek. */
+  @media (prefers-reduced-motion: no-preference) {
+    .next i { animation: tick var(--cycle); }
+    .next i::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 3px solid var(--green);
+      animation: ripple var(--cycle);
+    }
+    .counter span { animation: count var(--cycle); }
+    .bar::before { animation: fill var(--cycle); }
+  }
+  @keyframes tick {
+    0%, 28%, 94%, 100% { opacity: 0; transform: scale(.9); }
+    32% { opacity: 1; transform: scale(1.13); }
+    38%, 88% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes ripple {
+    0%, 29% { opacity: .8; transform: scale(1); }
+    44%, 100% { opacity: 0; transform: scale(2); }
+  }
+  @keyframes count {
+    0%, 29%, 95%, 100% { transform: translateY(0); }
+    37%, 88% { transform: translateY(-50%); }
+  }
+  @keyframes fill {
+    0%, 29%, 95%, 100% { width: calc(100% * 26 / 34); }
+    39%, 88% { width: calc(100% * 27 / 34); }
+  }
+</style>
+<div class="progress-demo">
+  <svg width="0" height="0" aria-hidden="true">
+    <symbol id="empty" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22.5" stroke="#b4a9c5" stroke-width="3" stroke-dasharray="8 6.14" fill="none"/>
+    </symbol>
+  </svg>
+  <section class="phone" aria-label="Lista kontrolna kursantki">
+    <div class="status" aria-hidden="true">13:35
+      <svg width="116" height="21" viewBox="0 0 78 14" fill="currentColor">
+        <rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
+        <rect x="10" y="3.5" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/>
+        <path d="M26 5.2a10.5 10.5 0 0 1 15 0M28.8 8.2a6.6 6.6 0 0 1 9.4 0" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M33.5 13.2l-2.4-2.5a3.4 3.4 0 0 1 4.8 0z"/>
+        <rect x="50" y=".6" width="24" height="12.8" rx="4"/><path d="M75.5 5q3 2 0 4z"/>
+      </svg>
+    </div>
+    <div class="student">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <b>Lena Kozłowska</b><span>Kategoria B</span>
+    </div>
+    <div class="score">
+      <b class="counter"><span>76%<br>79%</span></b>
+      <div><span class="counter"><span>26<br>27</span></span> z 34 ukończonych</div>
+    </div>
+    <div class="bar"></div>
+    <div class="tabs"><span>Lista</span><span>Komentarze<small>2</small></span></div>
+    <h2>Plac manewrowy</h2>
+    <div class="tasks">
+      <div class="task">Ruszanie i jazda po łuku
+        <div class="checks"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="task">Ruszanie na wzniesieniu
+        <div class="checks">
+          <i></i>
+          <span class="next"><svg><use href="#empty"/></svg><i></i></span>
+          <svg><use href="#empty"/></svg>
+        </div>
+      </div>
+    </div>
+    <h2>Parkowanie i zawracanie</h2>
+    <div class="tasks">
+      <div class="task">Parkowanie prostopadłe
+        <div class="checks"><i></i><i></i><i></i></div>
+      </div>
+      <div class="task">Parkowanie równoległe
+        <div class="checks"><i></i><i></i><svg><use href="#empty"/></svg></div>
+      </div>
+    </div>
+  </section>
+  <article class="note joanna">
+    <header><span class="initials">JB</span><div><b>Joanna Bielska</b><small>wczoraj, 16:05</small></div></header>
+    <p>Łuk już bez podpowiedzi. Świetny postęp!</p>
+  </article>
+  <article class="note marek">
+    <header><span class="initials">MA</span><div><b>Marek Adamczyk</b><small>dziś, 12:10</small></div></header>
+    <p>Na kolejnej jeździe poćwiczymy ruszanie na&nbsp;wzniesieniu.</p>
+  </article>
+</div>

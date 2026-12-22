@@ -1,0 +1,26 @@
+{
+  "title": "Życzenia świąteczne wyślesz jednym kliknięciem",
+  "created": "2026-12-22T12:44:39.322Z",
+  "still": 0,
+  "headline": "Życzenia świąteczne\n**wyślesz jednym kliknięciem**",
+  "subtitle": "Wyślij SMS lub e-mail z OSKAdmin do wszystkich\naktywnych kursantów naraz.",
+  "caption": "Chcesz złożyć kursantom życzenia od całej szkoły jazdy? W biurze OSKAdmin wybierz aktywnych kursantów, napisz życzenia i wyślij je SMS-em lub e-mailem. W ten sposób pominiesz osoby, które dawno skończyły kurs i nie mają już zajęć.\n\nPrzy wysyłce SMS-ów OSKAdmin uwzględnia osoby, które miały zajęcia w ostatnich 60 dniach, mają je w planie, niedawno zaczęły kurs lub uczestniczą w teorii.\n\nKorzystasz z własnego narzędzia do mailingu? Przefiltruj listę kontaktów i wyeksportuj ją do pliku CSV.\n\n#OSKAdmin #SzkołaJazdy #ŻyczeniaŚwiąteczne",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 66,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    {
+      "type": "html",
+      "file": "desktop.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
+    }
+  ]
+}

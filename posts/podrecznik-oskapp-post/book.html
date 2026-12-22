@@ -1,0 +1,246 @@
+<style>
+  @font-face { font-family: Quicksand; font-weight: 500; src: url(../trudne-pytania-rondo/scene/Quicksand-Medium.ttf); }
+  @font-face { font-family: Quicksand; font-weight: 600; src: url(../trudne-pytania-rondo/scene/Quicksand-SemiBold.ttf); }
+  @font-face { font-family: Quicksand; font-weight: 700; src: url(../trudne-pytania-rondo/scene/Quicksand-Bold.ttf); }
+
+  .book-demo {
+    color: #141417;
+    font: 500 21px/1.35 Quicksand, sans-serif;
+    --cycle: 7s ease-in-out infinite;
+  }
+  .phone {
+    position: absolute;
+    top: 393px;
+    left: 102px;
+    width: 611px;
+    height: 1300px;
+    border-radius: 97px;
+    border: 16px solid #0b0a0e;
+    box-shadow: 0 0 0 2px #686371, 0 0 0 5px #312c3c, 0 32px 80px #31146738, 0 8px 18px #30115b33;
+    transform: rotate(-5deg);
+    background: #f4f4f4;
+    overflow: hidden;
+    padding: 0 24px;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 42px;
+    height: 83px;
+    font: 700 25px var(--display);
+  }
+  .status::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 158px;
+    height: 47px;
+    background: radial-gradient(circle at 85% 50%, #30304a, #10111b 5px, #050506 10px);
+    border-radius: 30px;
+  }
+  .back, .intro-icon { display: grid; place-items: center; border-radius: 50%; }
+  .back { width: 61px; height: 61px; margin: 8px 0 24px; background: white; }
+  .book-name { font-size: 24px; font-weight: 600; color: #565b62; }
+  .category { font-size: 47px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.15; }
+  .reading, .intro, .part { border-radius: 35px; padding: 28px; }
+  .reading { margin: 32px 0 22px; background: #cabdff; }
+  .reading-row, .intro, .part { display: flex; align-items: center; gap: 20px; }
+  .reading-row { font-size: 20px; gap: 16px; }
+  .ring {
+    width: 108px;
+    height: 108px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 28px;
+    position: relative;
+  }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .book-demo b { display: block; font-size: 27px; margin-bottom: 4px; }
+  .resume {
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 25px;
+    border-radius: 36px;
+    background: #111315;
+    color: #fff;
+    padding: 18px 26px;
+  }
+  .intro, .part { background: white; border: 2px solid #efefef; }
+  .intro-icon { flex: 0 0 70px; height: 70px; background: #ffda9d; }
+  .intro-copy { max-width: 244px; color: #656b73; font-size: 20px; }
+  .intro-copy b { color: #111315; }
+  .parts-label { font-size: 30px; font-weight: 700; margin: 40px 0 19px; }
+  .part { color: #676a71; }
+  .part b { color: #141417; }
+  .example, .news {
+    position: absolute;
+    background: white;
+    box-shadow: 0 26px 65px #32156926, 0 5px 16px #30115b12;
+    border-radius: 39px;
+  }
+  .example {
+    left: 538px;
+    top: 505px;
+    width: 465px;
+    height: 402px;
+    transform: rotate(4deg);
+    animation: hover-example var(--cycle);
+  }
+  .page { position: absolute; inset: 23px; }
+  .page small {
+    display: block;
+    font: 600 18px/1.3 var(--display);
+    color: #7651c8;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin: 2px 6px 4px;
+  }
+  .page strong { display: block; font-size: 33px; margin: 0 6px 14px; letter-spacing: -1px; }
+  .junction, .supplies { position: relative; height: 269px; }
+  .junction { border-radius: 21px; overflow: hidden; }
+  .junction img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .junction .plain { animation: reveal-order var(--cycle); }
+  .priority { animation: show-priority var(--cycle); }
+  .kit { opacity: 0; animation: show-kit var(--cycle); }
+  .supplies { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .supplies div {
+    border-radius: 19px;
+    background: #f5f5f5;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    font-weight: 700;
+    font-size: 19px;
+    gap: 4px;
+  }
+  .supplies svg { width: 108px; stroke-linejoin: round; }
+  .news {
+    top: 998px;
+    left: 544px;
+    width: 456px;
+    padding: 32px;
+    transform: rotate(-3deg);
+    display: flex;
+    gap: 23px;
+    align-items: center;
+    font: 600 39px/1.08 var(--display);
+    letter-spacing: -.8px;
+  }
+  .news img { width: 96px; height: 96px; }
+  .news small { display: block; color: var(--accent); font-size: 26px; letter-spacing: 0; margin-bottom: 9px; }
+  @keyframes hover-example { 50% { transform: translateY(-13px) rotate(3deg); } }
+  @keyframes reveal-order { 0%, 19%, 65%, 100% { opacity: 1; } 25%, 60% { opacity: 0; } }
+  @keyframes show-priority {
+    0%, 46%, 100% { opacity: 1; transform: none; }
+    52%, 94% { opacity: 0; transform: translateY(-8px); }
+  }
+  @keyframes show-kit {
+    0%, 49%, 98%, 100% { opacity: 0; transform: translateY(8px); }
+    55%, 92% { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book-demo * { animation: none; }
+    .junction .plain { opacity: 0; }
+  }
+</style>
+
+<div class="book-demo">
+  <div class="phone">
+    <div class="status" aria-hidden="true">16:05
+      <svg width="116" height="21" viewBox="0 0 78 14" fill="currentColor">
+        <rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
+        <rect x="10" y="3.5" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/>
+        <path d="M26 5.2a10.5 10.5 0 0 1 15 0M28.8 8.2a6.6 6.6 0 0 1 9.4 0" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M33.5 13.2l-2.4-2.5a3.4 3.4 0 0 1 4.8 0z"/>
+        <rect x="50" y=".6" width="24" height="12.8" rx="4"/><path d="M75.5 5q3 2 0 4z"/>
+      </svg>
+    </div>
+    <div class="back">
+      <svg width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </div>
+    <div class="book-name">Mini podręcznik dla kursanta</div>
+    <div class="category">Kategoria B</div>
+    <div class="reading">
+      <div class="reading-row">
+        <div class="ring">
+          <svg viewBox="0 0 100 100" fill="none" stroke-width="9" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" stroke="#11131524"/>
+            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-linecap="round" pathLength="100" stroke-dasharray="24 76"/>
+          </svg>
+          24%
+        </div>
+        <div><b>Twoje postępy</b>Przeczytane sekcje: 12/51<br>Zaliczone pytania: 2/10</div>
+      </div>
+      <span class="resume">Kontynuuj: Część III</span>
+    </div>
+    <div class="intro">
+      <div class="intro-icon">
+        <svg width="37" height="37" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" aria-hidden="true">
+          <path d="M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-13 3l-3.5-6a1.6 1.6 0 0 1 2.5-2L7 12v2q2-2 4-2"/>
+        </svg>
+      </div>
+      <div class="intro-copy"><b>Wstęp</b>Jak korzystać z podręcznika i jak zdobyć prawo jazdy krok po kroku</div>
+    </div>
+    <div class="parts-label">Części podręcznika</div>
+    <div class="part">Część I<b>Podstawowe pojęcia</b></div>
+  </div>
+
+  <div class="example">
+    <div class="page priority">
+      <small>Skrzyżowanie równorzędne</small>
+      <strong>Kto jedzie pierwszy?</strong>
+      <div class="junction">
+        <img src="prio-equal-day.jpg" alt="Kolejność przejazdu samochodów na skrzyżowaniu równorzędnym">
+        <img class="plain" src="prio-equal-plain-day.jpg" alt="">
+      </div>
+    </div>
+    <!-- Fragment FirstAidKitDiagram z OSKApp, w jasnym motywie. -->
+    <div class="page kit">
+      <small>Pierwsza pomoc</small>
+      <strong>Co mieć w apteczce?</strong>
+      <div class="supplies">
+        <div>
+          <svg viewBox="0 0 64 44" fill="#fff" stroke="#6f767e" stroke-width="1.8" aria-hidden="true">
+            <rect x="22" y="5" width="28" height="28" rx="3"/>
+            <rect x="14" y="11" width="28" height="28" rx="3"/>
+            <path d="M28 18.5V31.5M21.5 25H34.5" stroke="#2a85ff" stroke-width="5"/>
+          </svg>
+          Jałowe opatrunki
+        </div>
+        <div>
+          <svg viewBox="0 0 64 44" fill="#fff" stroke="#6f767e" stroke-width="1.8" aria-hidden="true">
+            <path d="M24 7H40C46 7 49 14 49 22C49 30 46 37 40 37H24Z"/>
+            <path d="M38 37H58V31H46.5"/>
+            <ellipse cx="24" cy="22" rx="9" ry="15"/>
+            <path d="M24 14C28.5 14 29.5 30 24 30C19.5 30 19.5 18.5 23.5 18.5C26 18.5 26 26 24 26" stroke="#2a85ff" fill="none"/>
+          </svg>
+          Bandaże
+        </div>
+        <div>
+          <svg viewBox="0 0 64 44" aria-hidden="true">
+            <path d="M13 5H51V25L37 39H13Z" fill="#ffd159" stroke="#ffd159" stroke-width="2"/>
+            <path d="M20 5L25 14L18 22L26 30L22 39M36 5L33 13L42 19L36 24M25 14L33 13M26 30L33 27" stroke="#fff" stroke-width="1.4" fill="none"/>
+            <path d="M51 25L37 39L38.5 27Z" fill="#fff" stroke="#6f767e" stroke-width="1.8"/>
+          </svg>
+          Koc termiczny
+        </div>
+        <div>
+          <svg viewBox="0 0 64 44" stroke="#2a85ff" stroke-width="4" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M27 25L55 10M27 19L55 34" stroke="#6f767e" stroke-width="5"/>
+            <circle cx="34" cy="22" r="1.6" fill="white" stroke="none"/>
+            <path d="M27 25L22 28M27 19L22 16" stroke-width="5"/>
+            <ellipse cx="16" cy="12" rx="7" ry="6"/><ellipse cx="16" cy="32" rx="7" ry="6"/>
+          </svg>
+          Nożyczki
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="news">
+    <img src="oskapp-icon-128.png" alt="OSKApp">
+    <div><small>Po Nowym Roku</small>Podręczniki<br>na Kat. A i C</div>
+  </div>
+</div>

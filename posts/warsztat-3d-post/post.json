@@ -1,0 +1,26 @@
+{
+  "title": "Bezpłatne narzędzia 3D dla wykładowców",
+  "created": "2026-12-22T12:44:39.322Z",
+  "still": 0,
+  "headline": "Bezpłatne narzędzia 3D\n**dla wykładowców**",
+  "subtitle": "Wybierz gotową sytuację drogową lub stwórz własną.\nPokaż ją kursantom na dużym ekranie podczas wykładu.",
+  "caption": "Kto ma pierwszeństwo na rondzie? W Warsztacie OSKAdmin wybierz jedną z ponad 60 gotowych scen 3D, zmień oznakowanie i omów z grupą, jak zmienia się kolejność przejazdu.\n\nW edytorze ustawisz też pogodę i porę dnia. Tryb prezentacji pozwoli Ci pokazać scenę na rzutniku.\n\nSzkoły jazdy i instruktorzy z aktywnymi uprawnieniami mogą korzystać z Warsztatu bezpłatnie. Podaj adres e-mail na oskapp.pl/edytor-sytuacji-drogowych-3d. Po weryfikacji otrzymasz link do narzędzi.\n\n#OSKAdmin #Wykłady #SzkołaJazdy #NaukaJazdy",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    {
+      "type": "html",
+      "file": "desktop.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
+    }
+  ]
+}

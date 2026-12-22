@@ -1,0 +1,26 @@
+{
+  "title": "OSKApp w przeglądarce na komputerze",
+  "created": "2026-12-22T12:44:39.321Z",
+  "still": 0,
+  "headline": "OSKApp w przeglądarce\n**na komputerze**",
+  "subtitle": "Ucz się na oskapp.pl i wracaj do nauki na telefonie.\nTwoje postępy synchronizują się automatycznie.",
+  "caption": "Wolisz rozwiązywać testy na większym ekranie? Wejdź na oskapp.pl i zaloguj się numerem telefonu i hasłem z aplikacji. Odpowiedzi, błędy i przeczytane rozdziały synchronizują się z telefonem.\n\nPakiet Nauka+ kupisz też na stronie. Wejdź na oskapp.pl/kup i zapłać BLIK-iem.\n\n#OSKApp #PrawoJazdy #NaukaJazdy",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    {
+      "type": "html",
+      "file": "desktop.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
+    }
+  ]
+}

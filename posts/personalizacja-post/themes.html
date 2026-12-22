@@ -1,0 +1,139 @@
+<style>
+  @font-face { font-family: DM; font-weight: 600; src: url(../personalizacja/scene/references/assets/DMSans-SemiBold.ttf); }
+
+  .themes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 100%;
+    font: 600 32px/1.2 var(--display);
+    letter-spacing: -.02em;
+  }
+  .themes figure {
+    position: relative;
+    width: 308px;
+    text-align: center;
+  }
+  .themes .indygo {
+    --accent-dot: #5e6ad2;
+    --light-card: #fff;
+    --dark-card: #0f1011;
+    --angle: -5deg;
+  }
+  .themes .default {
+    --accent-dot: #2a85ff;
+    --light-card: #fdfdfd;
+    --dark-card: #111315;
+    --angle: 0deg;
+    z-index: 1;
+  }
+  .themes .lavender {
+    --accent-dot: #9146da;
+    --light-card: #fefbff;
+    --dark-card: #1f122e;
+    --angle: 5deg;
+  }
+  .device {
+    position: absolute;
+    bottom: 112px;
+    left: 50%;
+    transform: translateX(-50%) rotate(var(--angle));
+    width: 316px;
+    border: 10px solid #0b0a0e;
+    border-radius: 56px;
+    background: #0b0a0e;
+    box-shadow: 0 0 0 1px #808089, 0 0 0 3px #312c3c, 0 25px 48px -6px #37196742, 0 8px 18px #30115b2b;
+  }
+  .default .device { width: 380px; bottom: 86px; border-width: 11px; border-radius: 65px; }
+  .screen {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 402 / 874;
+    border-radius: 46px;
+    overflow: hidden;
+  }
+  .default .screen { border-radius: 54px; }
+  .screen img { display: block; width: 100%; height: 100%; }
+  .screen::after {
+    content: "";
+    position: absolute;
+    top: 1.5%;
+    left: 35%;
+    width: 30%;
+    height: 4.1%;
+    border-radius: 40px;
+    background: radial-gradient(circle at 85% 50%, #30304a, #10111b 3px, #050506 6px);
+  }
+  /* Te same dane przykładowe co w poście o postępach kursanta. */
+  .screen .instructor {
+    position: absolute;
+    top: 63.84%;
+    left: 18.66%;
+    padding-left: .25cqw;
+    width: 45%;
+    text-align: left;
+    letter-spacing: 0;
+    font: 600 3.98cqw/5.97cqw DM, sans-serif;
+    background: var(--light-card);
+    color: #141417;
+  }
+  .night { position: absolute; inset: 0; clip-path: circle(0% at 50% 0); }
+  .night .instructor { background: var(--dark-card); color: #f7f7fa; }
+  .themes figcaption { display: flex; align-items: center; justify-content: center; gap: 13px; }
+  .themes figcaption::before {
+    content: "";
+    width: 25px;
+    height: 25px;
+    background: var(--accent-dot);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #ffffffdf, 0 3px 12px #3719672b;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .night { animation: theme-change 7s cubic-bezier(.58, 0, .28, 1) infinite; }
+  }
+  @keyframes theme-change {
+    0%, 28%, 90%, 100% { clip-path: circle(0% at 50% 0); }
+    41%, 77% { clip-path: circle(135% at 50% 0); }
+  }
+</style>
+<div class="themes">
+  <figure class="indygo">
+    <div class="device">
+      <div class="screen">
+        <img src="../personalizacja/scene/references/indygo-light.png" alt="Jasny motyw Indygo">
+        <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        <div class="night">
+          <img src="../personalizacja/scene/references/indygo-dark.png" alt="Ciemny motyw Indygo">
+          <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>Indygo</figcaption>
+  </figure>
+  <figure class="default">
+    <div class="device">
+      <div class="screen">
+        <img src="../personalizacja/scene/references/domyslny-light.png" alt="Jasny motyw domyślny">
+        <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        <div class="night">
+          <img src="../personalizacja/scene/references/domyslny-dark.png" alt="Ciemny motyw domyślny">
+          <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>Domyślny</figcaption>
+  </figure>
+  <figure class="lavender">
+    <div class="device">
+      <div class="screen">
+        <img src="../personalizacja/scene/references/lawenda-light.png" alt="Jasny motyw Lawenda">
+        <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        <div class="night">
+          <img src="../personalizacja/scene/references/lawenda-dark.png" alt="Ciemny motyw Lawenda">
+          <span class="instructor" aria-hidden="true">Joanna Bielska</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>Lawenda</figcaption>
+  </figure>
+</div>

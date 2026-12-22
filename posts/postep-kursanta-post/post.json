@@ -1,0 +1,19 @@
+{
+  "title": "Postępy kursanta w aplikacji instruktora",
+  "created": "2026-12-22T11:52:00Z",
+  "still": 0,
+  "headline": "Postępy kursanta\n**w aplikacji instruktora**",
+  "subtitle": "Na liście kontrolnej oznaczysz wykonane manewry i postęp.\nW komentarzu zapiszesz, co warto zapamiętać\nprzed kolejnymi zajęciami.",
+  "caption": "Jazda po łuku już bez podpowiedzi. Nad ruszaniem na wzniesieniu trzeba jeszcze popracować.\n\nPo jeździe zaznacz wykonane manewry na liście kontrolnej w OSKAdmin. Dodaj krótki komentarz, żeby kolejny instruktor wiedział, od czego zacząć.\n\n#OSKAdmin #szkołajazdy #instruktor",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    { "type": "html", "file": "progress.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }
+  ]
+}

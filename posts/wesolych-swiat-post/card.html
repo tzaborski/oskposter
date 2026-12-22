@@ -1,0 +1,80 @@
+<style>
+  .post { background: #0f3d2e; color: white; }
+  .post__header { left: 0; width: 100%; top: 533px; text-align: center; }
+  .post__headline { color: white; letter-spacing: -.045em; }
+  .post__subtitle { margin-inline: auto; font-family: var(--display); font-weight: 400; color: #f0f7f2; }
+  .post .layer > svg.tree { height: 390px; position: absolute; width: 740px; left: 170px; top: 136px; }
+  .brand { display: flex; position: absolute; top: 65px; width: 100%; justify-content: center; gap: 12px; align-items: center; font: 600 37px var(--display); letter-spacing: -1.2px; }
+  .brand img { width: 52px; border-radius: 14px; background: #1d5fc4; }
+  .signature { position: absolute; width: 100%; bottom: 94px; text-align: center; font: 400 35px/1.35 var(--display); color: #c4d6cc; }
+  .signature strong { display: block; color: white; font-weight: 600; margin-top: 21px; }
+  .signature::before { content: ""; display: block; margin: 0 auto 37px; width: 82px; height: 5px; background: #d5ff5f; border-radius: 5px; }
+</style>
+<div class="brand"><img src="logo.png" alt="">OSKAdmin</div>
+<svg class="tree" viewBox="0 0 740 390" aria-hidden="true">
+  <defs>
+    <path id="spark" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+    <g id="cluster">
+      <use href="#spark" transform="translate(152 134) scale(.93)"/>
+      <use href="#spark" transform="translate(68 242) scale(.55)"/>
+      <use href="#spark" transform="translate(246 68) scale(.44)"/>
+      <circle cx="87" cy="94" r="4"/><circle cx="207" cy="193" r="5"/>
+      <circle cx="113" cy="304" r="4"/><circle cx="270" cy="343" r="3"/>
+    </g>
+  </defs>
+  <g fill="#d5ff5f">
+    <use href="#spark" transform="translate(370 52) scale(1.6)"/>
+    <rect x="342" y="106" width="56" height="28" rx="14"/>
+    <rect x="310" y="150" width="120" height="28" rx="14"/>
+    <rect x="278" y="194" width="184" height="28" rx="14"/>
+    <rect x="246" y="238" width="248" height="28" rx="14"/>
+    <rect x="214" y="282" width="312" height="28" rx="14"/>
+  </g>
+  <g fill="white">
+    <rect x="356" y="326" width="28" height="39" rx="14"/>
+    <use href="#cluster"/><use href="#cluster" transform="translate(740 14) scale(-1 1)"/>
+  </g>
+</svg>
+<div class="signature">Dziękujemy za zaufanie i współpracę w mijającym roku.<strong>Zespół OSKAdmin</strong></div>
+<style>
+  .snowfall {
+    position: absolute;
+    inset: -285px 0;
+    pointer-events: none;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black, #0003 22%, #0002 50%, #0003 78%, black);
+  }
+  .snowfall i {
+    position: absolute;
+    inset: -640px -80px 0;
+    background-image: url(snow.svg);
+    animation: drift 8s linear infinite;
+    opacity: .65;
+  }
+  .snowfall i:nth-child(2) {
+    background-size: 360px 320px;
+    background-position: 70px 115px;
+    animation-name: flurry;
+    opacity: .52;
+  }
+  .snowfall i:last-child {
+    background-position: 386px 237px;
+    opacity: .44;
+    filter: blur(1.7px);
+    animation-delay: -3s;
+  }
+  @keyframes drift {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(24px,160px); }
+    50% { transform: translate(0,320px); }
+    75% { transform: translate(-24px,480px); }
+    100% { transform: translate(0,640px); }
+  }
+  @keyframes flurry {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-32px,160px); }
+    100% { transform: translate(0,320px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .snowfall i { animation: none; } }
+</style>
+<div class="snowfall" aria-hidden="true"><i></i><i></i><i></i></div>

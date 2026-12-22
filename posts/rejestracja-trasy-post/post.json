@@ -1,0 +1,19 @@
+{
+  "title": "Rejestracja trasy GPS jako opcja dodatkowa",
+  "created": "2026-12-22T12:14:00Z",
+  "still": 0,
+  "headline": "Rejestracja trasy GPS\n**jako opcja dodatkowa**",
+  "subtitle": "W ramach pilotażu zapiszesz trasę jazdy za pomocą\ntelefonu lub lokalizatora w samochodzie.",
+  "caption": "Którędy jechaliście na ostatnich zajęciach? Otwórz zapisaną trasę, żeby zobaczyć przejazd na mapie, sprawdzić dystans i godziny jazdy.\n\nW ramach pilotażu możesz rejestrować trasę telefonem lub skorzystać z integracji z lokalizatorem GPS w samochodzie.\n\n#OSKAdmin #szkołajazdy #instruktor #GPS",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    { "type": "html", "file": "route.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }
+  ]
+}

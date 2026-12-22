@@ -1,0 +1,84 @@
+<link rel="stylesheet" href="../../templates/post-laptop.css">
+<style>
+  .santa-hat {
+    position: absolute;
+    z-index: 2;
+    right: -66px;
+    top: -137px;
+    width: 252px;
+    filter: drop-shadow(0 8px 7px #310e3838);
+  }
+  .office { background: #f5f6f9; padding: 22px; height: 493px; }
+  .office-nav { display: flex; align-items: center; gap: 29px; color: #70747d; margin: 0 7px 19px; }
+  .office-nav strong { font-size: 26px; letter-spacing: -1px; color: #181820; margin-right: auto; }
+  .office-nav b { color: #2568dd; }
+  .composer { display: grid; grid-template-columns: 61% 39%; height: 395px; background: white; border-radius: 21px; overflow: hidden; }
+  .message-form { padding: 22px 24px; }
+  .message-form strong { font-size: 26px; }
+  .audience { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 13px; }
+  .mode { background: #f0f2f5; color: #646872; padding: 8px 4px 8px 15px; border-radius: 10px; font-size: 16px; }
+  .mode b { color: #181820; padding: 5px 12px; background: white; border-radius: 7px; margin-left: 11px; box-shadow: 0 2px 6px #0001; }
+  .field { padding: 12px; border: 2px solid #eceef1; border-radius: 11px; margin: 9px 0 17px; }
+  .field span { background: #edf4ff; color: #2256b2; border-radius: 6px; padding: 4px 9px; }
+  .send { background: #287cff; color: white; font-weight: 600; padding: 10px 24px; border-radius: 26px; display: inline-block; }
+  .preview { margin: 30px 21px 0 0; border-radius: 42px 42px 0 0; border: 8px solid #21232a; border-bottom: none; text-align: center; background: #f8f9fb; }
+  .preview::before { content: ""; display: block; width: 78px; height: 21px; border-radius: 13px; margin: 10px auto 28px; background: #191a20; }
+  .avatar { margin: 0 auto 6px; background: #d7cbff; color: #5e37c1; width: 54px; line-height: 54px; font-size: 22px; font-weight: 700; border-radius: 50%; }
+  .bubble { text-align: left; margin: 25px 26px 0 14px; padding: 16px; border-radius: 22px 22px 22px 4px; background: #e6e8ed; }
+  .feature span { background: #e3f7ed; color: #13744b; font-size: 30px; padding: 24px 16px; border-radius: 20px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bubble { animation: incoming 5s ease infinite; transform-origin: bottom left; }
+    @keyframes incoming { 0%, 74%, 100% { opacity: 1; transform: none; } 82%, 88% { opacity: 0; transform: translateY(10px) scale(.93); } }
+  }
+</style>
+<div class="laptop">
+  <svg class="santa-hat" viewBox="0 0 260 204" aria-hidden="true">
+    <defs>
+      <linearGradient id="velvet" x1="0" x2=".85" y1="0" y2=".6">
+        <stop stop-color="#ff8980"/><stop offset=".44" stop-color="#f63540"/>
+        <stop offset=".77" stop-color="#d90f2e"/><stop offset="1" stop-color="#930822"/>
+      </linearGradient>
+      <linearGradient id="trim" x1=".5" y1="0" x2=".5" y2="1">
+        <stop stop-color="#fff"/><stop offset=".56" stop-color="#fffcfc"/><stop offset="1" stop-color="#dbd6e5"/>
+      </linearGradient>
+      <radialGradient id="pom" cx=".35" cy=".28" r=".7">
+        <stop stop-color="white"/><stop offset=".6" stop-color="#fffbfb"/><stop offset="1" stop-color="#ddd5e5"/>
+      </radialGradient>
+    </defs>
+    <path d="M22 124Q66 40 122 22C175 4 216 32 228 105L207 113Q191 83 172 76L183 169Z" fill="url(#velvet)"/>
+    <path d="M180 154Q147 102 172 54Q165 84 207 113L197 103Q172 82 180 154" fill="#910521" opacity=".65"/>
+    <path d="M48 94Q89 26 156 26Q103 35 48 94" fill="#ffb5a3" opacity=".48"/>
+    <g transform="rotate(18 100 142)">
+      <path d="M7 138Q5 117 21 117Q33 111 49 114Q72 109 89 112Q106 108 129 112Q146 109 168 115Q191 111 194 134Q201 157 185 166Q181 172 162 169Q144 172 129 167Q101 170 82 167Q59 171 43 168Q14 176 9 156Q3 148 7 138Z" fill="url(#trim)"/>
+    </g>
+    <path d="M192 116Q186 102 201 95Q207 82 223 87Q238 83 244 98Q258 105 251 120Q252 136 235 139Q224 151 210 141Q193 142 193 129Q185 124 192 116" fill="url(#pom)"/>
+  </svg>
+  <div class="lid">
+    <div class="screen">
+      <div class="address"><span>OSKAdmin · Biuro</span></div>
+      <div class="office">
+        <div class="office-nav"><strong>Wiadomości</strong>Rozmowy <b>Wysyłki SMS</b></div>
+        <div class="composer">
+          <div class="message-form">
+            <strong>Życzenia świąteczne</strong>
+            <div class="audience"><b>Odbiorcy</b><div class="mode">Ręcznie <b>Aktywni kursanci</b></div></div>
+            <div class="field"><span>86 kursantów</span></div>
+            <b>Treść wiadomości</b>
+            <div class="field">Wesołych Świąt, spokojnych podróży i szerokiej drogi w nowym roku!</div>
+            <div class="send">Wyślij SMS</div>
+          </div>
+          <div class="preview">
+            <div class="avatar">OSK</div>
+            <b>Szkoła jazdy</b>
+            <div class="bubble">Wesołych Świąt, spokojnych podróży i szerokiej drogi w nowym roku!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="base"></div>
+</div>
+<div class="feature">
+  <span>CSV</span>
+  <div><small>Listy mailingowe</small>Filtruj i eksportuj kontakty</div>
+</div>

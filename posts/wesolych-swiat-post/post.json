@@ -1,0 +1,11 @@
+{
+  "title": "Wesołych Świąt od zespołu OSKAdmin",
+  "created": "2026-12-22T12:52:00Z",
+  "still": 0,
+  "ellipses": [],
+  "headline": "Wesołych Świąt!",
+  "subtitle": "Życzymy Wam zdrowia, spokoju i czasu z bliskimi.\n\nA w nowym roku pełnych grup, egzaminów\nzdanych za pierwszym razem i wielu\nbezpiecznych kilometrów.",
+  "caption": "Wesołych Świąt! 🎄\n\nWszystkim, którzy prowadzą szkoły jazdy, uczą kursantów i dbają o codzienną pracę biura, życzymy zdrowia, spokoju i czasu z bliskimi.\n\nA w nowym roku pełnych grup, egzaminów zdanych za pierwszym razem i wielu bezpiecznych kilometrów.\n\nDziękujemy za zaufanie i współpracę w mijającym roku.\nZespół OSKAdmin",
+  "typography": { "headlineSize": 110, "headlineLine": 126, "headlineWeight": 600, "subtitleSize": 40, "subtitleLine": 52, "subtitleWidth": 960, "subtitleGap": 40 },
+  "layers": [{ "type": "html", "file": "card.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }]
+}

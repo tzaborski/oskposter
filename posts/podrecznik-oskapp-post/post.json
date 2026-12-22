@@ -1,0 +1,19 @@
+{
+  "title": "Aktualizacja podręcznika Kat. B w OSKApp",
+  "created": "2026-12-22T12:40:00Z",
+  "still": 0,
+  "headline": "Aktualizujemy podręcznik\n**Kat. B w OSKApp**",
+  "subtitle": "Uwzględniliśmy zmiany w przepisach z ostatnich miesięcy.\nOdświeżyliśmy też infografiki i pytania kontrolne.",
+  "caption": "Przygotowujesz się do egzaminu na Kat. B? W najbliższej aktualizacji OSKApp znajdziesz poprawki w ośmiu częściach podręcznika. Uwzględniliśmy zmiany w przepisach z ostatnich miesięcy i dostosowaliśmy do nich pytania kontrolne.\n\nOdświeżyliśmy też infografiki o punktach karnych, okresie próbnym i pierwszej pomocy. Na ilustracjach zobaczysz m.in., co warto mieć w samochodowej apteczce.\n\nPo Nowym Roku planujemy dodać podręczniki na Kat. A i C.\n\nPełny podręcznik Kat. B znajdziesz w pakiecie Nauka+ w aplikacji i na oskapp.pl.\n\n#OSKApp #PrawoJazdy #KategoriaB #NaukaJazdy",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    { "type": "html", "file": "book.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }
+  ]
+}

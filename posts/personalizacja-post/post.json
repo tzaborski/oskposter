@@ -1,0 +1,19 @@
+{
+  "title": "Wygląd aplikacji po Twojemu",
+  "created": "2026-12-22T12:18:00Z",
+  "still": 0,
+  "headline": "Wygląd aplikacji\n**po Twojemu**",
+  "subtitle": "Wybierz jeden z trzech stylów kolorystycznych.\nKażdy z nich ma jasny i ciemny motyw.",
+  "caption": "Indygo, Domyślny czy Lawenda? Wybierz styl aplikacji, który najbardziej Ci odpowiada. Każdy z nich możesz ustawić w jasnym lub ciemnym motywie.\n\n#OSKAdmin #szkołajazdy #instruktor",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    { "type": "html", "file": "themes.html", "x": 78, "y": 350, "w": 924, "h": 909 }
+  ]
+}

@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="../../templates/post-laptop.css">
+<style>
+  .studio { height: 493px; position: relative; overflow: hidden; }
+  .studio img { position: absolute; width: 100%; display: block; }
+  .studio .editor { bottom: 0; height: 112%; }
+  .library { top: 0; opacity: 0; }
+  .feature svg { background: #ede6ff; color: var(--accent); padding: 18px; border-radius: 22px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .library { animation: library-preview 8s ease-in-out infinite; }
+    @keyframes library-preview { 0%, 42%, 98%, 100% { opacity: 0; } 49%, 91% { opacity: 1; } }
+  }
+</style>
+<div class="laptop">
+  <div class="lid">
+    <div class="screen">
+      <div class="address"><span>oskapp.pl</span></div>
+      <div class="studio">
+        <img class="editor" src="latarnie-okno.webp" alt="Warsztat OSKAdmin z edytorem nocnej sceny drogowej">
+        <img class="library" src="screenshot.webp" alt="Biblioteka sytuacji drogowych do wykorzystania na wykładzie">
+      </div>
+    </div>
+  </div>
+  <div class="base"></div>
+</div>
+<div class="feature">
+  <svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+  </svg>
+  <div><small>Warsztat OSKAdmin</small>Ponad 60 gotowych scen 3D</div>
+</div>

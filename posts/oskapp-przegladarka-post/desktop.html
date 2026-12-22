@@ -1,0 +1,46 @@
+<link rel="stylesheet" href="../../templates/post-laptop.css">
+<style>
+  .portal-nav { display: flex; align-items: center; gap: 24px; padding: 16px 22px; border-bottom: 1px solid #ececf0; }
+  .portal-nav b { background: #ded6ff; padding: 8px 15px; border-radius: 22px; font-weight: 600; }
+  .exercise { padding: 23px; display: grid; grid-template-columns: 474px 1fr; gap: 25px; height: 421px; }
+  .topic { display: flex; justify-content: space-between; color: #64636d; margin-bottom: 14px; }
+  .exercise img { width: 100%; border-radius: 16px; display: block; }
+  .progress-track { height: 9px; margin-top: 21px; border-radius: 8px; background: #eeedf3; }
+  .progress-track::before { content: ""; display: block; background: #916add; width: 35%; height: 100%; border-radius: inherit; }
+  .question { font-size: 22px; font-weight: 600; line-height: 1.24; margin-bottom: 18px; }
+  .answer { font-size: 21px; display: flex; align-items: center; gap: 16px; padding: 8px 15px; border: 2px solid #eeedf3; border-radius: 14px; margin-top: 9px; }
+  .answer b { border-radius: 8px; border: 1px solid #dad9df; box-shadow: 0 2px 0 #dad9df; background: white; padding: 1px 9px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .chosen { animation: select-answer 5s ease infinite; }
+    @keyframes select-answer { 0%, 25%, 95%, 100% { background: white; } 34%, 84% { background: #f2eaff; border-color: #b599ee; } }
+  }
+</style>
+<div class="laptop">
+  <div class="lid">
+    <div class="screen">
+      <div class="address"><span>oskapp.pl</span></div>
+      <div class="portal-nav">
+        <img src="oskapp-wordmark.svg" width="115" alt="OSKApp">
+        <span>Pulpit</span><b>Baza pytań</b><span>Podręcznik</span><span>Sytuacje 3D</span><span>Znaki drogowe</span><span>Egzamin</span>
+      </div>
+      <div class="exercise">
+        <div>
+          <div class="topic"><span>Kat. B · Dopuszczalne prędkości</span> Pytanie 12 z 34</div>
+          <img src="question-3615.webp" alt="Pytanie 3615 ze zdjęciem początku autostrady">
+          <div class="progress-track"></div>
+        </div>
+        <div>
+          <div class="question">Z jaką dopuszczalną maksymalną prędkością wolno Ci kierować samochodem osobowym z przyczepą po drodze za tym znakiem?</div>
+          <div class="answer"><b>A</b> 70 km/h</div>
+          <div class="answer chosen"><b>B</b> 80 km/h</div>
+          <div class="answer"><b>C</b> 140 km/h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="base"></div>
+</div>
+<div class="feature">
+  <img src="blik.png" width="142" alt="BLIK">
+  <div><small>oskapp.pl/kup</small>Kup Nauka+ BLIK-iem</div>
+</div>

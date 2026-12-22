@@ -1,0 +1,262 @@
+<style>
+  @font-face { font-family: DM; font-weight: 500; src: url(../utrudnienia/scene/references/fonts/DMSans-Medium.ttf); }
+  @font-face { font-family: DM; font-weight: 600; src: url(../utrudnienia/scene/references/fonts/DMSans-SemiBold.ttf); }
+  @font-face { font-family: DM; font-weight: 700; src: url(../utrudnienia/scene/references/fonts/DMSans-Bold.ttf); }
+
+  .traffic {
+    color: #141417;
+    font: 500 23px/1.3 DM, sans-serif;
+  }
+  .phone {
+    position: absolute;
+    top: 389px;
+    left: 285px;
+    width: 692px;
+    height: 1460px;
+    border-radius: 100px;
+    border: 16px solid #0b0a0e;
+    box-shadow: 0 0 0 2px #686371, 0 0 0 5px #312c3c, 0 32px 80px #31146738, 0 8px 18px #30115b33;
+    transform: rotate(4deg);
+    background: #f5f5f5;
+    overflow: hidden;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 76px;
+    height: 92px;
+    font: 700 25px var(--display);
+  }
+  .status::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 53px;
+    background: radial-gradient(circle at 85% 50%, #30304a, #10111b 5px, #050506 10px);
+    border-radius: 30px;
+  }
+
+  .map { position: absolute; inset: 0; width: 100%; }
+  .navigation {
+    position: relative;
+    background: linear-gradient(#f7f7f8 0%, #f7f7f8f2 42%, #f7f7f8c9 66%, transparent);
+    padding-bottom: 65px;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 25px 0;
+    font-size: 30px;
+    letter-spacing: -.6px;
+  }
+  .titlebar svg {
+    width: 70px;
+    padding: 16px;
+    border-radius: 50%;
+    background: #ffffffeb;
+    box-shadow: 0 3px 10px #14161717, 0 0 0 1px #0001;
+  }
+
+  .places { font: 600 15px DM, sans-serif; fill: #737982; stroke: white; stroke-width: 4; paint-order: stroke; }
+  .mark { filter: drop-shadow(0 3px 4px #172f5244); }
+  .mark circle { fill: white; }
+  .pulse { fill: none; stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .sheet {
+    position: absolute;
+    top: 550px;
+    left: 0;
+    right: 0;
+    border-radius: 38px 38px 0 0;
+    background: #f5f5f5;
+    height: 100%;
+    padding: 0 25px;
+    box-shadow: 0 -7px 30px #15233a21;
+  }
+  .sheet::before { content: ""; display: block; width: 66px; margin: 12px auto 16px; height: 7px; background: #ccc; border-radius: 4px; }
+  .reports { background: white; list-style: none; border-radius: 36px; box-shadow: 0 0 0 1px #0001; }
+  .reports li { display: flex; gap: 20px; align-items: center; height: 105px; margin: 0 22px; color: #686868; }
+  .reports li + li { border-top: 1.5px solid #e1e1e1; }
+  .reports b { display: block; color: #121214; font-size: 27px; letter-spacing: -.5px; font-weight: 600; }
+  .reports svg { width: 69px; padding: 14px; background: #fff3da; border-radius: 21px; }
+  .reports .closed { background: #ffe8e5; }
+  .source {
+    position: absolute;
+    left: 68px;
+    top: 595px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 23px 30px 23px 23px;
+    border-radius: 35px;
+    box-shadow: 0 24px 60px -8px #3b187738, 0 4px 12px #2b0d6412;
+    transform: rotate(-5deg);
+    font-size: 25px;
+    color: #686868;
+  }
+  .source b { display: block; font-size: 35px; letter-spacing: -1px; color: #151519; }
+  .source img { width: 85px; border-radius: 22px; }
+  .barrier {
+    position: absolute;
+    width: 275px;
+    top: 971px;
+    left: 56px;
+    overflow: visible;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 22px 17px #35196333);
+  }
+  .beacon { opacity: .25; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: locate 4.8s ease-out infinite; }
+    .works { animation-delay: 1.6s; }
+    .avenue { animation-delay: 3.2s; }
+    .beacon { animation: light 1.6s ease-in-out infinite; }
+    .right-light { animation-delay: .8s; }
+  }
+  @keyframes locate {
+    0% { opacity: 0; transform: scale(1); }
+    5% { opacity: .8; }
+    32%, 100% { opacity: 0; transform: scale(2.1); }
+  }
+  @keyframes light {
+    0%, 45%, 100% { opacity: .15; }
+    19% { opacity: 1; }
+  }
+</style>
+<div class="traffic">
+  <section class="phone" aria-label="Utrudnienia w okolicy">
+    <svg class="map" viewBox="0 0 660 610" role="img" aria-label="Przykładowa mapa dwóch zamknięć i robót drogowych">
+      <defs>
+        <symbol id="work-sign" viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#ffb720"/><g fill="#171a20"><circle cx="23" cy="22.5" r="4.600"/><circle cx="47" cy="22.5" r="4.600"/><path d="M20.500 45h5v7h-5zM44.500 45h5v7h-5z"/><rect x="13" y="29" width="44" height="16" rx="3.500"/></g><g fill="#fff"><path d="M22 31h7l-7.500 12h-6.500v-.6zM36 31h7l-7.500 12h-7zM50 31h5v4.500L50.300 43h-7.800z"/></g></symbol>
+        <symbol id="no-entry" viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#f5472f"/><rect x="14" y="28.500" width="42" height="13" rx="3" fill="#fff"/></symbol>
+        <pattern id="blocks" width="148" height="118" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+          <path fill="#dedfe0" d="M5 6h32v10H17v19H5z M44 5h20v12H44z M71 6h12v17H71z M92 6h46v25h-12V16H92z M51 23h12v28H38V39h13z M72 30h17v18H72z M105 32h12v25h-12z M8 46h13v23H8z M32 65h40v13H32z M131 43h10v42h-10z M85 61h14v22H85z M10 92h15v16H10z M31 87h11v21H31z M51 92h28v18H51z M91 93h51v15H91z"/>
+          <path fill="#e1ebdd" d="M25 21h16v13H25z M101 63h22v26h-22z M4 75h20v10H4z"/>
+        </pattern>
+        <path id="water" d="M75 -40C12 122 67 202 175 269S259 472 165 644"/>
+        <path id="small-roads" d="M-10 168L87 327 154 440M0 387L103 353M-10 593L174 534M75 629L29 502M149 618L95 478M152 19L317 211 391 364 471 631M244 -6L381 168M490 8L564 171M571 4L634 142M226 115L665 33M262 95L659 240M283 303L657 160M311 373L693 262M305 492L651 381M522 571L706 512M592 302L648 463M457 392L509 577M428 128L490 246M359 573L276 351M687 610L525 539"/>
+        <path id="major" d="M-20 240L195 132 403 83 700 20M-10 527L181 442 373 386Q423 371 437 364L686 269M305 64L413 280 546 642M526 18L428 279Q414 299 377 306L244 335 85 426 -10 466M288 608L313 451 325 325 295 235M180 169L306 237 449 205 668 108M-25 643L670 433"/>
+      </defs>
+      <rect width="660" height="610" fill="#efeff0"/>
+      <rect width="660" height="610" fill="url(#blocks)"/>
+      <g fill="#c6e9bb">
+        <path d="M20 294L83 335 126 391 7 448Z"/>
+        <path d="M489 229L623 176 677 256 579 297 541 251 458 279Z"/>
+        <path d="M345 410L422 386 457 486 363 516Z"/>
+        <path d="M581 353L664 331 679 440 608 456Z"/>
+      </g>
+      <g fill="none" stroke="#f8fff8" stroke-width="4">
+        <path d="M573 185L594 281M478 262L646 196M344 437L461 450M368 530L414 385M19 362L131 378"/>
+        <circle cx="394" cy="446" r="31"/>
+      </g>
+      <g fill="none" stroke-linejoin="round">
+        <use href="#water" stroke="#bce3ba" stroke-width="124"/>
+        <use href="#water" stroke="#fffce8" stroke-width="91"/>
+        <use href="#water" stroke="#9cd8f7" stroke-width="81"/>
+        <use href="#small-roads" stroke="#fff" stroke-width="12"/>
+        <use href="#major" stroke="#d8d9d7" stroke-width="25"/>
+        <use href="#major" stroke="white" stroke-width="21"/>
+        <path d="M-10 527L181 442 373 386Q423 371 437 364L686 269" stroke="#ffe0a2" stroke-width="14"/>
+        <g stroke-width="13" stroke-linecap="round">
+          <path d="M298 236L325 325 319 386" stroke="#ff6a55"/>
+          <path d="M512 335L639 287" stroke="#ffb720"/>
+          <path d="M375 522L567 464" stroke="#ff6a55"/>
+        </g>
+      </g>
+      <g class="places">
+        <text transform="translate(356 216) rotate(-13)">Polna</text>
+        <text transform="translate(390 234) rotate(68)">Kwiatowa</text>
+        <text transform="translate(115 448) rotate(-19)">Mostowa</text>
+        <text transform="translate(489 319) rotate(-21)">Szkolna</text>
+        <text transform="translate(299 495) rotate(-81)">al. Parkowa</text>
+      </g>
+      <g transform="translate(321 311)">
+        <circle class="pulse" r="39" stroke="#ff6a55"/>
+        <g class="mark"><circle r="40"/><use href="#no-entry" x="-35" y="-35" width="70" height="70"/></g>
+      </g>
+      <g transform="translate(573 312)">
+        <circle class="pulse works" r="39" stroke="#ffb720"/>
+        <g class="mark"><circle r="40"/><use href="#work-sign" x="-35" y="-35" width="70" height="70"/></g>
+      </g>
+      <g transform="translate(469 494)">
+        <circle class="pulse avenue" r="39" stroke="#ff6a55"/>
+        <g class="mark"><circle r="40"/><use href="#no-entry" x="-35" y="-35" width="70" height="70"/></g>
+      </g>
+    </svg>
+    <div class="navigation">
+    <div class="status" aria-hidden="true">9:41
+      <svg width="116" height="21" viewBox="0 0 78 14" fill="currentColor">
+        <rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
+        <rect x="10" y="3.5" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/>
+        <path d="M26 5.2a10.5 10.5 0 0 1 15 0M28.8 8.2a6.6 6.6 0 0 1 9.4 0" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M33.5 13.2l-2.4-2.5a3.4 3.4 0 0 1 4.8 0z"/>
+        <rect x="50" y=".6" width="24" height="12.8" rx="4"/><path d="M75.5 5q3 2 0 4z"/>
+      </svg>
+    </div>
+
+      <div class="titlebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <b>Utrudnienia w okolicy</b>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 21.5s7-6 7-11.8a7 7 0 1 0-14 0c0 5.8 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="sheet">
+      <ul class="reports">
+        <li><svg class="closed" viewBox="0 0 70 70" aria-hidden="true"><use href="#no-entry"/></svg><div><b>Aleja Parkowa</b>Zamknięcie · do odwołania</div></li>
+        <li><svg viewBox="0 0 70 70" aria-hidden="true"><use href="#work-sign"/></svg><div><b>ul. Szkolna</b>Roboty drogowe · do 19 grudnia</div></li>
+        <li><svg class="closed" viewBox="0 0 70 70" aria-hidden="true"><use href="#no-entry"/></svg><div><b>Aleja Jana Pawła II</b>Zamknięcie · dziś do 18:00</div></li>
+      </ul>
+    </div>
+  </section>
+  <aside class="source">
+    <img src="../utrudnienia/scene/references/utrudnienia.png" alt="">
+    <div>Integracja z<b>utrudnienia.com</b></div>
+  </aside>
+  <!-- Zapora z rolki w jasnym oświetleniu. -->
+  <svg class="barrier" viewBox="0 0 360 278" aria-hidden="true">
+    <defs>
+      <linearGradient id="steel">
+        <stop stop-color="#292936"/><stop offset=".23" stop-color="#535363"/>
+        <stop offset=".65" stop-color="#282831"/><stop offset="1" stop-color="#12121c"/>
+      </linearGradient>
+      <linearGradient id="enamel" x2="0" y2="1">
+        <stop stop-color="#fff" stop-opacity=".65"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".83" stop-color="#30314a" stop-opacity=".02"/><stop offset="1" stop-color="#30314a" stop-opacity=".17"/>
+      </linearGradient>
+      <radialGradient id="amber" cx=".42" cy=".35" r=".7">
+        <stop stop-color="#fff7a4"/><stop offset=".5" stop-color="#ffb016"/><stop offset="1" stop-color="#eb5900"/>
+      </radialGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#fffef0"/><stop offset=".27" stop-color="#fff9bd" stop-opacity=".9"/>
+        <stop offset=".51" stop-color="#ffbd28" stop-opacity=".48"/><stop offset="1" stop-color="#ff9b14" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="bands" width="93" height="96" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+        <rect width="93" height="96" fill="#fafafa"/><rect width="46" height="96" fill="#ef413b"/>
+      </pattern>
+      <g id="stand">
+        <rect x="-12" y="58" width="24" height="189" fill="url(#steel)"/>
+        <rect x="-12" y="188" width="24" height="21" fill="url(#enamel)"/>
+        <path d="M-39 251l8-14q2-4 9-4h44q7 0 9 4l8 14v9h-78z" fill="#3e3e4c"/>
+        <rect x="-40" y="248" width="80" height="16" rx="6" fill="url(#steel)"/>
+        <circle cy="53" r="37" fill="url(#steel)"/>
+        <circle cy="52" r="31" fill="url(#amber)" stroke="#171725" stroke-width="3"/>
+        <g fill="none" stroke="#f067064d" stroke-width="2">
+          <circle cy="52" r="22"/><circle cy="52" r="16"/><circle cy="52" r="10"/>
+        </g>
+        <path d="M-23 44Q-16 24 6 28" stroke="#fff9" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <use href="#stand" x="72"/><use href="#stand" x="288"/>
+    <rect x="4" y="106" width="352" height="96" rx="12" fill="#bcbcc7"/>
+    <rect x="4" y="101" width="352" height="96" rx="12" fill="url(#bands)" stroke="white" stroke-width="3"/>
+    <rect x="4" y="101" width="352" height="96" rx="12" fill="url(#enamel)"/>
+    <circle class="beacon" cx="72" cy="52" r="76" fill="url(#glow)"/>
+    <circle class="beacon right-light" cx="288" cy="52" r="76" fill="url(#glow)"/>
+  </svg>
+</div>

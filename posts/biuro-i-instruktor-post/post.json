@@ -1,0 +1,19 @@
+{
+  "title": "Jedna aplikacja dla biura i instruktora",
+  "created": "2026-12-22T12:26:00Z",
+  "still": 0,
+  "headline": "Jedna aplikacja\n**dla biura i instruktora**",
+  "subtitle": "Biuro ma podgląd zajęć całego zespołu.\nInstruktor widzi swój plan jazd i dane kursantów.",
+  "caption": "Jedna aplikacja, dwa profile. Na pulpicie biura sprawdzisz, kto właśnie prowadzi zajęcia i o której je kończy. Na pulpicie instruktora zobaczysz, z kim masz kolejną jazdę i którym samochodem pojedziecie.\n\nPracujesz też w biurze? Dodaj drugi profil i przełączaj się między nimi w tej samej aplikacji.\n\n#OSKAdmin #szkołajazdy #instruktor",
+  "typography": {
+    "headlineWeight": 600,
+    "headlineSize": 70,
+    "headlineLine": 76,
+    "subtitleSize": 29,
+    "subtitleLine": 38,
+    "subtitleWidth": 916
+  },
+  "layers": [
+    { "type": "html", "file": "dashboards.html", "x": 77, "y": 354, "w": 926, "h": 996 }
+  ]
+}

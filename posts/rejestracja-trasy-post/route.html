@@ -1,0 +1,189 @@
+<style>
+  @font-face { font-family: DM; font-weight: 500; src: url(../personalizacja/scene/references/assets/DMSans-Medium.ttf); }
+  @font-face { font-family: DM; font-weight: 600; src: url(../personalizacja/scene/references/assets/DMSans-SemiBold.ttf); }
+  @font-face { font-family: DM; font-weight: 700; src: url(../personalizacja/scene/references/assets/DMSans-Bold.ttf); }
+
+  .route-demo {
+    color: #141417;
+    font: 500 23px/1.3 DM, sans-serif;
+  }
+  .phone {
+    position: absolute;
+    top: 389px;
+    left: 114px;
+    width: 692px;
+    height: 1460px;
+    border-radius: 100px;
+    border: 16px solid #0b0a0e;
+    box-shadow: 0 0 0 2px #686371, 0 0 0 5px #312c3c, 0 32px 80px #31146738, 0 8px 18px #30115b33;
+    transform: rotate(-5deg);
+    background: #f5f5f5;
+    overflow: hidden;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 76px;
+    height: 92px;
+    font: 700 25px var(--display);
+  }
+  .status::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 53px;
+    background: radial-gradient(circle at 85% 50%, #30304a, #10111b 5px, #050506 10px);
+    border-radius: 30px;
+  }
+
+  .map { position: absolute; inset: 0; width: 100%; }
+  .navigation {
+    position: relative;
+    background: linear-gradient(#f7f7f8 0%, #f7f7f8f2 42%, #f7f7f8c9 66%, transparent);
+    padding-bottom: 65px;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 25px 0;
+    font-size: 30px;
+    letter-spacing: -.6px;
+  }
+  .titlebar svg {
+    width: 70px;
+    padding: 16px;
+    border-radius: 50%;
+    background: #ffffffeb;
+    box-shadow: 0 3px 10px #14161717, 0 0 0 1px #0001;
+  }
+  .distance {
+    position: absolute;
+    top: 968px;
+    left: 534px;
+    width: 466px;
+    background: white;
+    padding: 30px 35px 34px;
+    box-shadow: 0 24px 60px -8px #3b187738, 0 4px 12px #2b0d6412;
+    border-radius: 38px;
+    transform: rotate(4deg);
+  }
+  .distance b { display: flex; align-items: center; gap: 20px; font-size: 58px; letter-spacing: -2px; }
+  .distance svg { background: #e9f3ff; border-radius: 19px; width: 68px; padding: 12px; }
+  .distance p { color: #686868; font-size: 26px; letter-spacing: -.5px; margin-top: 12px; }
+  .streets { font: 600 15px DM, sans-serif; fill: #727881; stroke: white; stroke-width: 4; paint-order: stroke; }
+  .flag { filter: drop-shadow(0 3px 4px #172f5244); }
+  /* Krótki odcinek z okrągłymi końcami porusza się po tej samej linii także przy zoomie podglądu. */
+  .position { stroke-dasharray: .1 1001; stroke-linecap: round; fill: none; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .position { animation: drive 7s linear infinite; }
+  }
+  @keyframes drive {
+    0% { stroke-dashoffset: 0; opacity: 0; }
+    5%, 86% { opacity: 1; }
+    91%, 100% { stroke-dashoffset: -1000; opacity: 0; }
+  }
+</style>
+<div class="route-demo">
+  <section class="phone" aria-label="Trasa zajęć na mapie">
+    <svg class="map" viewBox="0 0 660 1428" role="img" aria-label="Przykładowy przejazd od parku przez aleję Parkową na drugi brzeg rzeki">
+      <defs>
+        <pattern id="blocks" width="148" height="118" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+          <path fill="#dedfe0" d="M5 6h32v10H17v19H5z M44 5h20v12H44z M71 6h12v17H71z M92 6h46v25h-12V16H92z M51 23h12v28H38V39h13z M72 30h17v18H72z M105 32h12v25h-12z M8 46h13v23H8z M32 65h40v13H32z M131 43h10v42h-10z M85 61h14v22H85z M10 92h15v16H10z M31 87h11v21H31z M51 92h28v18H51z M91 93h51v15H91z"/>
+          <path fill="#e1ebdd" d="M25 21h16v13H25z M101 63h22v26h-22z M4 75h20v10H4z"/>
+        </pattern>
+        <path id="river" d="M570 -20C631 203 367 274 484 465S673 672 487 932 670 1300 522 1500"/>
+        <path id="lanes" d="M17 0L45 198 2 423M102 0L130 214 66 499 100 655M230 0L255 169M310 0L334 146 236 549M412 0L447 129 385 370M588 262L730 291M548 492L700 460M582 553L700 520M0 198L425 102M-20 247L384 344M-10 386L179 431M195 422L431 485M-10 590L306 538M-10 804L331 741M-10 868L312 809M-10 971L370 885M185 545L207 666M222 688L275 985M-2 650L116 631M300 603L481 552M322 703L545 650M357 803L470 760M-10 1044L700 1050M13 1160L695 1161M14 1280L740 1216M76 913L114 1452M350 946L367 1500"/>
+        <path id="roads" d="M-20 147L516 277M251 147L166 495 20 472M166 495L282 523 470 573M282 523L325 653 387 910 423 1460M-10 804L137 777M-20 720L123 690 325 653 564 589 700 551M165 1000L123 690 92 526 21 503M-10 278L206 331 396 378Q409 382 423 377L691 294M583 198L543 340 696 618M647 66L454 219M-20 920L339 845Q437 826 525 872L680 943M-10 1154L160 964M515 940L720 781"/>
+        <path id="track" pathLength="1000" d="M55 792L126 779Q138 777 136 765L125 702Q123 690 135 688L312 655Q325 653 321 640L286 535Q282 523 270 520L178 498Q166 495 169 483L204 344Q207 331 220 334L396 378Q409 382 423 377L548 338"/>
+        <path id="pin" d="M0 0C-6 -15 -33 -30 -33 -55A33 33 0 0 1 33 -55C33 -30 6 -15 0 0Z" stroke="white" stroke-width="4"/>
+      </defs>
+
+      <!-- Jasna mapa poglądowa. Nazwy ulic pochodzą z rolki GPS. -->
+      <rect width="660" height="1428" fill="#eeefef"/>
+      <rect width="660" height="1428" fill="url(#blocks)"/>
+      <g fill="#c6e9bb" stroke="#e1f4d7" stroke-width="5">
+        <path d="M16 299L101 322 82 390 4 371Z"/>
+        <path d="M300 520L334 385 414 405Q430 476 496 568Z"/>
+        <path d="M-20 760L100 733 124 877 -12 903Z"/>
+        <path d="M388 706L604 650 500 831 423 814Z"/>
+        <path d="M593 336L691 306 700 438 656 456Z"/>
+        <path d="M-20 1100L315 1000 223 1242 -20 1341Z"/>
+      </g>
+      <g fill="none" stroke="#f8fff8" stroke-width="4">
+        <path d="M350 374L400 537M303 499L430 450M25 286L82 391M-8 783L120 859M80 731L31 902M420 715L492 835M462 698L462 806"/>
+        <circle cx="380" cy="465" r="31"/>
+      </g>
+      <g fill="none" stroke-linejoin="round">
+        <use href="#river" stroke="#c1e6bc" stroke-width="137"/>
+        <use href="#river" stroke="#fbf8e6" stroke-width="103"/>
+        <use href="#river" stroke="#a4d8f8" stroke-width="93"/>
+        <use href="#lanes" stroke="#f7f7f6" stroke-width="16"/>
+        <use href="#lanes" stroke="#fff" stroke-width="10"/>
+        <use href="#roads" stroke="#d7d9d7" stroke-width="25"/>
+        <use href="#roads" stroke="white" stroke-width="21"/>
+        <path d="M-20 920L339 845Q437 826 525 872L680 943M-20 147L516 277" stroke="#ffe0a2" stroke-width="14"/>
+      </g>
+      <g class="streets">
+        <text transform="translate(15 705) rotate(-11)">Słoneczna</text>
+        <text transform="translate(128 950) rotate(-99)">Lipowa</text>
+        <text transform="translate(70 448) rotate(-77)">Ogrodowa</text>
+        <text transform="translate(22 282) rotate(14)">Kwiatowa</text>
+        <text transform="translate(270 201) rotate(14)">Długa</text>
+        <text transform="translate(39 584) rotate(-10)">Szkolna</text>
+        <text transform="translate(295 482) rotate(-76)">al. Parkowa</text>
+        <text transform="translate(235 746) rotate(-10)">Leśna</text>
+        <text transform="translate(552 396) rotate(61)">Wiślana</text>
+        <text transform="translate(65 911) rotate(-12)">al. Jana Pawła II</text>
+      </g>
+
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#track" stroke="white" stroke-width="20"/>
+        <use href="#track" stroke="#1469da" stroke-width="15"/>
+        <use href="#track" stroke="#2a85ff" stroke-width="11"/>
+      </g>
+      <g class="position">
+        <use href="#track" stroke="#2a85ff" stroke-width="62" opacity=".22"/>
+        <use href="#track" stroke="white" stroke-width="38"/>
+        <use href="#track" stroke="#2a85ff" stroke-width="28"/>
+      </g>
+      <g class="flag" transform="translate(55 792)">
+        <use href="#pin" fill="#77b961"/>
+        <path d="M-12 -38V-71" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path fill="white" d="M-12 -70C0 -78 3 -63 16 -71V-50C4 -42 -2 -56 -12 -49Z"/>
+      </g>
+      <g class="flag" transform="translate(548 338)">
+        <use href="#pin" fill="#ff6a55"/>
+        <path d="M-14 -38V-70" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path fill="white" d="M-12 -70h9v8h-9zM6 -70h9v8H6zM-3 -62h9v8h-9zM-12 -54h9v8h-9zM6 -54h9v8H6z"/>
+      </g>
+    </svg>
+    <div class="navigation">
+    <div class="status" aria-hidden="true">16:05
+      <svg width="116" height="21" viewBox="0 0 78 14" fill="currentColor">
+        <rect y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
+        <rect x="10" y="3.5" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="13" rx="1"/>
+        <path d="M26 5.2a10.5 10.5 0 0 1 15 0M28.8 8.2a6.6 6.6 0 0 1 9.4 0" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M33.5 13.2l-2.4-2.5a3.4 3.4 0 0 1 4.8 0z"/>
+        <rect x="50" y=".6" width="24" height="12.8" rx="4"/><path d="M75.5 5q3 2 0 4z"/>
+      </svg>
+    </div>
+
+      <div class="titlebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <b>Trasa zajęć</b>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ed5448" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4q0-1 1-1h4q1 0 1 1v2M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg>
+      </div>
+    </div>
+  </section>
+  <aside class="distance">
+    <b><svg viewBox="0 0 32 32" fill="none" stroke="#2a85ff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <circle cx="7" cy="7" r="4"/><circle cx="25" cy="25" r="4"/>
+      <path d="M11 7h12.5a4.5 4.5 0 0 1 0 9h-15a4.5 4.5 0 0 0 0 9H21"/>
+    </svg>12,4 km</b>
+    <p>Czwartek, 17 grudnia<br>14:30 – 16:00</p>
+  </aside>
+</div>
