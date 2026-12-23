@@ -51,6 +51,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .year .old em{background-image:linear-gradient(180deg,#6f6a79,#3b3844)}
 .year .roll{overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 88%,transparent);mask:linear-gradient(transparent,#000 14%,#000 88%,transparent)}.year .roll em{position:absolute;left:9px;top:0}
 .cta{position:absolute;left:0;right:0;top:1374px;display:flex;justify-content:center;align-items:center;gap:22px;font-size:50px;letter-spacing:-1.6px;font-weight:600;z-index:6}.cta img{width:76px;height:76px;border-radius:20px;box-shadow:0 0 0 2px #ffffff30}
+.brand{display:none;position:absolute;left:0;right:0;top:284px;justify-content:center;align-items:center;gap:13px;font-size:30px;line-height:42px;font-weight:600;letter-spacing:-.7px;color:#e9e4ef;z-index:6}.brand img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 0 1.5px #ffffff30}
+.ad .brand{display:flex}.ad .year{top:530px}.ad .cta{top:1136px}
 .fade{position:absolute;inset:0;background:#030406;pointer-events:none;z-index:8}
 </style>
 <main id="stage" aria-label="Prowadzisz OSK? Masz już noworoczne postanowienie? My mamy jedno: dopasować program do Twojej szkoły. Wejdź w 2027 z OSKAdmin.">
@@ -58,6 +60,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  <div id="phones"></div>
  <div id="copy"></div>
  <div class="year" aria-hidden="true"></div>
+ <div class="brand"><img src="../../wesolych-swiat-post/logo.png" alt="">OSKAdmin</div>
  <div class="cta"><img src="../../wesolych-swiat-post/logo.png" alt="">oskadmin.pl</div>
  <div class="fade"></div>
 </main>
@@ -121,6 +124,10 @@ void main(){
 <script>
 // Cały stan wynika z czasu sceny (s): bez animacji CSS i zegarów, więc eksport klatka po klatce jest powtarzalny.
 const SCENE=Object.freeze({width:1080,height:1920,duration:DURATION});
+// Wersja reklamowa (posts/nowy-rok-rolka-reklama, scene/ to dowiązanie do tego folderu): logo od pierwszej klatki,
+// a ważne napisy mieszczą się nad y = 1248, bo dolne 35% ekranu zasłaniają opis i przycisk reklamy.
+const AD=location.pathname.includes('nowy-rok-rolka-reklama'),UP=AD?158:0;
+if(AD){document.documentElement.classList.add('ad');BURSTS[0].y-=UP;}
 const params=new URLSearchParams(location.search),rendering=params.has('render');
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
@@ -137,7 +144,7 @@ const LINES=[
  [WISH+.1,OURS-.25,592,'',['Masz już noworoczne','~postanowienie?']],
  [OURS+.3,FITS-.25,800,'big',['My mamy jedno.']],
  [FITS+.2,APPS-.25,330,'',['Dopasować program','~do Twojej szkoły.']],
- [TURN,MORPH-.1,1462,'mid',['*Nie odwrotnie.']],
+ [TURN,MORPH-.1,AD?548:1462,'mid',['*Nie odwrotnie.']],
  [APPS+.15,CARE-.3,330,'',['Nowoczesne','~aplikacje.']],
  [APPS+.55,CARE-.34,556,'lead',['Dla biura, instruktora i kursanta.']],
  [CARE+.12,LEARN-.3,330,'',['Słuchamy','~i aktualizujemy.']],
@@ -146,19 +153,19 @@ const LINES=[
  [LEARN+.5,HELP-.34,556,'lead',['Testy i podręcznik zawsze pod ręką.']],
  [HELP+.12,KNOW-.25,330,'',['Dedykowane','~wsparcie.']],
  [HELP+.5,KNOW-.3,556,'lead',['Pomagamy wybrać właściwe narzędzia.']],
- [KNOW+.05,GROW-.15,1282,'lead',['Wspieramy branżę od ponad 5 lat.']],
+ [KNOW+.05,GROW-.15,AD?1140:1282,'lead',['Wspieramy branżę od ponad 5 lat.']],
  [GROW+.12,MAP-.25,338,'slim',['Szkoły, które z nami','~współpracują, stale rosną.']],
  [GROW+.7,MAP-.3,556,'lead',['Postaw na innowacyjność.']],
  [MAP+.1,LIFT+.1,330,'',['Wdrożenia','~w całej Polsce.']],
  [MAP+1.0,LIFT+.05,556,'lead bright',['5× więcej wdrożeń w 2026.']],
- [BOOM+1.0,99,576,'',['Wejdź w']],
- [BOOM+1.25,99,1058,'',['z OSKAdmin.']],
- [BOOM+2.1,99,1268,'lead bright',['Indywidualna wycena dla Twojej szkoły jazdy.']],
+ [BOOM+1.0,99,576-UP,'',['Wejdź w']],
+ [BOOM+1.25,99,1058-UP,'',['z OSKAdmin.']],
+ [BOOM+2.1,99,AD?1048:1268,'lead bright',['Indywidualna wycena dla Twojej szkoły jazdy.']],
 ].map(([at,out,y,cls,rows])=>{
  const node=el($('#copy'),'t '+cls,rows.map(r=>`<div class="${r[0]==='~'?'soft':r[0]==='*'?'warm':''}">${r.replace(/^[~*]/,'').split(' ').map(w=>`<i>${w}</i>`).join(' ')}</div>`).join(''),`top:${y}px`);
  return {at,out,node,lead:cls.includes('lead'),words:[...node.querySelectorAll('i')]};
 });
-const know=el($('#copy'),'t know',['Rozumiemy','kursantów,','instruktorów','i właścicieli.'].map(w=>`<div><i>${w}</i></div>`).join(''),'top:640px;font-size:120px;line-height:1.16;letter-spacing:-6px');
+const know=el($('#copy'),'t know',['Rozumiemy','kursantów,','instruktorów','i właścicieli.'].map(w=>`<div><i>${w}</i></div>`).join(''),`top:${AD?500:640}px;font-size:120px;line-height:1.16;letter-spacing:-6px`);
 const count=el($('#copy'),'t count','<div class="n">30+</div><div class="z">aktualizacji w 2026</div>','top:976px');
 const knowWords=[...know.querySelectorAll('i')];
 const schools=['Mała szkoła','Duża szkoła','Twoja szkoła'].map(s=>el($('#copy'),'t school',`<div>${s}</div>`,'top:1006px;font-size:46px;letter-spacing:-1.4px'));
@@ -174,15 +181,15 @@ const good=$$('.ans')[1];
 // Naklejki: [tekst, ikona, x, y, pochylenie, wejście po starcie sceny]
 const STICKERS=[
  ['Aktualna baza<br>pytań 2027','<path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6m6 4a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/>',46,868,-5,2.0],
- ['Egzamin<br>wewnętrzny','<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8.500 14l2.500 2.500 4.500-5"/>',632,1392,4,2.6],
+ ['Egzamin<br>wewnętrzny','<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8.500 14l2.500 2.500 4.500-5"/>',632,AD?1056:1392,4,2.6],
 ].map(([text,d,x,y,tilt,at])=>({tilt,at:LEARN+at,node:el($('#copy'),'sticker',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg><span>${text}</span>`,`left:${x}px;top:${y}px`)}));
 const bookUi=$$('.osk')[1];
 const caps=[['Biuro',206],['Instruktor',540],['Kursant',874]].map(([s,x],i)=>({at:APPS+.85+i*.1,out:CARE-.2,node:el($('#copy'),'t cap',`<div>${s}</div>`,`left:${x-200}px;top:1520px`)}));
 function setPhone(node,o,x,y,w,ry=0,rz=0,dark=0,spin=0){node.style.display=o>.002?'block':'none';if(o<=.002)return;node.style.opacity=o;node.style.transform=`translate(${x}px,${y}px) perspective(2600px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${w/762})`;node.style.setProperty('--angle',spin+'deg');node.querySelector('.shadeIn').style.opacity=dark;}
 
 // ---------- Rozmowa ----------
-const CHAT=[['me','Nie wiem, od czego zacząć 🙈',748,TALK[0]],['us','Spokojnie. Opowiedz, jak&nbsp;dziś pracuje Twoja&nbsp;szkoła.',934,TALK[1]],['us','Resztę dopasujemy.',1196,TALK[2]]].map(([c,s,y,at])=>({c,at,node:el($('#copy'),'msg '+c,s,`top:${y}px`)}));
-const typing=el($('#copy'),'msg us dots','<b></b><b></b><b></b>','top:934px'),face=el($('#copy'),'face');face.innerHTML='<img src="../../wesolych-swiat-post/logo.png" alt="" style="width:100%;height:100%;border-radius:50%;display:block">';
+const CHAT=[['me','Nie wiem, od czego zacząć 🙈',AD?664:748,TALK[0]],['us','Spokojnie. Opowiedz, jak&nbsp;dziś pracuje Twoja&nbsp;szkoła.',AD?840:934,TALK[1]],['us','Resztę dopasujemy.',AD?1088:1196,TALK[2]]].map(([c,s,y,at])=>({c,at,node:el($('#copy'),'msg '+c,s,`top:${y}px`)}));
+const typing=el($('#copy'),'msg us dots','<b></b><b></b><b></b>',`top:${AD?840:934}px`),face=el($('#copy'),'face');face.innerHTML='<img src="../../wesolych-swiat-post/logo.png" alt="" style="width:100%;height:100%;border-radius:50%;display:block">';
 
 // ---------- Rok ----------
 const year=$('.year');year.innerHTML='<span class="old"><em>202</em></span><span class="roll"><em>6</em><em>7</em></span>';
@@ -371,7 +378,7 @@ window.renderFrame=function(seconds){
   for(const o of BURSTS){const a=t-o.t;if(a>-1.1&&a<3.8)burst(o,a);}
   if(t>BOOM){                                        // za napisem niebo się uspokaja
    g.globalCompositeOperation='destination-out';const k=.78*smooth((t-BOOM-.75)/1.1);
-   for(const [x,y,rx,ry,s] of [[540,850,600,390,k],[540,1360,520,160,k*.9]]){g.save();g.translate(x,y);g.scale(1,ry/rx);const f=g.createRadialGradient(0,0,0,0,0,rx);f.addColorStop(0,`rgba(0,0,0,${s})`);f.addColorStop(.6,`rgba(0,0,0,${s*.8})`);f.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=f;g.fillRect(-rx,-rx,2*rx,2*rx);g.restore();}
+   for(const [x,y,rx,ry,s] of [[540,850-UP,600,390,k],[540,AD?1130:1360,520,160,k*.9]]){g.save();g.translate(x,y);g.scale(1,ry/rx);const f=g.createRadialGradient(0,0,0,0,0,rx);f.addColorStop(0,`rgba(0,0,0,${s})`);f.addColorStop(.6,`rgba(0,0,0,${s*.8})`);f.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=f;g.fillRect(-rx,-rx,2*rx,2*rx);g.restore();}
   }
   g0.globalCompositeOperation='source-over';g0.clearRect(0,0,light.width,light.height);g0.filter='none';g0.globalAlpha=1;g0.drawImage(buffer,0,0);
   g0.globalCompositeOperation='lighter';g0.filter=`blur(${9*density}px)`;g0.globalAlpha=.55;g0.drawImage(buffer,0,0);g0.filter=`blur(${34*density}px)`;g0.globalAlpha=.4;g0.drawImage(buffer,0,0);
@@ -395,7 +402,7 @@ window.renderFrame=function(seconds){
  const quit=smooth((t-KNOW+.3)/.4);
  CHAT.forEach(({node,at})=>{const k=t-at,p=spring(k/1.15),o=smooth(k/.25)*(1-quit);node.style.display=o>0?'block':'none';node.style.opacity=o;node.style.transform=`translateY(${(1-p)*46-quit*30}px) scale(${mix(.86,1,p)})`;node.style.filter=quit>0?`blur(${quit*10}px)`:'none';});
  {const a=HELP+1.55,z=CHAT[1].at,o=smooth((t-a)/.25)*(1-smooth((t-z)/.12));typing.style.display=o>0?'flex':'none';typing.style.opacity=o;typing.style.transform=`scale(${mix(.8,1,spring((t-a)/1))})`;[...typing.children].forEach((d,i)=>{d.style.transform=`translateY(${-7*Math.max(0,Math.sin((t-a)*9-i*.9))}px)`;});
-  const f=smooth((t-a)/.3)*(1-quit),down=inOut((t-CHAT[2].at+.05)/.45);face.style.display=f>0?'block':'none';face.style.opacity=f;face.style.top=mix(mix(955,1044,inOut((t-z)/.4)),1240,down)+'px';}
+  const f=smooth((t-a)/.3)*(1-quit),down=inOut((t-CHAT[2].at+.05)/.45);face.style.display=f>0?'block':'none';face.style.opacity=f;face.style.top=mix(mix(955,1044,inOut((t-z)/.4))-(AD?94:0),AD?1132:1240,down)+'px';}
 
  // ---------- Tekst ----------
  for(const {at,out,node,words,lead} of LINES){
@@ -409,6 +416,8 @@ window.renderFrame=function(seconds){
  caps.forEach(({at,out,node})=>{const p=ease((t-at)/1),q=smooth((t-out)/.35);node.style.display=p>0&&q<1?'block':'none';node.style.opacity=p*(1-q);node.style.transform=`translateY(${(1-p)*18}px)`;});
 
  {const p=ease((t-CARE-1.7)/1),q=smooth((t-LEARN+.35)/.35),k=p*(1-q);count.style.display=k>0?'block':'none';count.style.opacity=k;count.style.transform=`translateY(${(1-p)*26}px)`;count.style.filter=p<1?`blur(${(1-p)*12}px)`:'none';}
+
+ if(AD)$('.brand').style.opacity=.92*(1-smooth((t-LIFT)/.4));   // w finale zastępuje je duży podpis
 
  // ---------- 2026 → 2027 ----------
  {const show=smooth((t-LIFT-.35)/.8),turn=Math.max(0,t-BOOM+.07),roll=1-Math.exp(-11*turn)*Math.cos(6*turn),lit=smooth((t-BOOM)/.16),kick=Math.exp(-Math.max(0,t-BOOM)*3.2)*(t>BOOM?1:0);
