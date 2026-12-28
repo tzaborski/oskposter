@@ -1,0 +1,356 @@
+<style>
+  /* Nagłówek z post.json zostaje w podglądach; na poście każda scena ma własny */
+  .post__header { display: none; }
+  .iex { position: absolute; inset: 0; font: 600 34px/1.3 var(--display); color: #17121f; }
+  /* Zegar pętli: eksport MP4 przewija tę animację, a skrypt rysuje z niej klatkę */
+  .iex-clock { position: absolute; width: 0; height: 0; animation: iex-clock 22s linear infinite; }
+  @keyframes iex-clock { from { opacity: 0; } to { opacity: 1; } }
+  .iex-scene { position: absolute; inset: 0; opacity: 0; }
+  .iex h2 { position: absolute; left: 67px; top: 67px; font-weight: 600; font-size: 74px; line-height: 80px; letter-spacing: -.02em; }
+  .iex h2 em { font-style: normal; color: var(--accent); }
+
+  /* Wyższe od posta, żeby dało się rysować też w rolce 9:16 */
+  .iex-ascii { position: absolute; left: 0; top: -285px; width: 1080px; height: 1920px; }
+  .iex-logo { position: absolute; left: 50%; top: 1130px; height: 78px; transform: translateX(-50%); }
+  .iex-beat { position: absolute; inset: 1086px 0 auto; text-align: center; opacity: 0; }
+  .iex-beat strong { display: block; font-weight: 600; font-size: 92px; line-height: 100px; letter-spacing: -.03em; color: var(--accent); }
+  .iex-beat span { font: 500 34px/46px var(--text); color: var(--muted); }
+
+  .iex-card { position: absolute; background: #fff; box-shadow: 0 30px 80px #4a22a024; }
+  .iex-head { display: flex; justify-content: space-between; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .iex-q { letter-spacing: -.015em; }
+  .iex-abc { display: grid; }
+  .iex-abc div { background: #f1ebfd; white-space: nowrap; }
+  .iex-abc .on { background: var(--accent); color: #fff; }
+  .iex-abc b { display: inline-block; width: 1.7em; font-weight: 600; opacity: .55; }
+
+  .iex-flags { position: absolute; left: 67px; top: 292px; display: flex; gap: 14px; }
+  .iex-flags i { display: block; padding: 9px; border-radius: 50%; box-shadow: inset 0 0 0 5px rgb(109 71 199 / var(--on, 0)); }
+  .iex-flags img { display: block; width: 78px; height: 78px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px #2c12661f; }
+  .iex-ask { left: 67px; top: 430px; width: 946px; height: 780px; padding: 54px 56px; border-radius: 56px; }
+  .iex-ask .iex-q { height: 236px; margin: 30px 0 34px; font-size: 46px; line-height: 58px; }
+  .iex-ask .iex-abc { gap: 16px; }
+  .iex-ask .iex-abc div { padding: 0 32px; border-radius: 28px; font-size: 38px; line-height: 94px; }
+
+  .iex-exam { left: 50%; top: 740px; transform: translate(-50%, -50%); overflow: hidden; }
+  .iex-exam > div { position: absolute; inset: 0; padding: 42px 40px; }
+  .iex-road { display: block; width: 100%; aspect-ratio: 438 / 182; margin: 24px 0 28px; border-radius: 32px; background: #2c1266; }
+  .iex-exam .iex-q { font-size: 34px; line-height: 44px; }
+  .iex-exam .iex-abc { position: absolute; inset: auto 40px 40px; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .iex-exam .iex-abc div { padding: 0 28px; border-radius: 24px; line-height: 84px; }
+  .iex-exam.phone > div { padding: 50px 30px; }
+  .iex-exam.phone .iex-head { font-size: 28px; }
+  .iex-exam.phone .iex-road { margin: 20px 0 24px; border-radius: 28px; }
+  .iex-exam.phone .iex-q { font-size: 29px; line-height: 37px; }
+  .iex-exam.phone .iex-abc { inset: auto 30px 32px; grid-template-columns: 1fr; gap: 12px; }
+  .iex-exam.phone .iex-abc div { font-size: 30px; line-height: 76px; }
+
+  /* Kartka wysuwa się ze szczeliny; obcinamy tylko górę, żeby cień został */
+  .iex-print { position: absolute; left: 190px; top: 300px; width: 700px; height: 920px; }
+  .iex-print::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 22px; border-radius: 11px; background: #2c1266; }
+  .iex-slot { position: absolute; inset: 11px 30px 0; clip-path: inset(0 -120px -120px); }
+  .iex-paper { height: 100%; padding: 50px 48px 0; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 30px 80px #4a22a02e; font: 500 25px/38px var(--text); font-variant-numeric: tabular-nums; }
+  .iex-paper strong { display: block; font: 600 46px/54px var(--display); letter-spacing: -.02em; }
+  .iex-paper p { color: var(--muted); }
+  .iex-paper table { width: 100%; margin: 18px 0 22px; border-collapse: collapse; }
+  .iex-paper td { border-top: 1.5px solid #ddd3f3; line-height: 39px; }
+  .iex-paper td:last-child { text-align: right; font-weight: 600; }
+  .iex-paper tr:first-child td { border: 0; color: var(--muted); font-weight: 500; }
+  .iex-score { display: flex; align-items: baseline; justify-content: space-between; border-top: 4px solid #17121f; padding-top: 16px; font: 600 84px/92px var(--display); letter-spacing: -.03em; }
+  .iex-score small { font-size: 34px; letter-spacing: -.01em; color: var(--accent); }
+</style>
+
+<div class="iex">
+  <div class="iex-clock"></div>
+
+  <section class="iex-scene" data-scene="sign">
+    <canvas class="iex-ascii" aria-hidden="true"></canvas>
+    <h2>Egzamin wewnętrzny<br><em>na państwowych zasadach</em></h2>
+    <img class="iex-logo" src="logo-osk-dark.svg" alt="OSKAdmin">
+    <div class="iex-beat"><strong>pytania</strong><span>20 podstawowych i 12 specjalistycznych</span></div>
+    <div class="iex-beat"><strong>minut</strong><span>na cały egzamin</span></div>
+    <div class="iex-beat"><strong>punktów</strong><span>z 74, żeby zaliczyć</span></div>
+  </section>
+
+  <section class="iex-scene" data-scene="lang">
+    <h2>Pytania<br><em>w czterech językach</em></h2>
+    <div class="iex-flags"><i><img src="flags/pl.svg" alt="polski"></i><i><img src="flags/en.svg" alt="angielski"></i><i><img src="flags/de.svg" alt="niemiecki"></i><i><img src="flags/ua.svg" alt="ukraiński"></i></div>
+    <div class="iex-card iex-ask">
+      <div class="iex-head"><span data-t="num"></span><span class="iex-clocktext"></span></div>
+      <div class="iex-q" data-t="q"></div>
+      <div class="iex-abc"><div><b>A</b><span data-t="a"></span></div><div><b>B</b><span data-t="b"></span></div><div><b>C</b><span data-t="c"></span></div></div>
+    </div>
+  </section>
+
+  <section class="iex-scene" data-scene="device">
+    <h2><span>Na komputerze</span><br><span>lub telefonie</span></h2>
+    <div class="iex-card iex-exam"><div>
+      <div class="iex-head"><span>Pytanie 5/12</span><span class="iex-clocktext"></span></div>
+      <canvas class="iex-road" aria-hidden="true"></canvas>
+      <div class="iex-q">Z jaką dopuszczalną maksymalną prędkością wolno Ci kierować samochodem osobowym z przyczepą po drodze za tym znakiem?</div>
+      <div class="iex-abc"><div><b>A</b>70 km/h</div><div class="on"><b>B</b>80 km/h</div><div><b>C</b>140 km/h</div></div>
+    </div></div>
+  </section>
+
+  <section class="iex-scene" data-scene="print">
+    <h2>Arkusz odpowiedzi<br><em>gotowy do druku</em></h2>
+    <div class="iex-print"><div class="iex-slot"><div class="iex-paper">
+      <strong>Arkusz odpowiedzi</strong>
+      <p>Kwiatkowska Maja, kat. B</p>
+      <table></table>
+      <div class="iex-score">71 / 74<small>Wynik pozytywny</small></div>
+    </div></div></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const root = document.querySelector(".iex");
+  const one = (q) => root.querySelector(q), all = (q) => [...root.querySelectorAll(q)];
+
+  /* ---------- Oś czasu (s): jedna informacja na scenę ---------- */
+  const LOOP = 22;
+  const SIGNS = [0, 3, 5.2, 7.4]; // tytuł, 32, 25, 68
+  const LANG = 9.6, DEVICE = 14, PHONE = 16, PRINT = 18;
+
+  const TAU = Math.PI * 2, turn = TAU / LOOP;
+  const hash = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const clamp = (v) => Math.min(Math.max(v, 0), 1);
+  const ease = (p) => p * p * (3 - 2 * p);
+  const ramp = (t, from, len) => ease(clamp((t - from) / len));
+
+  /* ---------- Arkusz odpowiedzi: skrót kolumn z theory-exam.tpl.html ---------- */
+  one(".iex-paper table").innerHTML =
+    "<tr><td>Nr</td><td>Pytanie</td><td>Zdobyte punkty</td></tr>" +
+    [[21, 6353, 3], [22, 6355, 2], [23, 3418, 3], [24, 7434, 1], [25, 3615, 3], [26, 3908, 2], [27, 8084, 3], [28, 3130, 3], [29, 2915, 2], [30, 6243, 1], [31, 3688, 3], [32, 3662, 2]]
+      .map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("");
+
+  /* ---------- Języki: pytanie 3615 w wersjach z katalogu ministerstwa ---------- */
+  const TEXTS = [
+    { num: "Pytanie 5/12", q: "Z jaką dopuszczalną maksymalną prędkością wolno Ci kierować samochodem osobowym z przyczepą po drodze za tym znakiem?", unit: "km/h" },
+    { num: "Question 5/12", q: "At what speed are you allowed to drive a passenger car with a trailer on the road beyond this sign?", unit: "km/h" },
+    { num: "Frage 5/12", q: "Mit welcher zulässigen Geschwindigkeit darf man einen PKW mit Anhänger auf der Straße hinter diesem Verkehrszeichen lenken?", unit: "km/h" },
+    { num: "Питання 5/12", q: "З якою максимальною швидкістю можна рухатися легковим автомобілем з причепом по дорозі після проїзду цього знака?", unit: "км/год" },
+  ].map((x) => ({ ...x, a: `70 ${x.unit}`, b: `80 ${x.unit}`, c: `140 ${x.unit}` }));
+
+  /* ---------- Znaki ASCII: technika z examweb (AsciiRoadSigns.vue, roadSigns.ts) ---------- */
+  const SIZE = 256, C = SIZE / 2;
+  const LAYERS = { rim: "#5b34b8", face: "#b59bf0", ink: "#2c1266", edge: "#8f74d6", dots: "#cdbdf0", answers: "#8b66dd" };
+  const DENSITY = { rim: 0.95, face: 0.5, ink: 1, edge: 0.4 };
+  const names = Object.keys(LAYERS);
+  const RAMP = ".:-=+*#%@";
+
+  // Kolory robocze rastra: r = obwódka, g = tło znaku, b = cyfry
+  const raster = (draw) => {
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = SIZE;
+    const c = cv.getContext("2d", { willReadFrequently: true });
+    draw(c);
+    const { data } = c.getImageData(0, 0, SIZE, SIZE);
+    return Array.from({ length: SIZE * SIZE }, (_, i) => {
+      const [r, g, b, a] = data.subarray(i * 4, i * 4 + 4);
+      return a < 128 ? null : r + g + b < 60 ? "blank" : b > r && b > g ? "ink" : r > g ? "rim" : "face";
+    });
+  };
+  const disc = (c, color, r) => { c.fillStyle = color; c.beginPath(); c.arc(C, C, r, 0, 7); c.fill(); };
+  // thin: o ile px odchudzić cyfry kolorem tła, żeby oczka w 6 i 8 zostały otwarte
+  const number = (c, color, value, size, thin = 0) => {
+    const around = c.fillStyle;
+    c.fillStyle = color;
+    c.font = `bold ${size}px Arial, Helvetica, sans-serif`;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.letterSpacing = `${thin / 2}px`;
+    c.fillText(value, C, C + size * 0.05);
+    if (thin) { c.strokeStyle = around; c.lineWidth = thin; c.strokeText(value, C, C + size * 0.05); }
+  };
+  const board = (c, color, inset, radius) => { c.fillStyle = color; c.beginPath(); c.roundRect(inset, inset, SIZE - inset * 2, SIZE - inset * 2, radius); c.fill(); };
+  const signs = [
+    // „L” nauki jazdy
+    raster((c) => { board(c, "#0f0", 10, 34); board(c, "#f00", 20, 26); c.fillStyle = "#000"; c.fillRect(84, 56, 34, 146); c.fillRect(84, 168, 96, 34); }),
+    // tablica informacyjna
+    raster((c) => { board(c, "#f00", 12, 30); board(c, "#0f0", 30, 16); number(c, "#00f", "32", 148); }),
+    // B-33: ograniczenie, czyli najwyżej 25 minut
+    raster((c) => { disc(c, "#f00", 126); disc(c, "#0f0", 98); number(c, "#00f", "25", 128); }),
+    // C-14: wartość minimalna, czyli co najmniej 68 punktów
+    raster((c) => { disc(c, "#0f0", 126); disc(c, "#f00", 117); number(c, "#000", "68", 164, 4); }),
+  ];
+
+  const W = 1080, H = 1920, TOP = 285, FONT = 14, LINE = 14;
+  const canvas = one(".iex-ascii"), ctx = canvas.getContext("2d");
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
+  ctx.font = `700 ${FONT}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  ctx.textBaseline = "middle";
+  const CELL = ctx.measureText("M").width;
+  const CX = W / 2, CY = TOP + 670, R = 322, FLIP = 0.9;
+
+  // Kropki są tylko wokół znaku: rzedną z odległością, przy tekście i przed krawędzią posta
+  const room = (x, y, far) => Math.min(
+    clamp((1.5 - far) / 0.4), clamp((x - 40) / 70), clamp((W - 40 - x) / 70),
+    clamp((y - TOP - 262) / 60), clamp((TOP + 1070 - y) / 60),
+  );
+
+  function drawSign(t) {
+    const side = Math.max(0, SIGNS.findLastIndex((at) => t >= at)); // t < 0: tytuł wraca przed końcem pętli
+    const next = SIGNS[side + 1] ?? Infinity;
+    const p = ramp(t, next - FLIP, FLIP), past = p > 0.5;
+    const sign = signs[past ? side + 1 : side];
+    const yaw = Math.sin(t * turn * 4 - 0.6) * 0.24 + p * Math.PI - (past ? Math.PI : 0);
+    const pitch = Math.cos(t * turn * 2) * 0.12;
+    const cosY = Math.cos(yaw), sinY = Math.sin(yaw), cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+    const ax = [cosY, sinP * sinY, -cosP * sinY], ay = [0, cosP, sinP], n = [sinY, -sinP * cosY, cosP * cosY];
+    const camera = 4, light = 0.75 + 0.25 * Math.abs(n[2]);
+
+    const sample = (x, y, depth) => {
+      const den = x * n[0] + y * n[1] - camera * n[2];
+      if (Math.abs(den) < 1e-4) return null;
+      const k = (-depth - camera * n[2]) / den;
+      const hx = x * k + depth * n[0], hy = y * k + depth * n[1], hz = camera - camera * k + depth * n[2];
+      const u = hx * ax[0] + hy * ax[1] + hz * ax[2], v = hy * ay[1] + hz * ay[2];
+      if (u <= -1 || u >= 1 || v <= -1 || v >= 1) return null;
+      return sign[Math.floor(((v + 1) / 2) * SIZE) * SIZE + Math.floor(((u + 1) / 2) * SIZE)];
+    };
+
+    ctx.clearRect(0, 0, W, H);
+    const cols = Math.ceil(W / CELL), rows = Math.ceil(H / LINE);
+    for (let row = 0; row < rows; row++) {
+      const y = (row + 0.5) * LINE;
+      if (Math.abs(y - CY) > R * 1.5) continue;
+      const line = Object.fromEntries(names.map((l) => [l, ""]));
+      for (let col = 0; col < cols; col++) {
+        const x = (col + 0.5) * CELL;
+        const sx = (x - CX) / R, sy = (y - CY) / R;
+        const far = Math.hypot(sx, sy);
+        let layer = far < 1.7 ? sample(sx, sy, 0) : null;
+        let char = " ";
+        if (!layer && far < 1.7 && (sample(sx, sy, 0.05) || sample(sx, sy, 0.1))) layer = "edge";
+        if (layer === "blank") {
+          layer = null;
+        } else if (layer) {
+          const d = DENSITY[layer] * light + Math.sin(col * 0.16 + row * 0.24 - t * turn * 6) * 0.08;
+          char = RAMP[Math.round(clamp(d) * (RAMP.length - 1))];
+        } else if (hash(col, row, 1) < room(x, y, far)) {
+          // Obrót znaku wzbudza wokół niego falę odpowiedzi A, B, C
+          const ring = p > 0 && p < 1 ? clamp(1 - Math.abs(far - 0.9 - p * 1.1) / 0.4) * (1 - p * 0.6) : 0;
+          const answer = hash(col, row, 7) < ring * 0.3;
+          const wave = Math.sin(col * 0.09 + t * turn * 2) + Math.cos(row * 0.17 - t * turn * 2);
+          layer = answer ? "answers" : "dots";
+          char = answer ? "ABC"[Math.floor(hash(row, col, Math.floor(t * 2)) * 3)] : wave > 0.7 ? "+" : wave > -0.5 ? "." : " ";
+        }
+        for (const l of names) line[l] += l === layer ? char : " ";
+      }
+      for (const l of names) {
+        if (!line[l].trim()) continue;
+        ctx.fillStyle = LAYERS[l];
+        ctx.fillText(line[l], 0, y);
+      }
+    }
+  }
+
+  /* ---------- Sytuacja z pytania 3615 w ASCII: autostrada i znak D-9 ---------- */
+  const motorway = raster((c) => {
+    c.fillStyle = "#0f0"; c.beginPath(); c.roundRect(0, 0, SIZE, SIZE, 24); c.fill();
+    c.fillStyle = "#f00";
+    const shape = (...p) => { c.beginPath(); p.forEach(([x, y]) => c.lineTo(x, y)); c.fill(); };
+    shape([84, 30], [118, 30], [112, 226], [36, 226]);
+    shape([138, 30], [172, 30], [220, 226], [144, 226]);
+    c.fillStyle = "#0f0"; c.fillRect(0, 78, SIZE, 46);
+    c.fillStyle = "#f00"; c.fillRect(24, 88, 208, 26);
+  });
+  const media = root.querySelector(".iex-road"), mx = media.getContext("2d");
+  const MW = 438, MH = 182, COLS = 104, ROWS = 26, MC = MW / COLS, ML = MH / ROWS;
+  media.width = MW * 3;
+  media.height = MH * 3;
+  mx.scale(3, 3);
+  mx.font = "700 7px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  mx.textBaseline = "middle";
+  mx.textAlign = "center";
+  const HORIZON = 0.4, SIGN = { x: 318, y: 30, size: 84 };
+  function road(x, y, t) {
+    const u = (x - SIGN.x) / SIGN.size, v = (y - SIGN.y) / SIGN.size;
+    if (u >= 0 && u < 1 && v >= 0 && v < 1) {
+      const c = motorway[Math.floor(v * SIZE) * SIZE + Math.floor(u * SIZE)];
+      if (c) return c === "rim" ? ["@", "#fff"] : ["#", "#7a4df0"];
+    }
+    if (Math.abs(x - SIGN.x - SIGN.size / 2) < 4 && v >= 1 && y < 148) return ["#", "#b59bf0"];
+    const h = y / MH - HORIZON;
+    if (h <= 0) return hash(Math.floor(x), Math.floor(y), 3) < 0.1 ? [".", "#8a66e6"] : null;
+    const z = 1 / (h + 0.03);
+    const side = (x - 168) / (h + 0.012) / 330; // -1..1 = krawędzie jezdni
+    const width = 0.035 + 0.012 * z * 0.4;
+    if (Math.abs(Math.abs(side) - 1) < width) return ["@", "#fff"];
+    if (Math.abs(side) < width && (z * 0.55 + t * 1.5) % 1 < 0.5) return ["@", "#fff"];
+    if (Math.abs(side) < 1) return [z > 7 ? "-" : ":", "#7a55d8"];
+    return (z * 1.1 + t * 3) % 1 < 0.5 ? ["+", "#6a45c8"] : [".", "#6a45c8"];
+  }
+  function drawRoad(t) {
+    mx.clearRect(0, 0, MW, MH);
+    for (let row = 0; row < ROWS; row++) for (let col = 0; col < COLS; col++) {
+      const x = (col + 0.5) * MC, y = (row + 0.5) * ML, cell = road(x, y, t);
+      if (!cell) continue;
+      mx.fillStyle = cell[1];
+      mx.fillText(cell[0], x, y);
+    }
+  }
+
+  /* ---------- Jedna klatka pętli ---------- */
+  // Scena wjeżdża z dołu i znika w górę; ta sama reguła dla podpisów pod znakiem
+  const show = (el, t, from, to) => {
+    const a = ramp(t, from, 0.4), b = ramp(t, to - 0.3, 0.3);
+    el.style.opacity = a * (1 - b);
+    el.style.transform = `translateY(${(1 - a) * 36 - b * 24}px)`;
+  };
+  const scene = (name) => one(`[data-scene="${name}"]`);
+  const [signScene, langScene, deviceScene, printScene] = ["sign", "lang", "device", "print"].map(scene);
+  const beats = all(".iex-beat"), flags = all(".iex-flags i"), slots = all("[data-t]");
+  const exam = one(".iex-exam"), inside = exam.firstElementChild, places = [...deviceScene.querySelectorAll("h2 span")];
+  const mix = (a, b, p) => a + (b - a) * p;
+
+  function render(t) {
+    // Tytuł wraca przed końcem pętli, żeby pierwsza klatka (okładka) była pełna
+    const back = t > LANG;
+    show(signScene, back ? t : t + 1, back ? LOOP - 0.4 : 0, back ? LOOP + 1 : LANG + 1);
+    if (t < LANG || t > LOOP - 0.5) drawSign(t > LANG ? t - LOOP : t);
+    one(".iex-logo").style.opacity = back ? 1 : 1 - ramp(t, SIGNS[1] - FLIP, 0.3);
+    beats.forEach((el, i) => show(el, t, SIGNS[i + 1] - 0.35, i < 2 ? SIGNS[i + 2] - 0.5 : LOOP));
+    if (back) beats.forEach((el) => (el.style.opacity = t < LANG + 0.1 ? el.style.opacity : 0));
+
+    show(langScene, t, LANG, DEVICE);
+    const step = (DEVICE - LANG) / TEXTS.length;
+    const at = clamp((t - LANG) / (DEVICE - LANG) - 1e-6) * TEXTS.length, now = Math.min(Math.floor(at), TEXTS.length - 1);
+    const into = (at - now) * step;
+    const fade = Math.min(now ? clamp(into / 0.15) : 1, now < TEXTS.length - 1 ? clamp((step - into) / 0.15) : 1);
+    slots.forEach((el) => { el.textContent = TEXTS[now][el.dataset.t]; el.style.opacity = fade; });
+    flags.forEach((el, i) => el.style.setProperty("--on", i === now ? 1 : 0));
+
+    show(deviceScene, t, DEVICE, PRINT);
+    const p = ramp(t, PHONE - 0.3, 0.6), phone = p > 0.5;
+    exam.classList.toggle("phone", phone);
+    exam.style.width = `${mix(946, 484, p)}px`;
+    exam.style.height = `${mix(790, 900, p)}px`;
+    exam.style.borderRadius = `${mix(48, 72, p)}px`;
+    inside.style.opacity = clamp(Math.abs(p - 0.5) * 4 - 1);
+    places.forEach((el, i) => (el.style.color = (i === 1) === phone ? "var(--accent)" : "#b9adcf"));
+    if (t > DEVICE - 0.1 && t < PRINT) drawRoad(t);
+
+    // Kartka wysuwa się skokami, jak z drukarki
+    show(printScene, t, PRINT, LOOP - 0.3);
+    const feed = clamp((t - PRINT - 0.3) / 1.5) * 14;
+    one(".iex-paper").style.transform = `translateY(${((Math.floor(feed) + ease(clamp((feed % 1) / 0.6))) / 14 - 1) * 104}%)`;
+
+    all(".iex-clocktext").forEach((el) => (el.textContent = `08:${String(41 - Math.floor(t)).padStart(2, "0")}`));
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return render(1.5);
+  const clock = one(".iex-clock");
+  let last = -1;
+  (function tick() {
+    // W ukrytej ramce (zakładka „Rolka” w podglądzie) animacja jeszcze nie istnieje
+    const t = ((clock.getAnimations()[0]?.currentTime ?? 0) / 1000) % LOOP;
+    if (Math.abs(t - last) > 0.03) render((last = t));
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
