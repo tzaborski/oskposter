@@ -1,0 +1,10 @@
+{
+  "title": "Egzamin wewnętrzny na państwowych zasadach",
+  "created": "2026-12-28T12:00:00Z",
+  "still": 1.5,
+  "headline": "Egzamin wewnętrzny\n**na państwowych zasadach**",
+  "subtitle": "Kursant zdaje teorię na komputerze lub telefonie,\na Ty drukujesz gotowy arkusz odpowiedzi.",
+  "caption": "Zanim kursant pojedzie do WORD-u, może zdać u Ciebie teorię na tych samych zasadach: 32 pytania, 25 minut i co najmniej 68 z 74 punktów. Tak samo jak na egzaminie państwowym odliczany jest czas na każde pytanie, film odtwarza się tylko raz i nie można wrócić do poprzedniego pytania.\n\nEgzamin przeprowadzisz na komputerze w biurze albo na telefonie kursanta. Pytania są dostępne po polsku, angielsku, niemiecku i ukraińsku.\n\nPo egzaminie wydrukujesz z OSKAdmin arkusz odpowiedzi z punktami i wynikiem.\n\n#OSKAdmin #SzkołaJazdy #EgzaminWewnętrzny",
+  "typography": { "headlineWeight": 600, "headlineSize": 70, "headlineLine": 76, "subtitleSize": 29, "subtitleLine": 38, "subtitleWidth": 916 },
+  "layers": [{ "type": "html", "file": "exam.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }]
+}
