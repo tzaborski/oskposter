@@ -1,0 +1,109 @@
+<style>
+  .post { --accent: #c3a8ff; }
+  .post__header { top: 144px; width: 960px; }
+  .post__headline { color: #fff; letter-spacing: -.04em; margin-left: -3px; white-space: nowrap; }
+  .post__headline .accent { display: inline-block; margin-top: 18px; }
+
+  /* Tło 9:16: w kadrze 4:5 widać środek, w ?reel całość. Animacja CSS jest tylko zegarem pętli:
+     eksport przewija jej currentTime, a skrypt rysuje klatkę dla tego czasu. */
+  .layer > .scene { position: absolute; left: 0; top: -285px; width: 1080px; height: 1920px; animation: loop 8s linear infinite; }
+  @keyframes loop { from { outline-offset: 0; } to { outline-offset: 1px; } }
+
+  .top { position: absolute; left: 67px; right: 67px; top: 58px; display: flex; align-items: center; justify-content: space-between; color: #fff; font: 600 34px var(--display); letter-spacing: -.03em; }
+  .top span { display: flex; align-items: center; gap: 14px; }
+  .top img { width: 54px; border-radius: 14px; box-shadow: 0 0 0 2px #ffffff38; }
+  .top b { font-weight: 500; font-size: 30px; letter-spacing: -.01em; }
+
+  .desc { position: absolute; left: 67px; top: 1106px; width: 946px; font: 500 30px/41px var(--text); letter-spacing: -.012em; color: #17123a; }
+</style>
+<canvas class="scene" role="img" aria-label="Kartka z kalendarza „1 stycznia 2027” w śniegu, w tle fajerwerki"></canvas>
+<div hidden><img id="night" src="niebo.webp" alt=""><img id="calendar" src="kalendarz.webp" alt=""><img id="gold" src="blysk-zloty.webp" alt=""><img id="lilac" src="blysk-liliowy.webp" alt=""></div>
+<div class="top"><span><img src="../wesolych-swiat-post/logo.png" alt="">OSKAdmin</span><b>oskadmin.pl</b></div>
+<p class="desc">Dostosuj program do swoich potrzeb.<br>Aplikacje dla instruktorów i kursantów.<br>Indywidualna wycena, import danych oraz wsparcie eksperta<br>do sprawnego wdrożenia.</p>
+<script>
+(() => {
+  const T = 8, STILL = .8; // długość pętli i kadr spoczynkowy (s)
+  const GOLD = "255,164,66", LILAC = "150,112,255", WHITE = "214,204,255", TAU = Math.PI * 2;
+  // t = moment wybuchu; light = która warstwa światła rozbłyska na śniegu
+  const BURSTS = [
+    { t: -.55, x: 150, y: 985, r: 215, n: 120, c: GOLD, w: 1.1, light: "gold" },
+    { t: .05, x: 958, y: 972, r: 186, n: 110, c: LILAC, w: 1.1, light: "lilac" },
+    { t: .75, x: 770, y: 118, r: 128, n: 76, c: LILAC, w: .9 },
+    { t: 1.7, x: 850, y: 1130, r: 84, n: 50, c: GOLD, w: .8 },
+    { t: 2.5, x: 262, y: 1090, r: 96, n: 54, c: WHITE, w: .8 },
+    { t: 3.3, x: 176, y: 940, r: 178, n: 104, c: GOLD, w: 1.05, light: "gold" },
+    { t: 3.7, x: 230, y: 140, r: 100, n: 60, c: GOLD, w: .8 },
+    { t: 4.5, x: 930, y: 985, r: 200, n: 116, c: LILAC, w: 1.1, light: "lilac" },
+    { t: 5.3, x: 205, y: 1030, r: 142, n: 84, c: LILAC, w: 1 },
+    { t: 5.9, x: 842, y: 1095, r: 92, n: 54, c: WHITE, w: .8 },
+    { t: 6.3, x: 820, y: 130, r: 112, n: 68, c: GOLD, w: .85 },
+  ];
+  let seed = 23;
+  const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const b of BURSTS) b.p = Array.from({ length: b.n }, () => {
+    const z = R() * 2 - 1, a = R() * TAU, s = Math.sqrt(1 - z * z) * b.r * (.86 + R() * .16);
+    return { vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1.75 + R() * .95, f: R() * TAU };
+  });
+  const TILE = 520; // płatek opada o wielokrotność TILE na pętlę, więc koniec pasuje do początku
+  const FLAKES = Array.from({ length: 58 }, () => { const z = R(), far = z < .93; return { x: R() * 1080, y: R() * TILE, r: far ? 1.4 + z * 2.4 : 8 + R() * 8, a: far ? .25 + R() * .4 : .15, n: z > .55 ? 2 : 1, s: 8 + R() * 22, f: R() * TAU }; });
+
+  const cv = document.querySelector("canvas.scene"), g = cv.getContext("2d"), img = Object.fromEntries(["night", "calendar", "gold", "lilac"].map((id) => [id, document.getElementById(id)]));
+  const k = Math.min(2, Math.max(1, devicePixelRatio)); cv.width = 1080 * k; cv.height = 1920 * k;
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const glow = (x, y, r, c, a) => { if (a < .004) return; const f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, `rgba(${c},${a})`); f.addColorStop(.4, `rgba(${c},${a * .35})`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+  const flash = (a) => (a < 0 ? 0 : a < .13 ? a / .13 : Math.exp(-(a - .13) * 1.3) * clamp((3 - a) / .8));
+
+  function burst(b, a) {
+    if (a < 0) { // rakieta wznosi się do miejsca wybuchu
+      const u = 1 + a / .6, y = (v) => 1290 + (b.y - 1290) * (1 - (1 - v) ** 2);
+      if (u <= 0 || b.y < 285) return;
+      for (let j = 0; j < 12; j++) { const v = Math.max(0, u - .22 * (1 - j / 12)); g.fillStyle = `rgba(${b.c},${.6 * (j / 12) ** 2 * (1 - u * .5)})`; g.beginPath(); g.arc(b.x + Math.sin(v * 5) * 3, y(v), 1.6, 0, TAU); g.fill(); }
+      return;
+    }
+    glow(b.x, b.y, b.r * 1.6, b.c, .55 * flash(a)); glow(b.x, b.y, b.r * .3, "255,240,220", .9 * Math.exp(-a * 7));
+    for (const p of b.p) {
+      const fade = clamp((p.life - a) / .9); if (!fade) continue;
+      const at = (s) => { const e = 1 - Math.exp(-3.1 * s); return [b.x + p.vx * e, b.y + p.vy * e + b.r * .075 * s * s]; };
+      const tail = Math.max(0, a - (.32 + a * .42)), N = 14, A = fade * (a > 1 ? .8 + .2 * Math.sin(a * 26 + p.f) : 1);
+      let q = at(tail);
+      for (let j = 1; j <= N; j++) {
+        const u = j / N, n = at(tail + (a - tail) * u);
+        g.strokeStyle = `rgba(${b.c},${A * (.06 + .9 * u ** 1.4)})`; g.lineWidth = b.w * (.6 + 1.5 * u);
+        g.beginPath(); g.moveTo(...q); g.lineTo(...n); g.stroke(); q = n;
+      }
+      glow(q[0], q[1], 7 * b.w, b.c, A * .8); g.fillStyle = `rgba(${b.c},${A})`; g.beginPath(); g.arc(q[0], q[1], 1.7 * b.w, 0, TAU); g.fill();
+    }
+  }
+
+  function draw(t) {
+    g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.lineCap = "round";
+    g.drawImage(img.night, 0, 0, 1080, 1920);
+    g.globalCompositeOperation = "lighter";
+    const light = { gold: 0, lilac: 0 };
+    for (const b of BURSTS) {
+      let a = (((t - b.t) % T) + T) % T; if (a > T - .6) a -= T;
+      if (a < 3) burst(b, a);
+      if (b.light) light[b.light] += flash(a);
+    }
+    for (const f of FLAKES) for (let i = -1; i < 3; i++) {
+      const y = f.y + (i + (f.n * t) / T) * TILE, x = f.x + Math.sin((t / T) * TAU + f.f) * f.s;
+      const text = clamp((y - 290) / 50) * clamp((815 - y) / 50); // za nagłówkiem śnieg znika
+      const a = f.a * (1 - text); if (a < .01 || y > 1300) continue;
+      const s = g.createRadialGradient(x, y, 0, x, y, f.r); s.addColorStop(0, `rgba(235,230,255,${a})`); s.addColorStop(.45, `rgba(235,230,255,${a * .8})`); s.addColorStop(1, "rgba(235,230,255,0)");
+      g.fillStyle = s; g.fillRect(x - f.r, y - f.r, 2 * f.r, 2 * f.r);
+    }
+    g.globalCompositeOperation = "source-over"; g.drawImage(img.calendar, 0, 0, 1080, 1920);
+    g.globalCompositeOperation = "lighter";
+    for (const id of ["gold", "lilac"]) { g.globalAlpha = Math.min(1, light[id]) * .17; g.drawImage(img[id], 0, 0, 1080, 1920); }
+  }
+
+  let last;
+  const tick = () => {
+    const clock = cv.getAnimations()[0], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = reduce || !clock ? STILL : ((clock.currentTime ?? 0) / 1000) % T;
+    if (t !== last && Object.values(img).every((i) => i.complete && i.naturalWidth)) { draw(t); last = t; }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+</script>

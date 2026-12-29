@@ -1,0 +1,12 @@
+{
+  "title": "Reklama: Cisza przed sezonem",
+  "created": "2026-12-22T23:10:00Z",
+  "still": 0,
+  "background": "#0d0a26",
+  "ellipses": [],
+  "headline": "Cisza\nprzed sezonem.",
+  "subtitle": "Dobry moment na nowy program dla Twojej szkoły jazdy.",
+  "caption": "Między świętami a pierwszym telefonem od kursanta jest kilka spokojnych dni. W sezonie trudno znaleźć czas na zmianę programu, teraz jest o to łatwiej.\n\nPrzeniesiemy dane kursantów ze starego systemu i przeprowadzimy Cię przez zmianę krok po kroku.\n\nZacznij na oskadmin.pl.",
+  "typography": { "headlineWeight": 600, "headlineSize": 130, "headlineLine": 126, "subtitleSize": 34, "subtitleLine": 44, "subtitleWidth": 960, "subtitleGap": 26 },
+  "layers": [{ "type": "html", "file": "ad.html", "x": 0, "y": 0, "w": 1080, "h": 1350, "z": 1 }]
+}

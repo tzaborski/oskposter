@@ -1,0 +1,12 @@
+{
+  "title": "Reklama: Ty dojadasz sernik, my przenosimy kursantów",
+  "created": "2026-12-22T22:45:00Z",
+  "still": 0,
+  "background": "#4b2a9e",
+  "ellipses": [],
+  "headline": "Ty dojadasz sernik.\n**My przenosimy kursantów.**",
+  "subtitle": "Przejdź na OSKAdmin, program dla szkół jazdy,\nzanim w nowym roku ruszy sezon.",
+  "caption": "Między świętami a sylwestrem telefon w biurze wreszcie milczy. To dobry moment, żeby zmienić program w szkole jazdy.\n\nPrzeniesiemy dane kursantów ze starego systemu i przeprowadzimy Cię przez zmianę krok po kroku. Zanim ruszy sezon, zdążysz spokojnie poznać OSKAdmin.\n\nNapisz do nas albo wejdź na oskadmin.pl.\nSernik możesz dokończyć.",
+  "typography": { "headlineWeight": 600, "headlineSize": 82, "headlineLine": 90, "subtitleSize": 32, "subtitleLine": 43, "subtitleWidth": 946, "subtitleGap": 24 },
+  "layers": [{ "type": "html", "file": "ad.html", "x": 0, "y": 0, "w": 1080, "h": 1350 }]
+}

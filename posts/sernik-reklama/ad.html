@@ -1,0 +1,69 @@
+<style>
+  @font-face { font-family: DM; font-weight: 500; src: url(../terminarz/scene/references/fonts/DMSans-Medium.ttf); }
+  @font-face { font-family: DM; font-weight: 600; src: url(../terminarz/scene/references/fonts/DMSans-SemiBold.ttf); }
+  @font-face { font-family: DM; font-weight: 700; src: url(../terminarz/scene/references/fonts/DMSans-Bold.ttf); }
+
+  .post { --accent: #ffd66e; }
+  .post__header { top: 156px; width: 946px; }
+  .post__headline { color: #fff; letter-spacing: -.035em; white-space: nowrap; }
+  .post__subtitle { color: #e2d8fa; }
+
+  .top { position: absolute; left: 67px; right: 67px; top: 62px; display: flex; align-items: center; justify-content: space-between; color: #fff; font: 600 34px var(--display); letter-spacing: -.03em; }
+  .top span { display: flex; align-items: center; gap: 14px; }
+  .top img { width: 54px; border-radius: 14px; }
+  .top b { font-weight: 500; font-size: 30px; letter-spacing: -.01em; }
+
+  .phone {
+    position: absolute; left: 516px; top: 478px; width: 492px; height: 990px; padding: 0 20px;
+    border: 13px solid #0b0a0e; border-radius: 76px; background: #f1f1f3; color: #17181c; overflow: hidden;
+    transform: rotate(5deg); font: 500 20px/1.25 DM, sans-serif;
+    box-shadow: 0 0 0 2px #7d7690, 0 36px 80px #1a084a80;
+  }
+  .phone .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 24px; font: 700 19px var(--display); }
+  .phone .bar::before { content: ""; position: absolute; left: 50%; top: 15px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #08080a; }
+  .phone h2 { font: 700 36px DM; letter-spacing: -.03em; margin: 12px 6px 16px; }
+  .import { background: #fff; border-radius: 24px; padding: 18px 20px 20px; margin-bottom: 12px; }
+  .import div { display: flex; justify-content: space-between; font-weight: 600; font-size: 21px; }
+  .import div b { color: #155dfc; }
+  .import i { display: block; height: 10px; margin-top: 14px; border-radius: 9px; background: linear-gradient(90deg, #155dfc 75%, #e3e9f6 75%); }
+  .list { background: #fff; border-radius: 24px; padding: 4px 18px; }
+  .student { display: flex; align-items: center; gap: 14px; height: 82px; border-top: 2px solid #f1f1f3; }
+  .student:first-child { border: 0; }
+  .student img { width: 50px; height: 50px; }
+  .student strong { display: block; font-size: 22px; letter-spacing: -.02em; }
+  .student small { font-size: 17px; color: #737b86; }
+  .student em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 16px; color: #1c7a55; background: #e6f6ee; border-radius: 9px; padding: 6px 10px; }
+
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; padding: 14px 18px 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; font-size: 14px; text-align: center; color: #737b86; }
+  .tabs img { display: block; width: 28px; height: 28px; margin: 0 auto 5px; }
+  .tabs b { color: #17181c; }
+
+  .layer > .cake { position: absolute; left: -74px; top: 562px; width: 960px; height: auto; filter: drop-shadow(0 24px 20px #1a084a66); }
+
+  .offer { position: absolute; left: 67px; top: 1138px; width: 946px; display: grid; grid-template-columns: 1fr 1fr; padding: 28px 0 30px; border-radius: 34px; background: #fff; box-shadow: 0 20px 50px #1a084a66; }
+  .offer div { padding: 0 34px; }
+  .offer div + div { border-left: 2px solid #e6def7; }
+  .offer strong { display: block; font: 600 38px/1.15 var(--display); letter-spacing: -.03em; color: #14101f; margin-bottom: 8px; }
+  .offer p { font: 500 25px/33px var(--text); color: #5a5366; }
+</style>
+<div class="top"><span><img src="../wesolych-swiat-post/logo.png" alt="">OSKAdmin</span><b>oskadmin.pl</b></div>
+<div class="phone">
+  <div class="bar"><span>9:41</span><svg width="62" height="20" viewBox="0 0 62 20" fill="currentColor"><rect x="0" y="12" width="4" height="7" rx="1"/><rect x="6" y="8" width="4" height="11" rx="1"/><rect x="12" y="4" width="4" height="15" rx="1"/><rect x="18" y="0" width="4" height="19" rx="1"/><rect x="30" y="2" width="28" height="16" rx="5"/><rect x="59.500" y="7" width="2.500" height="6" rx="1"/></svg></div>
+  <h2>Kursanci</h2>
+  <div class="import"><div>Przenosimy profile <b>94 / 126</b></div><i></i></div>
+  <div class="list">
+    <div class="student"><img src="../data-import/scene/avatars/0.svg" alt=""><span><strong>Anna Nowak</strong><small>Kategoria B</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/1.svg" alt=""><span><strong>Jan Kowalski</strong><small>Kategoria B</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/2.svg" alt=""><span><strong>Maja Wiśniewska</strong><small>Kategoria A</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/3.svg" alt=""><span><strong>Piotr Zieliński</strong><small>Kategoria B</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/4.svg" alt=""><span><strong>Julia Wójcik</strong><small>Kategoria B</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/5.svg" alt=""><span><strong>Adam Kamiński</strong><small>Kategoria C</small></span><em>Przeniesiono</em></div>
+    <div class="student"><img src="../data-import/scene/avatars/2.svg" alt=""><span><strong>Lena Kozłowska</strong><small>Kategoria B</small></span><em>Przeniesiono</em></div>
+  </div>
+  <div class="tabs"><span><img src="../personalizacja/scene/references/assets/tabs/index-solid.svg" alt="">Pulpit</span><span><img src="../personalizacja/scene/references/assets/tabs/schedule-line.svg" alt="">Terminarz</span><b><img src="../personalizacja/scene/references/assets/tabs/students-line.svg" alt="">Kursanci</b><span><img src="../personalizacja/scene/references/assets/tabs/osk-line.svg" alt="">OSK</span><span><img src="../personalizacja/scene/references/assets/tabs/profile-line.svg" alt="">Profil</span></div>
+</div>
+<img class="cake" src="sernik.webp" alt="Nadjedzony kawałek sernika na talerzu">
+<div class="offer">
+  <div><strong>Import kursantów</strong><p>Przeniesiemy dane<br>ze starego systemu.</p></div>
+  <div><strong>Pomoc we wdrożeniu</strong><p>Przeprowadzimy Cię<br>przez zmianę krok po kroku.</p></div>
+</div>

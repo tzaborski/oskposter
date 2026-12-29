@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSKAdmin unwrapped 2026</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030406;color:#f7f5f8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;margin:-960px 0 0 -540px;width:1080px;height:1920px;overflow:hidden;transform-origin:center;background:#030406}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Treść mieści się w środkowym kadrze 4:5 rolki (y 285–1635) */
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:600;white-space:nowrap}
+.t i{display:inline-block;font-style:normal;padding:.06em .06em .14em;margin:-.06em -.06em -.14em;will-change:transform,opacity,filter}
+.title{font-size:112px;line-height:1.08;letter-spacing:-5.4px}.title i,.num i{background:linear-gradient(180deg,#fff 20%,#c9c2d4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.num{font-size:210px;line-height:1.02;letter-spacing:-10px;font-variant-numeric:tabular-nums}.num i{background-image:linear-gradient(100deg,#ffe9cf,#ffc792 45%,#d9b6ff)}
+.unit{font-size:54px;line-height:1.18;letter-spacing:-1.8px;color:#f3edf8}
+.lead{font-size:46px;line-height:1.3;letter-spacing:-1.1px;font-weight:500;color:#b3aebb}
+.opening{font-size:100px;line-height:1.06;letter-spacing:-4.8px}
+.brand{line-height:0}.brand i{padding:0;margin:0}.brand i::before{content:"";display:block;width:361px;height:88px;background:url(logo-osk-granat.svg) 0 0/100% 100% no-repeat}
+.punch{font-size:58px;line-height:1.16;letter-spacing:-2px;color:#f3edf8}
+.logo{position:absolute;left:50%;top:1440px;height:84px;margin-left:-172px}
+</style>
+<main id="stage" aria-label="OSKAdmin: rok 2026 w liczbach">
+ <canvas></canvas><div id="copy"></div>
+ <img class="logo" src="logo-osk-light.svg" alt="OSKAdmin">
+</main>
+<script src="dane.js"></script><script src="czas.js"></script><script src="obraz.js"></script>
+<script>
+const $=q=>document.querySelector(q),params=new URLSearchParams(location.search),rendering=params.has('render');
+const clamp=(v,a=0,b=1)=>Math.min(Math.max(v,a),b),out=x=>1-(1-clamp(x))**3,inOut=x=>{x=clamp(x);return x*x*x*(x*(x*6-15)+10);};
+const format=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,n>9999?'\u00a0':'');
+const MONTHS=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+
+/* ---------- Liczby i zdania ---------- */
+const recordIndex=Math.round((Date.parse(DANE.record.day)-Date.UTC(DANE.year,0,1))/864e5);
+const dayName=i=>{const d=new Date(Date.UTC(DANE.year,0,1+i));return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;};
+const years=Math.floor(DANE.hours/(365.25*24));
+const count=(to,from,len)=>t=>format(to*out((t-from)/len));
+const COPY=[];
+// say(scena, klasa, y, tekst albo funkcja czasu, od, do): czasy liczone od początku sceny
+const say=(scene,cls,y,text,from=.25,to=S[scene].len-.3)=>COPY.push({cls,y,text,from:S[scene].at+from,to:S[scene].at+to,at:S[scene].at});
+say('gift','brand',312,'',-.2);
+say('gift','title opening',470,'Podsumujmy ten\nwyjątkowy rok.',-.1);
+say('gift','punch',1340,'Zobaczcie, ile się działo.',OPEN+.25);
+say('car','num',318,count(DANE.lessons,.3,2),.3);
+say('car','unit',546,'jazd w kalendarzach naszych szkół',.55);
+say('car','punch',1440,'Wspieramy 4x więcej OSK niż w 2025.',.85);
+say('road','unit',330,`Wasze ${format(DANE.hours)} godzin w trasie to`,.25);
+say('road','num',392,t=>`${Math.max(1,Math.round(years*out((t-.9)/2)))} ${years%10>1&&years%10<5&&(years<10||years>20)?'lata':'lat'}`,.8);
+say('road','unit',618,'jazd bez przerwy',1.1);
+say('crowd','num',318,count(DANE.students,.3,1.4),.3);
+say('crowd','unit',546,'kursantów za kierownicą',.55);
+say('year','title',330,t=>dayName(Math.round(recordIndex*inOut(t/LAND))),.2);
+say('year','num',446,`${DANE.record.lessons}`,LAND+.1);
+say('year','unit',1440,`Aż ${DANE.record.lessons} zajęć jednego dnia.\nAbsolutny rekord roku.`,LAND+.3);
+say('week','title',372,'Co dziesiąta\njazda w weekend.',.3,EMPTY);
+say('week','title',330,'1 stycznia?',EMPTY+.15);
+say('week','num',450,DANE.newYearsDay===2?'Tylko dwie.':`${DANE.newYearsDay}`,EMPTY+.85);
+say('phone','title',330,'Biuro zamknięte.',.3,4.3);say('phone','title',452,'Instruktor w trasie.',.6,4.3);
+// Liczba dotyczy kursantów, którzy rezerwują w aplikacji (DANE.selfBookedPercent), stąd to zdanie przed nią
+say('phone','unit',588,'Kursant rezerwuje w OSKApp.',.9,4.3);
+say('phone','num',318,`${Math.round(DANE.selfBookedPercent/10)} na 10`,4.55);
+say('phone','unit',546,'zajęć kursant rezerwuje samodzielnie',4.75);
+say('phone','punch',1450,'Skutecznie odciążamy\nbiuro i instruktorów.',6);
+// Udział przejętych zajęć: wynik z produkcji podany przez właściciela 29.12.2026 (zrzut dev, z którego jest dane.js: DANE.refilledPercent)
+const REFILLED=60;
+say('slots','num',318,t=>`${Math.round(REFILLED*out((t-3.8)/1.5))}%`,3.8);
+say('slots','title',372,'Odwołana jazda?',.25,3.5);
+say('slots','unit',546,'odwołanych zajęć przejął ktoś inny',4);
+say('slots','punch',1492,`Ponad ${Math.floor(DANE.refilledHours/1000)} tysięcy uratowanych godzin.`,5.5);
+say('smile','num',318,t=>`${Math.round(DANE.topRatingPercent*out((t-.3)/1.2))}%`,.3);
+say('smile','unit',546,'ocen od kursantów to najwyższa nota',.55);
+say('smile','punch',1450,'Brawo, instruktorzy.',1.4);
+say('final','title',560,'Dziękujemy.',.3);
+say('final','unit',1190,'Widzimy się na trasie.',TURN+.5);
+
+for(const c of COPY){
+ c.el=document.createElement('div');c.el.className='t '+c.cls;c.el.style.top=c.y+'px';$('#copy').append(c.el);
+ if(typeof c.text==='function')c.el.innerHTML='<i></i>';
+ else c.el.innerHTML=c.text.split('\n').map(l=>`<div>${l.split(' ').map(w=>`<i>${w}</i>`).join(' ')}</div>`).join('');
+ c.words=[...c.el.querySelectorAll('i')];
+}
+
+/* ---------- WebGL ---------- */
+const COLS=108,ROWS=120,canvas=$('canvas'),ratio=rendering?Math.max(devicePixelRatio,1):Math.min(devicePixelRatio||1,2);
+canvas.width=1080*ratio;canvas.height=1920*ratio;
+const gl=canvas.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
+const program=frag=>{const p=gl.createProgram();for(const [type,src] of [[gl.VERTEX_SHADER,VERT],[gl.FRAGMENT_SHADER,frag]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);}
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const cache={};return {p,u:n=>cache[n]??=gl.getUniformLocation(p,n)};};
+const texture=(filter,load)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,filter);load();return t;};
+const target=(w,h,filter)=>{const t=texture(filter,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null)),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return {t,f,w,h};};
+const paint=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';draw(x);return c;};
+gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+gl.bindVertexArray(gl.createVertexArray());
+
+// Znaki: 0 to spacja, 1–9 rampa jasności (RAMP w obraz.js), reszta tylko na krawędziach. Kształt znaku = pokrycie sześciu pól 2×3
+const GLYPHS=" .:-=+*#%@'`,;~^\"|/\\()[]<>_rcvxzoJLYTUCVXZ7&8B0MWNHQ$";
+const GW=40,GH=64;
+const glyphs=paint(GW*GLYPHS.length,GH,x=>{x.font='700 58px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';[...GLYPHS].forEach((g,i)=>{x.save();x.beginPath();x.rect(i*GW,0,GW,GH);x.clip();x.fillText(g,(i+.5)*GW,GH/2+2);x.restore();});});
+const pixels=glyphs.getContext('2d').getImageData(0,0,glyphs.width,GH).data;
+const shapes=[...GLYPHS].map((_,i)=>Array.from({length:6},(_,k)=>{const x0=i*GW+(k%2)*GW/2,y0=Math.floor(k/2)*GH/3,y1=y0+GH/3;let s=0,n=0;for(let y=Math.floor(y0);y<y1;y++)for(let x=x0;x<x0+GW/2;x++){s+=pixels[(y*glyphs.width+x)*4];n++;}return s/n/255;}));
+const peak=Array.from({length:6},(_,k)=>Math.max(...shapes.map(s=>s[k])));
+const shapeData=new Float32Array(GLYPHS.length*8);shapes.forEach((s,i)=>s.forEach((v,k)=>shapeData[(k<4?i:GLYPHS.length+i)*4+k%4]=v/peak[k]));
+
+const digits=paint(1024,768,x=>{x.font='800 400px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';[DANE.year,DANE.year+1].forEach((y,row)=>[...String(y)].forEach((d,i)=>x.fillText(d,136+i*250,row*384+202)));});
+// Tygodnie × dni tygodnia, od poniedziałku
+const shift=(new Date(Date.UTC(DANE.year,0,1)).getUTCDay()+6)%7,peakDay=Math.max(...DANE.daily),week=new Float32Array(53*7);
+DANE.daily.forEach((n,i)=>{const k=i+shift;if(k<371)week[(k%7)*53+Math.floor(k/7)]=n/peakDay;});
+
+const R8=c=>()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);
+const tex={text:texture(gl.LINEAR,R8(digits)),atlas:texture(gl.LINEAR,R8(glyphs)),
+ days:texture(gl.NEAREST,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,53,7,0,gl.RED,gl.FLOAT,week)),
+ shapes:texture(gl.NEAREST,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,GLYPHS.length,2,0,gl.RGBA,gl.FLOAT,shapeData))};
+const sceneT=target(COLS*2,ROWS*3,gl.NEAREST),glyphT=target(COLS,ROWS,gl.LINEAR);
+const P={scene:program(SCENE_FRAG),glyph:program(GLYPH_FRAG),draw:program(DRAW_FRAG)};
+const pass=(prog,to,textures,uniforms)=>{
+ gl.bindFramebuffer(gl.FRAMEBUFFER,to?to.f:null);gl.viewport(0,0,to?to.w:canvas.width,to?to.h:canvas.height);gl.useProgram(prog.p);
+ Object.entries(textures).forEach(([n,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(prog.u(n),i);});
+ for(const [n,v] of Object.entries(uniforms)){if(Array.isArray(v))gl['uniform'+v.length+'f'](prog.u(n),...v);else if(n==='uA'||n==='uB'||n==='uBack'||n==='uCount')gl.uniform1i(prog.u(n),v);else gl.uniform1f(prog.u(n),v);}
+ gl.drawArrays(gl.TRIANGLES,0,3);};
+
+const SCENE={width:1080,height:1920,duration:DURATION};
+// Czas sceny: rusza od zera z początkiem przemiany, łagodnie się rozpędza i z jej końcem zrównuje się z osią czasu.
+// Musi być ciągły, inaczej obraz cofa się po przejściu.
+const local=(s,t)=>{const d=t-s.at,h=SWAP/2;return s.i&&d<h?Math.max(0,d+h)**2/(4*h):Math.max(0,d);};
+window.renderFrame=t=>{
+ t=((t%DURATION)+DURATION)%DURATION;
+ const now=SCENES.findLast(s=>t>=s.at),next=SCENES[now.i+1],mix=next?clamp((t-next.at+SWAP/2)/SWAP):0,prev=SCENES[now.i-1];
+ // Przemiana trwa pół na pół po obu stronach granicy scen
+ const late=prev?clamp((t-now.at+SWAP/2)/SWAP):1,[a,b,m]=mix>0?[now,next,mix]:late<1?[prev,now,late]:[now,now,0];
+ const fade=1-clamp((t-DURATION+.55)/.5);
+ pass(P.scene,sceneT,{uText:tex.text,uDays:tex.days},{uSize:[COLS*2,ROWS*3],uCells:[COLS,ROWS],uA:a.i,uB:b.i,uMix:m,uTa:local(a,t),uTb:local(b,t),uT:t,uBeat:BEAT,uOpen:OPEN,uEmpty:EMPTY,uLand:LAND,uTurn:TURN,uBack:Math.round(17*REFILLED/100),uRecord:[Math.floor((recordIndex+shift)/7),(recordIndex+shift)%7,shift]});
+ pass(P.glyph,glyphT,{uScene:sceneT.t,uShapes:tex.shapes},{uCells:[COLS,ROWS],uCount:GLYPHS.length,uT:t,uDots:1,uDotTop:43});
+ const heat=.5+.5*Math.sin(t*.35);
+ pass(P.draw,null,{uGlyphs:glyphT.t,uAtlas:tex.atlas},{uRes:[canvas.width,canvas.height],uCells:[COLS,ROWS],uAtlasN:GLYPHS.length,uFade:fade,uGlowA:[.05+.03*heat,.09-.03*heat,0]});
+ for(const c of COPY){
+  const on=t>c.from-.02&&t<c.to+.4;c.el.style.display=on?'':'none';if(!on)continue;
+  if(typeof c.text==='function'){const s=c.text(t-c.at);if(c.last!==s)c.words[0].textContent=c.last=s;}
+  c.el.style.opacity=fade;
+  c.words.forEach((w,i)=>{const p=c.from<=0?1:out((t-c.from-i*.06)/.6),q=inOut((t-c.to-i*.02)/.3);
+   w.style.opacity=p*(1-q);w.style.transform=`translateY(${(1-p)*34-q*26}px) scale(${.96+.04*p})`;w.style.filter=p<1||q>0?`blur(${((1-p)*16+q*12).toFixed(2)}px)`:'none';});
+ }
+ const l=out((t-S.final.at-TURN-1)/.8),logo=$('.logo');logo.style.opacity=l*fade;logo.style.transform=`translateY(${(1-l)*24}px)`;
+};
+function fit(){$('#stage').style.transform=`scale(${Math.min(innerWidth/SCENE.width,innerHeight/SCENE.height)})`;}
+addEventListener('resize',fit);fit();
+renderFrame(Number(params.get('t'))||0);
+// Podgląd: pasek czasu tylko po otwarciu samej sceny w przeglądarce (spacja = pauza, ← → = 1 s)
+const start=performance.now();let held=null,offset=0;
+if(top===window&&!rendering&&!params.has('t')){
+ document.head.insertAdjacentHTML('beforeend','<style>.bar_{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;width:min(520px,94vw);padding:9px 14px;border-radius:14px;background:#1b1922e6;color:#ddd;font:13px system-ui;z-index:20}.bar_ input{flex:1;accent-color:#ffc792}.bar_ button{width:66px;padding:5px 0;border:0;border-radius:8px;background:#3a3546;color:#fff;font:inherit;cursor:pointer}.bar_ span{width:84px;text-align:right;font-variant-numeric:tabular-nums}</style>');
+ const bar=document.createElement('div');bar.className='bar_';bar.innerHTML='<button>Pauza</button><button>Dźwięk</button><input type="range" min="0" step=".01" aria-label="Czas"><span></span>';document.body.append(bar);
+ const [btn,snd,range,label]=bar.children,now=()=>held??((performance.now()-start)/1000+offset)%DURATION;range.max=DURATION-.04;
+ const go=t=>{t=clamp(t/DURATION)*DURATION;if(held===null)offset=t-(performance.now()-start)/1000+DURATION*1e3;else held=t;},toggle=()=>{if(held===null)held=now();else{const t=held;held=null;go(t);}btn.textContent=held===null?'Pauza':'Graj';};
+ btn.onclick=()=>{toggle();btn.blur();};range.oninput=()=>{if(held===null)toggle();go(+range.value);};
+ addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}if(e.key==='ArrowLeft')go(now()-1);if(e.key==='ArrowRight')go(now()+1);});
+ // Przeglądarka pozwala na dźwięk dopiero po kliknięciu
+ const audio=new Audio('audio/sciezka.mp3');let loud=false;audio.preload='auto';
+ const sync=()=>{const t=now();if(!loud||held!==null){audio.pause();return;}if(Math.abs(audio.currentTime-t)>.12)audio.currentTime=t;if(audio.paused)audio.play().catch(()=>{});};
+ snd.onclick=()=>{loud=!loud;snd.textContent=loud?'Wycisz':'Dźwięk';snd.blur();sync();};
+ setInterval(()=>{const t=now();sync();if(document.activeElement!==range||held===null)range.value=t;label.textContent=t.toFixed(1)+' / '+DURATION.toFixed(1)+' s';},60);
+}
+function tick(now){renderFrame(held??(Math.max(0,now-start)/1000+offset)%DURATION);requestAnimationFrame(tick);}
+if(!params.has('t')&&!rendering)requestAnimationFrame(tick);
+</script>
+</html>

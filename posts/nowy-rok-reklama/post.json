@@ -1,0 +1,11 @@
+{
+  "title": "Reklama: Wejdź w 2027 ze wsparciem OSKAdmin",
+  "created": "2026-12-23T09:00:00Z",
+  "still": 0.8,
+  "background": "#0b0822",
+  "ellipses": [],
+  "headline": "Twoja szkoła może\ndziałać jeszcze sprawniej\n**Wejdź w 2027\nze wsparciem OSKAdmin**",
+  "caption": "Twoja szkoła może działać jeszcze sprawniej. Wejdź w 2027 ze wsparciem OSKAdmin.\n\nDostosuj program do swoich potrzeb. Aplikacje dla instruktorów i kursantów. Indywidualna wycena, import danych oraz wsparcie eksperta do sprawnego wdrożenia.\n\noskadmin.pl",
+  "typography": { "headlineWeight": 600, "headlineSize": 78, "headlineLine": 81 },
+  "layers": [{ "type": "html", "file": "ad.html", "x": 0, "y": 0, "w": 1080, "h": 1350, "z": 1 }]
+}
